@@ -444,6 +444,12 @@ thead th {
   text-align: right;
 }
 
+.cell-note {
+  display: block;
+  color: var(--ink-secondary);
+  font-size: 0.8125rem;
+}
+
 .flag {
   display: inline-block;
   border: 1px solid var(--line-strong);

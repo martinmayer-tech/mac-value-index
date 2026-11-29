@@ -460,6 +460,10 @@ export function RankingTable({data}: Props): JSX.Element {
                   </td>
                   <td data-label="Condition">
                     {conditionLabel(row.condition)}
+                    <span class="cell-note">
+                      {row.seller}
+                      {row.grade === null ? '' : `, ${row.grade}`}
+                    </span>
                   </td>
                   <td class="num" data-label="Price">
                     {formatGbp(row.priceGbp)}

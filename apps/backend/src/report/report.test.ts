@@ -42,7 +42,7 @@ describe('renderReport', () => {
 
   it('shows the top 10 with formatted figures and source links', () => {
     expect(report).toContain(
-      '| 1 | [Mac mini](https://example.com/listing) | M4 (10-core CPU, 10-core GPU) | 16GB | 512GB | new | £799 | 14,978 | 4 GB (below 7B) | 362 GB |',
+      '| 1 | [Mac mini](https://example.com/listing) | M4 (10-core CPU, 10-core GPU) | 16GB | 512GB | new | Apple UK | £799 | 14,978 | 4 GB (below 7B) | 362 GB |',
     );
     expect(report).toContain(
       '1. Mac mini M4 10/10-core 16GB 512GB (new) is £799',

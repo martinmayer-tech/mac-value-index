@@ -32,6 +32,8 @@ export interface RankingRow {
   readonly priceGbp: number;
   readonly multiCore: number | null;
   readonly seller: string;
+  /** Cosmetic grade stated by a third-party refurbisher. */
+  readonly grade: string | null;
   readonly sourceUrl: string;
   readonly retrievedDate: string;
   readonly warrantyMonths: number | null;
@@ -116,6 +118,8 @@ export function buildRankingData(results: Results): RankingData {
       priceGbp: listing.priceGbp,
       multiCore: listing.chip.multiCore,
       seller: listing.seller,
+      grade:
+        listing.condition === 'third-party-refurbished' ? listing.grade : null,
       sourceUrl: listing.sourceUrl,
       retrievedDate: listing.retrievedDate,
       warrantyMonths: listing.warrantyMonths,
