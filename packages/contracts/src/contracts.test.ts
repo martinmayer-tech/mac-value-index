@@ -12,6 +12,7 @@ import {
   isWholePence,
   listingSchema,
   listingSnapshotSchema,
+  metalScoresFileSchema,
   parseContract,
   profileSchema,
   resultsIndexSchema,
@@ -252,4 +253,55 @@ describe('assertSupportedSchemaVersion', () => {
       }).toThrow(/a\.json failed validation:\n {2}schemaVersion: unsupported/);
     },
   );
+});
+
+describe('metal-scores.yaml', () => {
+  const file = {
+    schemaVersion: 1,
+    geekbenchVersion: '6',
+    chartUrl: 'https://browser.geekbench.com/metal-benchmarks',
+    instructions: 'Copy each score from the chart.',
+    scores: [
+      {
+        chipId: 'm1-max-10c-32g',
+        chartName: 'Apple M1 Max',
+        metal: 110000,
+        sourceUrl: 'https://browser.geekbench.com/metal-benchmarks',
+        retrievedDate: '2026-11-29',
+        note: null,
+      },
+      {
+        chipId: 'm2-8c-8g',
+        chartName: null,
+        metal: null,
+        sourceUrl: null,
+        retrievedDate: null,
+        note: null,
+      },
+    ],
+  };
+
+  it('accepts entered and not-yet-entered scores', () => {
+    expect(metalScoresFileSchema.safeParse(file).success).toBe(true);
+  });
+
+  it('needs a source and a date for an entered score', () => {
+    const [first, second] = file.scores;
+    const result = metalScoresFileSchema.safeParse({
+      ...file,
+      scores: [{...first, sourceUrl: null}, second],
+    });
+    expect(messages(result)).toEqual([
+      'scores.0: an entered score needs a sourceUrl and a retrievedDate',
+    ]);
+  });
+
+  it('rejects duplicate chips', () => {
+    const [first] = file.scores;
+    expect(
+      messages(
+        metalScoresFileSchema.safeParse({...file, scores: [first, first]}),
+      ),
+    ).toEqual(['scores: duplicate chip id "m1-max-10c-32g"']);
+  });
 });
