@@ -1,0 +1,1148 @@
+{
+ "products": [
+  {
+   "id": 8962982707516,
+   "title": "MacBook Pro 16-inch M2 Pro 12-core (Space Grey, 2023) - Good",
+   "handle": "macbook-pro-16-inch-m2-pro-12-core-space-grey-2023-good",
+   "product_type": "MacBook Pro 16-inch",
+   "body_html": "<p> </p>\n<p><meta charset=\"utf-8\"><span data-mce-fragment=\"1\">Apple updated the <a href=\"https://www.hoxtonmacs.co.uk/collections/refurbished-macbook-pro-16-inch-silicon\" title=\"Refurbished MacBook Pro 16-inch\">16-inch MacBook Pro</a> in January 2023, introducing the <a href=\"https://www.hoxtonmacs.co.uk/collections/refurbished-macbook-pro-m2?\" title=\"MacBook Pro M2\">M2 Pro and M2 Max chips</a></span><span data-mce-fragment=\"1\">. New features include support for HDMI 2.1 and for external displays up to 8K and faster WiFi 6E. Apple report improved battery life, now stating \"up to 22 hours\" is available. This cutting edge MacBook Pro M2 is now available here, <a href=\"https://www.hoxtonmacs.co.uk/pages/our-refurbishment-process\" title=\"Refurbishment Process\">refurbished</a>.<br></span><br></p>\n<h3>Spec</h3>\n<p><strong>Processor</strong> Apple M2 Pro chip 12-core CPU, 16-core Neural Engine and 19-core GPU</p>\n<p><strong>Display </strong>16.2-inch Liquid Retina XDR, 3456-by-2234 resolution and up to 120Hz ProMotion</p>\n<p><strong>Battery and Power</strong> 99.6-watt-hour lithium-polymer battery, 140W USB-C Power Adapter with USB-C to MagSafe 3 Cable</p>\n<p><strong>Connections</strong> SDXC card slot, HDMI 2.1 port, 3.5mm headphone jack, MagSafe 3 port, Three Thunderbolt 4 (USB-C) ports with support for: Charging, DisplayPort, Thunderbolt 4 (up to 40Gb/s) and USB 4 (up to 40Gb/s)</p>\n<p><strong>Keyboard and Trackpad</strong><span> </span>Full-size Backlit Magic Keyboard (US QWERTY) and Force Touch trackpad</p>\n<p><strong>Communications</strong> WiFi 6E (802.11ax) and Bluetooth 5.3</p>\n<p><meta charset=\"utf-8\"><strong>Audio</strong> High-fidelity six-speaker sound system with force-cancelling woofers and studio-quality three-mic array</p>\n<p><strong>Video Support </strong>Up to two external displays with up to 6K resolution at 60Hz over Thunderbolt, or one external display with up to 6K resolution at 60Hz over Thunderbolt and one external display with up to 4K resolution at 144Hz over HDMI, or one external display supported at 8K resolution at 60Hz or one external display at 4K resolution at 240Hz over HDMI</p>\n<p><meta charset=\"utf-8\"><strong>macOS</strong><span> <meta charset=\"utf-8\">15 Sequoia</span></p>\n<p><meta charset=\"utf-8\"><strong>Size and Weight</strong> (H)1.68 by (W)35.57 by (D)24.81cm, weighing 2.15kg</p>\n<p><strong>Boring Stuff </strong><i></i>Order No: MNW83 / MNW93 - Model No. A2780 (EMC 8103) - Model ID: Mac14,10</p>\n<h3>Performance</h3>\n<p><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\">Geekbench 6 Single Core - 2642</a></p>\n<p><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\">Geekbench 6 Multi Core - 14082<br><br></a></p>",
+   "tags": [
+    "Apple silicon",
+    "dropdowns",
+    "grade-a",
+    "laptop",
+    "macbook-pro-16-inch",
+    "space-grey"
+   ],
+   "options": [
+    {
+     "name": "Storage",
+     "position": 1,
+     "values": [
+      "512GB SSD",
+      "1TB SSD",
+      "2TB SSD",
+      "4TB SSD",
+      "8TB SSD"
+     ]
+    },
+    {
+     "name": "Memory",
+     "position": 2,
+     "values": [
+      "16GB",
+      "32GB"
+     ]
+    },
+    {
+     "name": "GPU",
+     "position": 3,
+     "values": [
+      "19-core"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48053681193276,
+     "title": "512GB SSD / 16GB / 19-core",
+     "price": "1145.00",
+     "available": true,
+     "sku": "A2780",
+     "option1": "512GB SSD",
+     "option2": "16GB",
+     "option3": "19-core"
+    },
+    {
+     "id": 48053681226044,
+     "title": "512GB SSD / 32GB / 19-core",
+     "price": "1445.00",
+     "available": false,
+     "sku": "A2780",
+     "option1": "512GB SSD",
+     "option2": "32GB",
+     "option3": "19-core"
+    },
+    {
+     "id": 48053681258812,
+     "title": "1TB SSD / 16GB / 19-core",
+     "price": "1245.00",
+     "available": true,
+     "sku": "A2780",
+     "option1": "1TB SSD",
+     "option2": "16GB",
+     "option3": "19-core"
+    },
+    {
+     "id": 48053681291580,
+     "title": "1TB SSD / 32GB / 19-core",
+     "price": "1545.00",
+     "available": false,
+     "sku": "A2780",
+     "option1": "1TB SSD",
+     "option2": "32GB",
+     "option3": "19-core"
+    },
+    {
+     "id": 48053681324348,
+     "title": "2TB SSD / 16GB / 19-core",
+     "price": "1395.00",
+     "available": false,
+     "sku": "A2780",
+     "option1": "2TB SSD",
+     "option2": "16GB",
+     "option3": "19-core"
+    },
+    {
+     "id": 48053681357116,
+     "title": "2TB SSD / 32GB / 19-core",
+     "price": "1695.00",
+     "available": true,
+     "sku": "A2780",
+     "option1": "2TB SSD",
+     "option2": "32GB",
+     "option3": "19-core"
+    },
+    {
+     "id": 48053681389884,
+     "title": "4TB SSD / 16GB / 19-core",
+     "price": "1595.00",
+     "available": false,
+     "sku": "A2780",
+     "option1": "4TB SSD",
+     "option2": "16GB",
+     "option3": "19-core"
+    },
+    {
+     "id": 48053681422652,
+     "title": "4TB SSD / 32GB / 19-core",
+     "price": "1895.00",
+     "available": false,
+     "sku": "A2780",
+     "option1": "4TB SSD",
+     "option2": "32GB",
+     "option3": "19-core"
+    },
+    {
+     "id": 48053681455420,
+     "title": "8TB SSD / 16GB / 19-core",
+     "price": "1995.00",
+     "available": false,
+     "sku": "A2780",
+     "option1": "8TB SSD",
+     "option2": "16GB",
+     "option3": "19-core"
+    },
+    {
+     "id": 48053681488188,
+     "title": "8TB SSD / 32GB / 19-core",
+     "price": "2295.00",
+     "available": false,
+     "sku": "A2780",
+     "option1": "8TB SSD",
+     "option2": "32GB",
+     "option3": "19-core"
+    }
+   ]
+  },
+  {
+   "id": 9030010863932,
+   "title": "Mac Studio M2 Ultra 24-core (2023) - Good",
+   "handle": "mac-studio-m2-ultra-24-core-2023-good",
+   "product_type": "Mac Studio",
+   "body_html": "<div data-region=\"main\" data-shogun-variant-id=\"62bc6c3e43e91800d044d0d6\" data-shogun-platform-type=\"shopify\" data-shogun-page-version-id=\"62bc6c3e43e91800d044d0d4\" data-shogun-page-id=\"62bc6c3e43e91800d044d0d5\" data-shogun-site-id=\"835ca7fa-7bf6-4620-8696-a5c9793327c4\" data-shogun-id=\"62bc6c3e43e91800d044d0d5\" class=\"shogun-root\">\n<div class=\"shg-c\" id=\"s-b13f708e-e83d-41de-9432-31a02abba8bb\">\n<p>The Apple Mac Studio received an update in 2023 with the introduction of the M2 Max and M2 Ultra chips. No changes were made to the chassis but other updates include Wi-Fi 6E, Bluetooth 5.3 and support for a 8K external display. Found here in the top of the range M2 Ultra configuration, making it the most powerful Mac to date. Make your next Mac Studio <a href=\"https://www.hoxtonmacs.co.uk/pages/our-refurbishment-process\" title=\"Hoxton Macs Refurbished\">refurbished</a>.<br> </p>\n<h3>Spec<br>\n</h3>\n<p><strong>Processor</strong> Apple M2 Ultra chip 24-core CPU with 16 performance cores and 8 high-efficiency cores, 32-core Neural Engine and 800GB/s memory bandwidth</p>\n<p><strong>Memory</strong> 64GB, 128GB or 192GB unified memory</p>\n<p><strong>Storage</strong> Configurable to 1TB, 2TB, 4TB or 8TB SSD</p>\n<p><strong>Audio</strong> Built in speaker, 3.5mm audio jack with advanced support for high-impedance headphones and HDMI with multi-channel audio output</p>\n<p><strong>Connections</strong> <em>Rear</em> - Four Thunderbolt 4 ports (with support for DisplayPort, USB 3.1 Gen 2 and 4), Two USB-A ports, HDMI 2.1 port and 10Gb Ethernet.  <em>Front</em> - Two Thunderbolt 4 ports and SDXC card slot.</p>\n<p><strong>Communications</strong> WiFi 6E (802.11ax), Bluetooth 5.3 and 10Gb Ethernet</p>\n<p><strong>Size and Weight</strong> (H)9.5 by (W)19.7 by (D)19.7cm, weighing 3.6kg</p>\n<p><strong>macOS</strong> 15 Sequoia</p>\n<p><strong>Video Support</strong> Support for up to eight displays</p>\n<ul>\n<li>Eight displays with up to 4K resolution at 60Hz</li>\n<li>Six displays with up to 6K resolution at 60Hz</li>\n<li>Three displays with up to 8K resolution at 60Hz</li>\n</ul>\n<p><strong>Boring Stuff </strong>Order No: MQH63 - Model No. A2901 (EMC 8292) - Model ID: Mac14,14<br><br></p>\n<h3>Performance</h3>\n<p><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\">Geekbench 6 Single Core - 2803</a></p>\n<p><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\">Geekbench 6 Multi Core - 21316</a></p>\n<p> </p>\n<h3>Key Features</h3>\n<p><strong>Good Condition</strong> This Mac Studio is professionally graded as Good Condition. It is fully functional with light signs of use, such as minor scuffs or marks on the enclosure, and offers great value.</p>\n</div>\n</div>",
+   "tags": [
+    "grade-a"
+   ],
+   "options": [
+    {
+     "name": "Memory",
+     "position": 1,
+     "values": [
+      "64GB",
+      "128GB",
+      "192GB"
+     ]
+    },
+    {
+     "name": "Storage",
+     "position": 2,
+     "values": [
+      "1TB SSD",
+      "2TB SSD",
+      "4TB SSD",
+      "8TB SSD"
+     ]
+    },
+    {
+     "name": "GPU",
+     "position": 3,
+     "values": [
+      "60-core",
+      "76-core"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48224584991036,
+     "title": "64GB / 1TB SSD / 60-core",
+     "price": "2945.00",
+     "available": true,
+     "sku": "A2901",
+     "option1": "64GB",
+     "option2": "1TB SSD",
+     "option3": "60-core"
+    },
+    {
+     "id": 48224585023804,
+     "title": "64GB / 1TB SSD / 76-core",
+     "price": "3045.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "64GB",
+     "option2": "1TB SSD",
+     "option3": "76-core"
+    },
+    {
+     "id": 48224585056572,
+     "title": "64GB / 2TB SSD / 60-core",
+     "price": "3145.00",
+     "available": true,
+     "sku": "A2901",
+     "option1": "64GB",
+     "option2": "2TB SSD",
+     "option3": "60-core"
+    },
+    {
+     "id": 48224585089340,
+     "title": "64GB / 2TB SSD / 76-core",
+     "price": "3245.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "64GB",
+     "option2": "2TB SSD",
+     "option3": "76-core"
+    },
+    {
+     "id": 48224585122108,
+     "title": "64GB / 4TB SSD / 60-core",
+     "price": "3345.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "64GB",
+     "option2": "4TB SSD",
+     "option3": "60-core"
+    },
+    {
+     "id": 48224585154876,
+     "title": "64GB / 4TB SSD / 76-core",
+     "price": "3445.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "64GB",
+     "option2": "4TB SSD",
+     "option3": "76-core"
+    },
+    {
+     "id": 48224585187644,
+     "title": "64GB / 8TB SSD / 60-core",
+     "price": "3845.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "64GB",
+     "option2": "8TB SSD",
+     "option3": "60-core"
+    },
+    {
+     "id": 48224585220412,
+     "title": "64GB / 8TB SSD / 76-core",
+     "price": "3945.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "64GB",
+     "option2": "8TB SSD",
+     "option3": "76-core"
+    },
+    {
+     "id": 48224585253180,
+     "title": "128GB / 1TB SSD / 60-core",
+     "price": "4945.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "128GB",
+     "option2": "1TB SSD",
+     "option3": "60-core"
+    },
+    {
+     "id": 48224585285948,
+     "title": "128GB / 1TB SSD / 76-core",
+     "price": "5045.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "128GB",
+     "option2": "1TB SSD",
+     "option3": "76-core"
+    },
+    {
+     "id": 48224585318716,
+     "title": "128GB / 2TB SSD / 60-core",
+     "price": "5145.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "128GB",
+     "option2": "2TB SSD",
+     "option3": "60-core"
+    },
+    {
+     "id": 48224585351484,
+     "title": "128GB / 2TB SSD / 76-core",
+     "price": "5245.00",
+     "available": true,
+     "sku": "A2901",
+     "option1": "128GB",
+     "option2": "2TB SSD",
+     "option3": "76-core"
+    },
+    {
+     "id": 48224585384252,
+     "title": "128GB / 4TB SSD / 60-core",
+     "price": "5345.00",
+     "available": true,
+     "sku": "A2901",
+     "option1": "128GB",
+     "option2": "4TB SSD",
+     "option3": "60-core"
+    },
+    {
+     "id": 48224585417020,
+     "title": "128GB / 4TB SSD / 76-core",
+     "price": "5445.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "128GB",
+     "option2": "4TB SSD",
+     "option3": "76-core"
+    },
+    {
+     "id": 48224585449788,
+     "title": "128GB / 8TB SSD / 60-core",
+     "price": "5845.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "128GB",
+     "option2": "8TB SSD",
+     "option3": "60-core"
+    },
+    {
+     "id": 48224585482556,
+     "title": "128GB / 8TB SSD / 76-core",
+     "price": "5945.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "128GB",
+     "option2": "8TB SSD",
+     "option3": "76-core"
+    },
+    {
+     "id": 48224585515324,
+     "title": "192GB / 1TB SSD / 60-core",
+     "price": "6945.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "192GB",
+     "option2": "1TB SSD",
+     "option3": "60-core"
+    },
+    {
+     "id": 48224585548092,
+     "title": "192GB / 1TB SSD / 76-core",
+     "price": "7045.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "192GB",
+     "option2": "1TB SSD",
+     "option3": "76-core"
+    },
+    {
+     "id": 48224585580860,
+     "title": "192GB / 2TB SSD / 60-core",
+     "price": "7145.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "192GB",
+     "option2": "2TB SSD",
+     "option3": "60-core"
+    },
+    {
+     "id": 48224585613628,
+     "title": "192GB / 2TB SSD / 76-core",
+     "price": "7245.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "192GB",
+     "option2": "2TB SSD",
+     "option3": "76-core"
+    },
+    {
+     "id": 48224585646396,
+     "title": "192GB / 4TB SSD / 60-core",
+     "price": "7345.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "192GB",
+     "option2": "4TB SSD",
+     "option3": "60-core"
+    },
+    {
+     "id": 48224585679164,
+     "title": "192GB / 4TB SSD / 76-core",
+     "price": "7445.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "192GB",
+     "option2": "4TB SSD",
+     "option3": "76-core"
+    },
+    {
+     "id": 48224585711932,
+     "title": "192GB / 8TB SSD / 60-core",
+     "price": "7845.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "192GB",
+     "option2": "8TB SSD",
+     "option3": "60-core"
+    },
+    {
+     "id": 48224585744700,
+     "title": "192GB / 8TB SSD / 76-core",
+     "price": "7945.00",
+     "available": false,
+     "sku": "A2901",
+     "option1": "192GB",
+     "option2": "8TB SSD",
+     "option3": "76-core"
+    }
+   ]
+  },
+  {
+   "id": 8453430378812,
+   "title": "MacBook Air 13-inch M2 (Starlight, 2022) - Fair",
+   "handle": "macbook-air-13-inch-m2-starlight-2022-fair",
+   "product_type": "MacBook Air 13-inch",
+   "body_html": "<p> </p>\n<div>Apple introduced the M2 MacBook Air in 2022 bringing a redesigned chassis similar to that found in the 14 and 16-inch M1 MacBook Pro. The Gold colour found on previous models has been discontinued and two new colours introduced (Starlight and Midnight). Other changes include the reintroduction of MagSafe charging and a 1080p FaceTime HD camera.<br>\n</div>\n<p><span><br><meta charset=\"utf-8\"></span></p>\n<h3 style=\"text-align: left;\">Spec</h3>\n<p style=\"text-align: left;\"><strong>Processor </strong>Apple M2 chip 8-core CPU with 4 performance cores and 4 efficiency cores, 16-core Neural Engine and 100GB/s memory bandwidth<span></span></p>\n<p style=\"text-align: left;\"><strong>Display </strong>13.6-inch Liquid Retina LED-backlit display, 2560x1664 resolution, 500 nits brightness, wide colour (P3) and True Tone technology</p>\n<p style=\"text-align: left;\"><strong>Graphics </strong>Configurable to 8-core or 10-core<strong><br></strong></p>\n<p style=\"text-align: left;\"><strong>Storage </strong>Configurable to 256GB, 512GB, 1TB or 2TB SSD</p>\n<p style=\"text-align: left;\"><strong>Camera<span> </span></strong>1080p FaceTime HD camera</p>\n<p style=\"text-align: left;\"><strong></strong><strong>Connections</strong><span> Two Thunderbolt ports with support for USB 3.1 Gen 2 / USB 4, DisplayPort and charging, MagSafe 3 charging port and 3.5mm headphone hack</span><br></p>\n<p style=\"text-align: left;\"><strong>Keyboard and Trackpad </strong>Full-size backlit Keyboard (US QWERTY) and Force Touch trackpad</p>\n<p style=\"text-align: left;\"><strong>Touch ID </strong>Integrated Touch ID sensor with Apple Pay</p>\n<p style=\"text-align: left;\"><strong>Communications</strong><span> </span>Wi-Fi 802.11ax and Bluetooth 5.0</p>\n<p style=\"text-align: left;\"><meta charset=\"utf-8\"><strong></strong><strong>Video Support</strong> One external 6K display with 6016 by 3384 resolution at 60 Hz</p>\n<p style=\"text-align: left;\"><meta charset=\"utf-8\"><strong>macOS</strong><span> <meta charset=\"utf-8\">15 Sequoia</span></p>\n<p style=\"text-align: left;\"><meta charset=\"utf-8\"><strong>Size and Weight</strong> (H)1.13 by (W)30.41 by (D)21.5cm, weighing 1.24kg</p>\n<p style=\"text-align: left;\"><strong>Power</strong><span> <meta charset=\"utf-8\">(<em>8-core)</em> Apple 30W USB-C Power Adapter or (<em>10-core)</em> Apple <meta charset=\"utf-8\">35W Dual Port USB-C Power Adapter with MagSafe 3 cable</span><br><br></p>\n<p style=\"text-align: left;\"><strong>Boring Stuff</strong><span> Apple Order No: MLY13 / MLY23 - Apple Model No. A2681 (EMC 4074) - Model ID: Mac14,2<br><br></span></p>\n<h3 style=\"text-align: left;\">Performance</h3>\n<p style=\"text-align: left;\"><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\">Geekbench 6 Single Core - 2574</a></p>\n<p style=\"text-align: left;\"><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\">Geekbench 6 Multi Core - 9650<br><br></a></p>",
+   "tags": [
+    "Apple silicon",
+    "dropdowns",
+    "grade-a",
+    "laptop",
+    "macbook-air-13-inch",
+    "starlight"
+   ],
+   "options": [
+    {
+     "name": "Storage",
+     "position": 1,
+     "values": [
+      "256GB SSD",
+      "512GB SSD",
+      "1TB SSD",
+      "2TB SSD"
+     ]
+    },
+    {
+     "name": "Memory",
+     "position": 2,
+     "values": [
+      "8GB",
+      "16GB",
+      "24GB"
+     ]
+    },
+    {
+     "name": "GPU",
+     "position": 3,
+     "values": [
+      "8-Core",
+      "10-Core"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 45600014827836,
+     "title": "256GB SSD / 8GB / 8-Core",
+     "price": "565.00",
+     "available": true,
+     "sku": "A2681",
+     "option1": "256GB SSD",
+     "option2": "8GB",
+     "option3": "8-Core"
+    },
+    {
+     "id": 45600014860604,
+     "title": "256GB SSD / 8GB / 10-Core",
+     "price": "575.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "256GB SSD",
+     "option2": "8GB",
+     "option3": "10-Core"
+    },
+    {
+     "id": 45600014893372,
+     "title": "256GB SSD / 16GB / 10-Core",
+     "price": "705.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "256GB SSD",
+     "option2": "16GB",
+     "option3": "10-Core"
+    },
+    {
+     "id": 55096039997826,
+     "title": "256GB SSD / 16GB / 8-Core",
+     "price": "695.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "256GB SSD",
+     "option2": "16GB",
+     "option3": "8-Core"
+    },
+    {
+     "id": 45600014926140,
+     "title": "256GB SSD / 24GB / 8-Core",
+     "price": "805.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "256GB SSD",
+     "option2": "24GB",
+     "option3": "8-Core"
+    },
+    {
+     "id": 45600014958908,
+     "title": "256GB SSD / 24GB / 10-Core",
+     "price": "815.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "256GB SSD",
+     "option2": "24GB",
+     "option3": "10-Core"
+    },
+    {
+     "id": 45600014991676,
+     "title": "512GB SSD / 8GB / 8-Core",
+     "price": "615.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "512GB SSD",
+     "option2": "8GB",
+     "option3": "8-Core"
+    },
+    {
+     "id": 45600015024444,
+     "title": "512GB SSD / 8GB / 10-Core",
+     "price": "625.00",
+     "available": true,
+     "sku": "A2681",
+     "option1": "512GB SSD",
+     "option2": "8GB",
+     "option3": "10-Core"
+    },
+    {
+     "id": 45600015057212,
+     "title": "512GB SSD / 16GB / 8-Core",
+     "price": "745.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "512GB SSD",
+     "option2": "16GB",
+     "option3": "8-Core"
+    },
+    {
+     "id": 45600015089980,
+     "title": "512GB SSD / 16GB / 10-Core",
+     "price": "755.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "512GB SSD",
+     "option2": "16GB",
+     "option3": "10-Core"
+    },
+    {
+     "id": 45600015122748,
+     "title": "512GB SSD / 24GB / 8-Core",
+     "price": "855.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "512GB SSD",
+     "option2": "24GB",
+     "option3": "8-Core"
+    },
+    {
+     "id": 45600015155516,
+     "title": "512GB SSD / 24GB / 10-Core",
+     "price": "865.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "512GB SSD",
+     "option2": "24GB",
+     "option3": "10-Core"
+    },
+    {
+     "id": 45600015188284,
+     "title": "1TB SSD / 8GB / 8-Core",
+     "price": "665.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "1TB SSD",
+     "option2": "8GB",
+     "option3": "8-Core"
+    },
+    {
+     "id": 45600015221052,
+     "title": "1TB SSD / 8GB / 10-Core",
+     "price": "675.00",
+     "available": true,
+     "sku": "A2681",
+     "option1": "1TB SSD",
+     "option2": "8GB",
+     "option3": "10-Core"
+    },
+    {
+     "id": 45600015286588,
+     "title": "1TB SSD / 16GB / 8-Core",
+     "price": "795.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "1TB SSD",
+     "option2": "16GB",
+     "option3": "8-Core"
+    },
+    {
+     "id": 45600015319356,
+     "title": "1TB SSD / 16GB / 10-Core",
+     "price": "865.00",
+     "available": true,
+     "sku": "A2681",
+     "option1": "1TB SSD",
+     "option2": "16GB",
+     "option3": "10-Core"
+    },
+    {
+     "id": 45600015352124,
+     "title": "1TB SSD / 24GB / 8-Core",
+     "price": "905.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "1TB SSD",
+     "option2": "24GB",
+     "option3": "8-Core"
+    },
+    {
+     "id": 45600015384892,
+     "title": "1TB SSD / 24GB / 10-Core",
+     "price": "915.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "1TB SSD",
+     "option2": "24GB",
+     "option3": "10-Core"
+    },
+    {
+     "id": 45600015417660,
+     "title": "2TB SSD / 16GB / 8-Core",
+     "price": "895.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "2TB SSD",
+     "option2": "16GB",
+     "option3": "8-Core"
+    },
+    {
+     "id": 45600015450428,
+     "title": "2TB SSD / 24GB / 8-Core",
+     "price": "1005.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "2TB SSD",
+     "option2": "24GB",
+     "option3": "8-Core"
+    },
+    {
+     "id": 55017525870978,
+     "title": "2TB SSD / 24GB / 10-Core",
+     "price": "1015.00",
+     "available": false,
+     "sku": "A2681",
+     "option1": "2TB SSD",
+     "option2": "24GB",
+     "option3": "10-Core"
+    }
+   ]
+  },
+  {
+   "id": 15410060919170,
+   "title": "MacBook Pro 14-inch M5 Max 18-core (Space Black, 2026) - Premium",
+   "handle": "macbook-pro-14-inch-m5-max-18-core-space-black-2026-premium",
+   "product_type": "MacBook Pro 14-inch",
+   "body_html": "<p><br></p>\n<p><meta charset=\"utf-8\">Released in 2026, the 14-inch <a title=\"MacBook Pro M5 Collection\" href=\"https://www.hoxtonmacs.co.uk/collections/macbook-pro-m5\">MacBook Pro M5 Max</a> packs the M5 generation's most powerful chip into Apple's most portable pro laptop, built for professionals who need serious GPU muscle and memory bandwidth. Available with a 32-core or 40-core GPU, up to 128GB of unified memory and up to 8TB of storage.</p>\n<h3>Spec</h3>\n<p><br></p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Processor</strong> Apple M5 Max chip 18-core CPU with 6 super cores and 12 performance cores. Available as 32-core GPU (460GB/s memory bandwidth) or 40-core GPU (614GB/s memory bandwidth), 16-core Neural Engine, Neural Accelerators and hardware-accelerated ray tracing</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Display</strong> 14.2-inch Liquid Retina XDR display, 3024x1964 native resolution at 254 pixels per inch, 1,000,000:1 contrast ratio, 1,000 nits sustained full-screen brightness and 1,600 nits peak (HDR), up to 1,000 nits SDR outdoor brightness, 1 billion colours, wide colour (P3), True Tone technology and ProMotion up to 120Hz</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Graphics</strong> 32-core GPU (with 36GB memory) or 40-core GPU (with 48GB, 64GB or 128GB memory)</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Storage</strong> Configurable to 2TB, 4TB or 8TB SSD</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Memory</strong> 36GB (32-core GPU) or 48GB, 64GB or 128GB (40-core GPU)</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Camera</strong> 12MP Center Stage camera with Desk View and 1080p HD video recording</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Connections</strong> Three Thunderbolt 5 ports with support for USB 4, DisplayPort, Thunderbolt 5 up to 120Gb/s and charging, HDMI port, SDXC card slot, MagSafe 3 charging port and 3.5mm headphone jack</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Keyboard and Trackpad</strong> Backlit Magic Keyboard (US QWERTY) with 12 full-height function keys and Force Touch trackpad</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Touch ID</strong> Integrated Touch ID sensor with Apple Pay</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Communications</strong> Apple N1 wireless chip with Wi-Fi 7 (802.11be), Bluetooth 6 and Thread networking technology</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Audio</strong> High-fidelity six-speaker sound system with force-cancelling woofers, wide stereo sound, support for Spatial Audio with Dolby Atmos, studio-quality three-mic array with directional beamforming, Voice Isolation and Wide Spectrum microphone modes</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Video Support</strong> Up to four external displays: one at 8K 60Hz, 5K 120Hz or 4K 240Hz, plus a second at 5K 120Hz or 4K 200Hz</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Battery</strong> 72.4-watt-hour lithium-polymer battery</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>macOS 26 Tahoe</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Size and Weight</strong> (H)1.55 by (W)31.26 by (D)22.12cm, weighing 1.62kg</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Power</strong> Apple 96W USB-C Power Adapter with USB-C to MagSafe 3 cable (2m)</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Boring Stuff </strong>Apple Order No: MGDU4B/A – Apple Model No. <span>A3427</span> (EMC 8935) – Model ID: <span>Mac17,7</span></p>\n<p><a href=\"https://www.apple.com/ca/environment/pdf/products/notebooks/MacBook_Pro_M5_Pro_or_M5_Max_PER_Mar2026.pdf\" title=\"Environmental Report\"><strong>Environmental Report</strong></a></p>\n<p><br></p>\n<h3>Performance</h3>\n<p><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\">Geekbench 6 Single Core - 4275</a></p>\n<p><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\">Geekbench 6 Multi Core - 28948<br></a><br><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\" title=\"Geekbench Metal\">Geekbench Metal - 225880 40-core GPU</a></p>\n<h3>Key Features </h3>\n<p><meta charset=\"utf-8\"><strong>Premium Condition</strong> <meta charset=\"utf-8\"><span>This MacBook Pro is professionally graded as Premium Condition, our highest grade, meaning it is fully functional and indistinguishable from new with no visible marks on the casing or display. Also has less than 10 battery cycles. </span></p>\n<p><meta charset=\"utf-8\"><strong>Space Black Finish</strong> Finished in Space Black with a breakthrough anodisation seal that reduces fingerprints, this MacBook Pro brings a deep, understated look to any professional setup.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Powerful Apple Silicon</strong> Equipped with Apple's M5 Max chip and its 18-core CPU, this MacBook Pro is built for the heaviest professional workloads.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Stunning 14.2-inch Liquid Retina XDR Display</strong> Featuring a 14.2-inch Liquid Retina XDR display with 3024 x 1964 resolution, ProMotion up to 120Hz, 1 billion colours, P3 wide colour gamut, True Tone and 1,600 nits peak HDR brightness, this screen delivers reference-quality colour and contrast.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Next-Level Graphics Performance</strong> With up to a 40-core GPU, hardware-accelerated ray tracing and Neural Accelerators in every core, the M5 Max tears through 3D rendering, colour grading, 8K video editing and on-device AI workloads.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Massive Memory &amp; Bandwidth</strong> Configurable up to 128GB of unified memory with 614GB/s of bandwidth, giving you the headroom for large datasets, LLMs and multi-stream 8K timelines that would bring lesser machines to a halt.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Pro-Grade Ports &amp; Connectivity</strong> Comes equipped with three Thunderbolt 5 ports supporting transfer speeds up to 120Gb/s, plus HDMI, an SDXC card slot, MagSafe 3 charging and a headphone jack. Drive up to four external displays. Wi-Fi 7 and Bluetooth 6 keep wireless just as fast.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Built for Creative Work</strong> A 12MP Center Stage camera with Desk View, a studio-quality three-mic array and a six-speaker sound system with Spatial Audio make calls, recording and playback genuinely professional.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>Apple Intelligence Ready</strong> The M5 Max chip is engineered to take full advantage of Apple Intelligence, enabling fast, efficient performance for on-device AI and machine learning tasks built into the latest macOS features.</p>",
+   "tags": [
+    "Apple silicon",
+    "dropdowns",
+    "grade-a",
+    "laptop",
+    "macbook-pro-14-inch",
+    "space-black"
+   ],
+   "options": [
+    {
+     "name": "Storage",
+     "position": 1,
+     "values": [
+      "2TB SSD",
+      "4TB SSD",
+      "8TB SSD"
+     ]
+    },
+    {
+     "name": "Memory",
+     "position": 2,
+     "values": [
+      "36GB",
+      "48GB",
+      "64GB",
+      "128GB"
+     ]
+    },
+    {
+     "name": "Glass",
+     "position": 3,
+     "values": [
+      "Standard",
+      "Nano-texture"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 56958704681346,
+     "title": "2TB SSD / 36GB / Standard",
+     "price": "3440.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "2TB SSD",
+     "option2": "36GB",
+     "option3": "Standard"
+    },
+    {
+     "id": 56958704714114,
+     "title": "2TB SSD / 36GB / Nano-texture",
+     "price": "3570.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "2TB SSD",
+     "option2": "36GB",
+     "option3": "Nano-texture"
+    },
+    {
+     "id": 56958704746882,
+     "title": "2TB SSD / 48GB / Standard",
+     "price": "3950.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "2TB SSD",
+     "option2": "48GB",
+     "option3": "Standard"
+    },
+    {
+     "id": 56958704779650,
+     "title": "2TB SSD / 48GB / Nano-texture",
+     "price": "4080.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "2TB SSD",
+     "option2": "48GB",
+     "option3": "Nano-texture"
+    },
+    {
+     "id": 56958704812418,
+     "title": "2TB SSD / 64GB / Standard",
+     "price": "4290.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "2TB SSD",
+     "option2": "64GB",
+     "option3": "Standard"
+    },
+    {
+     "id": 56958704845186,
+     "title": "2TB SSD / 64GB / Nano-texture",
+     "price": "4420.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "2TB SSD",
+     "option2": "64GB",
+     "option3": "Nano-texture"
+    },
+    {
+     "id": 56958704877954,
+     "title": "2TB SSD / 128GB / Standard",
+     "price": "5650.00",
+     "available": true,
+     "sku": "A3427",
+     "option1": "2TB SSD",
+     "option2": "128GB",
+     "option3": "Standard"
+    },
+    {
+     "id": 56958704910722,
+     "title": "2TB SSD / 128GB / Nano-texture",
+     "price": "5780.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "2TB SSD",
+     "option2": "128GB",
+     "option3": "Nano-texture"
+    },
+    {
+     "id": 56958704943490,
+     "title": "4TB SSD / 36GB / Standard",
+     "price": "4315.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "4TB SSD",
+     "option2": "36GB",
+     "option3": "Standard"
+    },
+    {
+     "id": 56958704976258,
+     "title": "4TB SSD / 36GB / Nano-texture",
+     "price": "4445.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "4TB SSD",
+     "option2": "36GB",
+     "option3": "Nano-texture"
+    },
+    {
+     "id": 56958705009026,
+     "title": "4TB SSD / 48GB / Standard",
+     "price": "4825.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "4TB SSD",
+     "option2": "48GB",
+     "option3": "Standard"
+    },
+    {
+     "id": 56958705041794,
+     "title": "4TB SSD / 48GB / Nano-texture",
+     "price": "4955.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "4TB SSD",
+     "option2": "48GB",
+     "option3": "Nano-texture"
+    },
+    {
+     "id": 56958705074562,
+     "title": "4TB SSD / 64GB / Standard",
+     "price": "5165.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "4TB SSD",
+     "option2": "64GB",
+     "option3": "Standard"
+    },
+    {
+     "id": 56958705107330,
+     "title": "4TB SSD / 64GB / Nano-texture",
+     "price": "5295.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "4TB SSD",
+     "option2": "64GB",
+     "option3": "Nano-texture"
+    },
+    {
+     "id": 56958705140098,
+     "title": "4TB SSD / 128GB / Standard",
+     "price": "6500.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "4TB SSD",
+     "option2": "128GB",
+     "option3": "Standard"
+    },
+    {
+     "id": 56958705172866,
+     "title": "4TB SSD / 128GB / Nano-texture",
+     "price": "6630.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "4TB SSD",
+     "option2": "128GB",
+     "option3": "Nano-texture"
+    },
+    {
+     "id": 56958705205634,
+     "title": "8TB SSD / 36GB / Standard",
+     "price": "6015.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "8TB SSD",
+     "option2": "36GB",
+     "option3": "Standard"
+    },
+    {
+     "id": 56958705238402,
+     "title": "8TB SSD / 36GB / Nano-texture",
+     "price": "6145.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "8TB SSD",
+     "option2": "36GB",
+     "option3": "Nano-texture"
+    },
+    {
+     "id": 56958705271170,
+     "title": "8TB SSD / 48GB / Standard",
+     "price": "6525.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "8TB SSD",
+     "option2": "48GB",
+     "option3": "Standard"
+    },
+    {
+     "id": 56958705303938,
+     "title": "8TB SSD / 48GB / Nano-texture",
+     "price": "6655.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "8TB SSD",
+     "option2": "48GB",
+     "option3": "Nano-texture"
+    },
+    {
+     "id": 56958705336706,
+     "title": "8TB SSD / 64GB / Standard",
+     "price": "6865.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "8TB SSD",
+     "option2": "64GB",
+     "option3": "Standard"
+    },
+    {
+     "id": 56958705369474,
+     "title": "8TB SSD / 64GB / Nano-texture",
+     "price": "6995.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "8TB SSD",
+     "option2": "64GB",
+     "option3": "Nano-texture"
+    },
+    {
+     "id": 56958705402242,
+     "title": "8TB SSD / 128GB / Standard",
+     "price": "8200.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "8TB SSD",
+     "option2": "128GB",
+     "option3": "Standard"
+    },
+    {
+     "id": 56958705435010,
+     "title": "8TB SSD / 128GB / Nano-texture",
+     "price": "8345.00",
+     "available": false,
+     "sku": "A3427",
+     "option1": "8TB SSD",
+     "option2": "128GB",
+     "option3": "Nano-texture"
+    }
+   ]
+  },
+  {
+   "id": 15413450015106,
+   "title": "Apple iPhone 17 Pro - Premium",
+   "handle": "apple-iphone-17-pro-premium",
+   "product_type": "iPhone",
+   "body_html": "<p class=\"p1\"><meta charset=\"utf-8\">Released in September 2025, the iPhone 17 Pro delivers next-level performance powered by the A19 Pro chip, an advanced Pro camera system and a stunning 6.3-inch Super Retina XDR display, bringing pro-level performance to everything you do.<br></p>\n<p class=\"p2\"><br></p>\n<h3 class=\"p3\"><b>Specification</b></h3>\n<p class=\"p4\"><b></b><br></p>\n<p class=\"p1\"><b>Display </b>6.3-inch Super Retina XDR OLED display with 2622x1206-pixel resolution at 460 ppi, Dynamic Island, Always-On display, HDR, True Tone, Wide colour (P3) and Haptic Touch, Fingerprint-resistant oleophobic coating, Anti-reflective coating</p>\n<p class=\"p2\"><br></p>\n<p class=\"p2\"> </p>\n<p class=\"p1\"><b>Chip </b>A19 Pro chip with 6-core CPU (2 performance and 4 efficiency cores), 6-core GPU, 16-core Neural Engine and Hardware-accelerated ray tracing. </p>\n<p class=\"p2\"><br></p>\n<p class=\"p2\"> </p>\n<p class=\"p1\"><b>Storage </b>Configurable to 256GB, 512GB or 1TB</p>\n<p class=\"p2\"><br></p>\n<p class=\"p2\"> </p>\n<p class=\"p1\"><b>Rear Camera </b>48MP Pro camera system - 24mm, ƒ/1.78 aperture, second‑generation sensor‑shift optical image stabilisation, 100% Focus Pixels, support for super‑high‑resolution photos (24MP and 48MP)</p>\n<p class=\"p1\"><br>Also enables 12MP 2x Telephoto: 48mm, ƒ/1.78 aperture, second-generation sensor‑shift optical image stabilisation, 100% Focus Pixels</p>\n<p class=\"p1\"><br>48MP Ultra Wide: 13mm, ƒ/2.2 aperture and 120° field of view, Hybrid Focus Pixels, super-high-resolution photos (48MP)</p>\n<p class=\"p1\">48MP Fusion Telephoto: 100mm (4x), ƒ/2.8 aperture, Hybrid Focus Pixels, 3D sensor‑shift optical image stabilisation and autofocus<br><br>Also enables 12MP optical-quality 8x Telephoto: 200mm, ƒ/2.8 aperture, Hybrid Focus Pixels, 3D sensor-shift optical image stabilisation and autofocus</p>\n<p class=\"p1\"><br>8x optical zoom in, 2x optical zoom out; 16x optical zoom range</p>\n<p class=\"p1\"><br>Digital zoom up to 40x</p>\n<p class=\"p1\"><br>Customisable default lens (Fusion)</p>\n<p class=\"p1\"><br>Sapphire crystal lens cover</p>\n<p class=\"p1\"><br>Adaptive True Tone flash</p>\n<p class=\"p1\"><br>Photonic Engine</p>\n<p class=\"p1\"><br>Deep Fusion</p>\n<p class=\"p1\"><br>Smart HDR 5</p>\n<p class=\"p1\"><br>Next-generation portraits with Focus and Depth Control</p>\n<p class=\"p1\"><br>Portrait Lighting with six effects</p>\n<p class=\"p1\"><br>Night mode</p>\n<p class=\"p1\"><br>Panorama (up to 63MP)</p>\n<p class=\"p1\"><br>Latest-generation Photographic Styles</p>\n<p class=\"p1\"><br>Spatial photos</p>\n<p class=\"p1\"><br>48MP macro photography</p>\n<p class=\"p1\"><br>ProRAW</p>\n<p class=\"p1\"><br>Wide colour capture for photos and Live Photos</p>\n<p class=\"p1\"><br>Lens correction (Ultra Wide)</p>\n<p class=\"p1\"><br>Advanced red-eye correction</p>\n<p class=\"p1\"><br>Auto image stabilisation<br><br>Brust mode<br><br></p>\n<p class=\"p1\"> </p>\n<p class=\"p1\"><strong>Front Camera</strong><i> </i>18MP Center Stage camera</p>\n<p class=\"p1\"><br>ƒ/1.9 aperture</p>\n<p class=\"p1\"><br>Autofocus with Focus Pixels</p>\n<p class=\"p1\"><br>Retina Flash<br><br>Centre Stage for photos and video </p>\n<p class=\"p1\">Ultra-stabilised video</p>\n<p class=\"p1\">Dual Capture</p>\n<p class=\"p1\"><br>Photonic Engine</p>\n<p class=\"p1\"><br>Deep Fusion</p>\n<p class=\"p1\"><br>Smart HDR 5</p>\n<p class=\"p1\"><br>Next-generation portraits with Focus and Depth Control</p>\n<p class=\"p1\"><br>Portrait Lighting with six effects</p>\n<p class=\"p1\"><br>Animoji and Memoji</p>\n<p class=\"p1\"><br>Night mode</p>\n<p class=\"p1\"><br>Latest-generation Photo­graphic Styles</p>\n<p class=\"p1\"><br>Apple ProRAW</p>\n<p class=\"p1\"><br>Wide colour capture for photos and Live Photos</p>\n<p class=\"p1\"><br>Lens correction</p>\n<p class=\"p1\"><br>Auto image stabilisation</p>\n<p class=\"p1\"><br>Night mode Time-lapse</p>\n<p class=\"p1\"><br>Spatial Audio and stereo recording<br><br></p>\n<p class=\"p2\"><br></p>\n<p class=\"p2\"> </p>\n<p class=\"p1\"><b>Video Recording </b>4K Dolby Vision video recording at up to 120 fps (Fusion), 1080p slo-mo up to 240 fps, Time-lapse video with stabilisation (with Night mode), Audio zoom, True Tone flash, Cinematic video stabilisation, continuous autofocus, Spatial Audio and stereo recording, four studio-quality mics, wind noise reduction </p>\n<p class=\"p2\"><br></p>\n<p class=\"p2\"> </p>\n<p class=\"p1\"><b>Face ID </b>Enabled by TrueDepth using Center Stage camera</p>\n<p class=\"p2\"><br></p>\n<p class=\"p1\"> </p>\n<p class=\"p1\"><b>Wireless</b> 5G, Wi-Fi 7 (802.11be) with 2x2 MIMO, Bluetooth 6, NFC and Express Cards with Power Reserve</p>\n<p class=\"p1\"> </p>\n<p class=\"p1\"><br><b>Features</b> Apple Pay, Siri, FaceTime Audio and Video, Emergency SOS via satellite, Crash Detection, Apple Intelligence</p>\n<p class=\"p2\"><br></p>\n<p class=\"p2\"> </p>\n<p class=\"p1\"><b>Connectors </b>USB-C port with support for: Charging, DisplayPort and USB 3. MagSafe wireless charging up to 25W compatible with Qi2. Fast Charge capable with 20W or higher adapter. Support for Dual SIM (nano-SIM and eSIM).</p>\n<p class=\"p1\"> </p>\n<p class=\"p1\"><strong>Buttons </strong>Action button (Silent mode, Focus, Camera, Torch, Voice Memo, Recognise Music, Translate, Magnifier, Controls, Shortcut, Visual Intelligence and Accessibility), Camera Control (Exposure, Depth, Zoom, Cameras, Styles, Tone)</p>\n<p class=\"p2\"> </p>\n<p class=\"p1\"><strong>Splash, Water and Dust Resistant</strong> Rated IP68 - maximum depth of 6 metres up to 30 minutes) under IEC standard 60529</p>\n<p class=\"p2\"><br></p>\n<p class=\"p2\"> </p>\n<p class=\"p1\"><b>Size and Weight </b>(H)150 by (W)71.9 by (D)8.75 mm, weighing 204g</p>\n<p class=\"p2\"><br></p>\n<p class=\"p2\"> </p>\n<p class=\"p1\"><b>Boring Stuff</b><i>  </i>Model ID: iPhone18,1 - Apple Model Number: <span>A3523 (EMC 8958)<br><br><br></span></p>\n<p class=\"p1\"> </p>\n<p class=\"p1\"><a title=\"iPhone 17 Pro Environment Report\" href=\"https://www.apple.com/jp/environment/pdf/products/iphone/iPhone_17_Pro_and_iPhone_17_Pro_Max_PER_Sept2025.pdf\"><strong>Environment Report</strong></a></p>\n<p class=\"p2\"> </p>\n<h3 class=\"p3\"><b>Performance</b></h3>\n<p class=\"p4\"><b></b><br></p>\n<p class=\"p1\"><span class=\"s1\"><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\"><b>Geekbench 6 Single-core - 3773</b></a></span></p>\n<p class=\"p1\"><span class=\"s1\"><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\"><b>Geekbench 6 Multi-core - 9783</b></a></span></p>\n<p class=\"p1\"><span class=\"s1\"><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\"><b>Geekbench Metal - 45502</b></a></span></p>\n<p class=\"p1\"> </p>\n<h3><b>Key Features</b></h3>\n<p><b>Premium Condition:</b> This iPhone 17 Pro is in premium condition, making it virtually indistinguishable from brand new. It shows no visible signs of wear and comes beautifully presented in premium packaging with less than 10 battery cycles.</p>",
+   "tags": [
+    "grade-a"
+   ],
+   "options": [
+    {
+     "name": "Colour",
+     "position": 1,
+     "values": [
+      "Silver",
+      "Cosmic Orange",
+      "Deep Blue"
+     ]
+    },
+    {
+     "name": "Storage",
+     "position": 2,
+     "values": [
+      "256GB",
+      "512GB",
+      "1TB"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 56969740779906,
+     "title": "Silver / 256GB",
+     "price": "965.00",
+     "available": false,
+     "sku": "A3523",
+     "option1": "Silver",
+     "option2": "256GB",
+     "option3": null
+    },
+    {
+     "id": 56969740812674,
+     "title": "Silver / 512GB",
+     "price": "1125.00",
+     "available": false,
+     "sku": "A3523",
+     "option1": "Silver",
+     "option2": "512GB",
+     "option3": null
+    },
+    {
+     "id": 56969740845442,
+     "title": "Silver / 1TB",
+     "price": "1325.00",
+     "available": false,
+     "sku": "A3523",
+     "option1": "Silver",
+     "option2": "1TB",
+     "option3": null
+    },
+    {
+     "id": 56969740878210,
+     "title": "Cosmic Orange / 256GB",
+     "price": "965.00",
+     "available": false,
+     "sku": "A3523",
+     "option1": "Cosmic Orange",
+     "option2": "256GB",
+     "option3": null
+    },
+    {
+     "id": 56969740910978,
+     "title": "Cosmic Orange / 512GB",
+     "price": "1125.00",
+     "available": false,
+     "sku": "A3523",
+     "option1": "Cosmic Orange",
+     "option2": "512GB",
+     "option3": null
+    },
+    {
+     "id": 56969740943746,
+     "title": "Cosmic Orange / 1TB",
+     "price": "1325.00",
+     "available": false,
+     "sku": "A3523",
+     "option1": "Cosmic Orange",
+     "option2": "1TB",
+     "option3": null
+    },
+    {
+     "id": 56969740976514,
+     "title": "Deep Blue / 256GB",
+     "price": "965.00",
+     "available": false,
+     "sku": "A3523",
+     "option1": "Deep Blue",
+     "option2": "256GB",
+     "option3": null
+    },
+    {
+     "id": 56969741009282,
+     "title": "Deep Blue / 512GB",
+     "price": "1125.00",
+     "available": false,
+     "sku": "A3523",
+     "option1": "Deep Blue",
+     "option2": "512GB",
+     "option3": null
+    },
+    {
+     "id": 56969741042050,
+     "title": "Deep Blue / 1TB",
+     "price": "1325.00",
+     "available": false,
+     "sku": "A3523",
+     "option1": "Deep Blue",
+     "option2": "1TB",
+     "option3": null
+    }
+   ]
+  },
+  {
+   "id": 15340495143298,
+   "title": "MacBook Neo (Indigo, 2026) - Fair",
+   "handle": "macbook-neo-indigo-2026-fair",
+   "product_type": "MacBook Neo",
+   "body_html": "<div>Stylish, refreshingly affordable, and built around Apple's most efficient silicon, the 2026 MacBook Neo 13-inch marks Apple's most accessible MacBook in years. Powered by the A18 Pro chip, it brings serious capability into a fanless, ultra-portable laptop body. With Apple Intelligence built in, a sharp Liquid Retina display, the MacBook Neo is designed for students, everyday users, and anyone after a no-fuss Apple laptop without the price tag.</div>\n<p> </p>\n<h3 style=\"text-align: left;\">Spec</h3>\n<p style=\"text-align: left;\"><strong>Processor </strong>Apple A18 Pro chip 6-core CPU with 2 performance cores and 4 efficiency cores, 5-core GPU with hardware-accelerated ray tracing, 16-core Neural Engine and 60GB/s memory bandwidth<span></span></p>\n<p style=\"text-align: left;\"><strong>Display </strong>13.0-inch Liquid Retina LED-backlit display with IPS technology, 2408x1506 resolution at 219 ppi, 500 nits brightness, support for 1 billion colours and sRGB colour gamut</p>\n<p style=\"text-align: left;\"><strong>Graphics </strong>Integrated 5-core GPU with hardware-accelerated ray tracing<strong><br></strong></p>\n<p style=\"text-align: left;\"><strong>Memory </strong>8GB unified memory</p>\n<p style=\"text-align: left;\"><strong>Storage </strong>Configurable with 256GB or 512GB SSD</p>\n<p style=\"text-align: left;\"><strong>Camera<span> </span></strong>1080p FaceTime HD camera with advanced image signal processor and computational video</p>\n<p style=\"text-align: left;\"><strong></strong><strong>Connections</strong><span> One USB 3 (USB-C) port with support for charging, DisplayPort and USB 3 up to 10Gb/s, one USB 2 (USB-C) port with support for charging and USB 2 up to 480Mb/s, and a 3.5mm headphone jack</span><br></p>\n<p style=\"text-align: left;\"><strong>Keyboard and Trackpad </strong>Magic Keyboard US QWERTY (78 ANSI / 79 ISO keys) with 12 full-height function keys and Multi-Touch trackpad</p>\n<p style=\"text-align: left;\"><strong>Touch ID </strong>Only available on 512GB configuration, with Apple Pay support</p>\n<p style=\"text-align: left;\"><strong>Communications</strong><span> </span>Wi-Fi 6E (802.11ax) and Bluetooth 6</p>\n<p style=\"text-align: left;\"><strong>Audio </strong>Dual-speaker sound system with Spatial Audio support for Dolby Atmos, dual-mic array with directional beamforming, Voice Isolation and Wide Spectrum microphone modes</p>\n<p style=\"text-align: left;\"><meta charset=\"utf-8\"><strong></strong><strong>Video Support</strong> One external display up to 4K resolution at 60Hz, simultaneous with built-in display at full native resolution.</p>\n<p style=\"text-align: left;\"><meta charset=\"utf-8\"><strong>macOS</strong><span> </span>Tahoe with Apple Intelligence</p>\n<p style=\"text-align: left;\"><meta charset=\"utf-8\"><strong>Size and Weight</strong> (H)1.27 by (W)29.75 by (D)20.64cm, weighing 1.23kg</p>\n<p style=\"text-align: left;\"><strong>Power</strong><span> Charges via USB-C using the included 1.5m USB-C Charge Cable and a USB-C power source (20W minimum). </span><br><br></p>\n<p style=\"text-align: left;\"><strong>Boring Stuff</strong><span> Order No: MHFG4B/A / MHFF4B/A - Apple Model No. A3404 (EMC 8984) - Model ID: Mac17,5<br></span></p>\n<h3 style=\"text-align: left;\">Performance</h3>\n<p style=\"text-align: left;\"><a href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\">Geekbench 6 Single Core - 3400</a></p>\n<p style=\"text-align: left;\"><a title=\"Geekbench Multi\" href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\">Geekbench 6 Multi Core - 8397</a></p>\n<p style=\"text-align: left;\"><a title=\"Geekbench Metal\" href=\"https://www.hoxtonmacs.co.uk/blogs/news/what-is-a-geekbench-6-score\">Geekbench Metal - 30838</a></p>\n<p style=\"text-align: left;\"> </p>\n<h3 style=\"text-align: left;\">Key Features</h3>\n<p><strong>Refined Indigo Finish:</strong> <br>This devices comes in Apple's new rich Indigo colour, the MacBook Neo brings a deep, considered tone to the everyday MacBook. Its smooth aluminium surface and sophisticated, modern hue make it the natural pick for anyone who wants their laptop to feel a little more distinctive while keeping a grown-up, professional look.<br><meta charset=\"utf-8\"></p>\n<p><strong>Fair Condition: <br></strong>This MacBook Neo has been professionally tested and graded as Fair Condition, meaning it shows visible signs of previous use such as scuffs and marks on the casing that don't affect performance. Fully certified by our in-house technicians and ready to perform at its best, it offers the biggest savings in our range without compromising on reliability.<br></p>\n<p><strong>Capable A18 Pro Chip: </strong><br>Powered by the 6-core A18 Pro CPU, 5-core GPU and 16-core Neural Engine, the MacBook Neo delivers efficient, fanless performance ideal for everyday productivity, browsing, document work and lightweight creative tasks. The same silicon that powers the iPhone 16 Pro, in a full laptop chassis.</p>\n<p><strong>Sharp 13-inch Liquid Retina Display: </strong><br>Enjoy crisp visuals on the 13.0-inch Liquid Retina display, featuring 2408 x 1506 resolution, 500 nits brightness, and support for 1 billion colours. Whether you're streaming, studying or working, the display delivers consistently clear, vibrant detail.</p>\n<p><strong>Ultra-Light and Compact: </strong><br>At just 1.23kg and 1.27cm thin, the MacBook Neo is the lightest MacBook Apple has produced, slim enough for any bag, light enough to forget you're carrying it.</p>\n<p><strong>Modern Connectivity: </strong><br>Includes one USB 3 (USB-C) port, one USB 2 (USB-C) port, and a 3.5mm headphone jack. Fast wireless connectivity comes standard with Wi-Fi 6E and Bluetooth 6, keeping you reliably connected.</p>\n<p><strong>AI-Ready Performance: </strong><br><meta charset=\"utf-8\">The A18 Pro chip is built to support Apple Intelligence, delivering on-device machine learning and AI features across macOS, from writing tools and image generation to smarter Siri all with Apple's privacy-first approach.</p>",
+   "tags": [
+    "Apple silicon",
+    "dropdowns",
+    "grade-a",
+    "laptop",
+    "macbook-air-13-inch",
+    "midnight"
+   ],
+   "options": [
+    {
+     "name": "Storage",
+     "position": 1,
+     "values": [
+      "256GB SSD",
+      "512GB SSD"
+     ]
+    },
+    {
+     "name": "Memory",
+     "position": 2,
+     "values": [
+      "8GB"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 56670905205122,
+     "title": "256GB SSD / 8GB",
+     "price": "485.00",
+     "available": false,
+     "sku": "A3404",
+     "option1": "256GB SSD",
+     "option2": "8GB",
+     "option3": null
+    },
+    {
+     "id": 56670905237890,
+     "title": "512GB SSD / 8GB",
+     "price": "585.00",
+     "available": false,
+     "sku": "A3404",
+     "option1": "512GB SSD",
+     "option2": "8GB",
+     "option3": null
+    }
+   ]
+  }
+ ]
+}
