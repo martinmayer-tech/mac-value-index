@@ -906,3 +906,7 @@ code {
     display: table-header-group;
   }
 }
+
+abbr[title] {
+  text-decoration: none;
+}
