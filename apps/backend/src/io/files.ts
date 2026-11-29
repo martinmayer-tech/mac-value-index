@@ -7,6 +7,7 @@ import {
   assertSupportedSchemaVersion,
   chipsFileSchema,
   listingSnapshotSchema,
+  metalScoresFileSchema,
   parseContract,
   profileSchema,
   resultsIndexSchema,
@@ -15,11 +16,12 @@ import {
 import type {
   ChipsFile,
   ListingSnapshot,
+  MetalScoresFile,
   Profile,
   Results,
   ResultsIndex,
 } from '@mvi/contracts';
-import {parse as parseYaml} from 'yaml';
+import {parse as parseYaml, stringify as stringifyYaml} from 'yaml';
 import type {z} from 'zod';
 
 const DATE_FILE = /^(\d{4}-\d{2}-\d{2})\.json$/;
@@ -35,6 +37,9 @@ export class Repository {
 
   get chipsFile(): string {
     return path.join(this.root, 'data', 'chips.json');
+  }
+  get metalScoresFile(): string {
+    return path.join(this.root, 'data', 'metal-scores.yaml');
   }
   get listingsDir(): string {
     return path.join(this.root, 'data', 'listings');
@@ -123,6 +128,55 @@ async function listDir(directory: string): Promise<readonly string[]> {
 
 export async function readChips(repository: Repository): Promise<ChipsFile> {
   return readValidated(repository, repository.chipsFile, chipsFileSchema);
+}
+
+export async function writeChips(
+  repository: Repository,
+  chips: ChipsFile,
+): Promise<void> {
+  await writeValidated(
+    repository,
+    repository.chipsFile,
+    chipsFileSchema,
+    chips,
+  );
+}
+
+/** The hand-entered Metal scores, or null when the file does not exist. */
+export async function readMetalScores(
+  repository: Repository,
+): Promise<MetalScoresFile | null> {
+  const file = repository.metalScoresFile;
+  let text: string;
+  try {
+    text = await readFile(file, 'utf8');
+  } catch {
+    return null;
+  }
+  const name = repository.relative(file);
+  const data: unknown = parseYaml(text);
+  assertSupportedSchemaVersion(data, name);
+  return parseContract(metalScoresFileSchema, data, name);
+}
+
+const METAL_SCORES_HEADER = `# Geekbench Metal scores, entered by hand. See "instructions" below.
+# Rows with "metal: null" have not been entered yet; listings with those
+# chips are left out of the ranking until they are.
+`;
+
+export async function writeMetalScores(
+  repository: Repository,
+  scores: MetalScoresFile,
+): Promise<void> {
+  const parsed = parseContract(
+    metalScoresFileSchema,
+    scores,
+    repository.relative(repository.metalScoresFile),
+  );
+  await writeText(
+    repository.metalScoresFile,
+    `${METAL_SCORES_HEADER}${stringifyYaml(parsed, {lineWidth: 0})}`,
+  );
 }
 
 /** Snapshot dates on disk, oldest first. */

@@ -5,9 +5,11 @@ import {parseArgs} from 'node:util';
 
 import type {ListingSnapshot} from '@mvi/contracts';
 
+import {buildChips, metalScoresTemplate} from '../chips/build-chips.js';
+import {collectEveryMac} from '../chips/collect-everymac.js';
 import {ADAPTERS} from '../collect/adapters/index.js';
 import {collect} from '../collect/collect.js';
-import {runGuards} from '../collect/guards.js';
+import {runGuards, unmappedChipFailures} from '../collect/guards.js';
 import type {GuardFailure} from '../collect/guards.js';
 import {HttpClient} from '../collect/http.js';
 import type {SourceAdapter} from '../collect/types.js';
@@ -15,11 +17,14 @@ import {renderDiff} from '../diff/diff.js';
 import {
   listSnapshotDates,
   readChips,
+  readMetalScores,
   readProfiles,
   readResults,
   readSnapshot,
   Repository,
+  writeChips,
   writeIndex,
+  writeMetalScores,
   writeResults,
   writeSnapshot,
   writeText,
@@ -56,9 +61,11 @@ Commands:
   score [--snapshot <date>]
   report [--snapshot <date>]
   diff <from> <to> [--output <file>]
+  chips [--date <YYYY-MM-DD>]   rebuild data/chips.json from EveryMac and data/metal-scores.yaml
   run [--source <id>]... [--date <date>] [--diff-output <file>] [--guard-report <file>]
 
-Exit codes: 0 success, 1 error, 2 validation failure, 3 anomaly guard failure.`;
+Exit codes: 0 success, 1 error, 2 validation failure, 3 anomaly guard failure
+(including listings left out because their chip is not in chips.json).`;
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -153,16 +160,6 @@ async function collectStage(
     await jobSummary(deps, `## Collection failed\n\n${reason}`);
     return {code: EXIT_ERROR, snapshot: null, previousDate};
   }
-  if (result.unmapped.length > 0) {
-    const reason = [
-      'Listings refer to chip variants missing from data/chips.json; nothing was written:',
-      ...result.unmapped.map(item => `  - ${item}`),
-    ].join('\n');
-    deps.err(reason);
-    await jobSummary(deps, `## Collection failed validation\n\n${reason}`);
-    return {code: EXIT_INVALID, snapshot: null, previousDate};
-  }
-
   const file = await writeSnapshot(repository, result.snapshot);
   deps.out(
     `Wrote ${repository.relative(file)}: ${result.snapshot.listings.length} listings (${http.networkRequests} requests).`,
@@ -170,7 +167,10 @@ async function collectStage(
 
   const previous =
     previousDate === null ? null : await readSnapshot(repository, previousDate);
-  const failures = runGuards(result.snapshot, previous);
+  const failures = [
+    ...unmappedChipFailures(result.unmapped),
+    ...runGuards(result.snapshot, previous),
+  ];
   if (failures.length > 0) {
     const markdown = guardMarkdown(failures);
     deps.err(markdown);
@@ -182,6 +182,51 @@ async function collectStage(
   }
   deps.out('Anomaly guards passed.');
   return {code: EXIT_OK, snapshot: result.snapshot, previousDate};
+}
+
+async function chipsStage(
+  deps: CliDeps,
+  repository: Repository,
+  dateFlag: string | undefined,
+): Promise<number> {
+  const date = requireDate(dateFlag, '--date') ?? deps.today();
+  const http = new HttpClient({
+    cacheDir: repository.cacheDir,
+    date,
+    ...(deps.fetch === undefined ? {} : {fetch: deps.fetch}),
+    ...(deps.sleep === undefined ? {} : {sleep: deps.sleep}),
+  });
+  const models = await collectEveryMac(
+    http,
+    line => {
+      deps.err(`warning: ${line}`);
+    },
+    deps.out,
+  );
+  const metalScores = await readMetalScores(repository);
+  const built = buildChips(
+    models,
+    await readChips(repository),
+    metalScores,
+    date,
+  );
+  await writeChips(repository, built.chips);
+  await writeMetalScores(
+    repository,
+    metalScoresTemplate(built.chips, metalScores),
+  );
+  deps.out(
+    `Wrote data/chips.json: ${built.chips.chips.length} chip variants from ${models.length} EveryMac pages (${http.networkRequests} requests).`,
+  );
+  if (built.withoutCpuScores.length > 0) {
+    deps.err(
+      `No Geekbench 6 CPU scores on EveryMac for: ${built.withoutCpuScores.join(', ')}.`,
+    );
+  }
+  deps.out(
+    `${built.metalNotEntered.length} chips still need a Metal score entered by hand in data/metal-scores.yaml.`,
+  );
+  return EXIT_OK;
 }
 
 async function validateStage(
@@ -297,6 +342,8 @@ export async function runCli(
       case 'report':
         await reportStage(deps, repository, values.snapshot);
         return EXIT_OK;
+      case 'chips':
+        return await chipsStage(deps, repository, values.date);
       case 'diff': {
         const from = requireDate(positionals[0], '<from>');
         const to = requireDate(positionals[1], '<to>');

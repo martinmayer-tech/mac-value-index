@@ -6,6 +6,7 @@ import {
   listResultDates,
   listSnapshotDates,
   readChips,
+  readMetalScores,
   readIndex,
   readProfiles,
   readResults,
@@ -49,6 +50,8 @@ export async function validateRepository(
 
   const chips = await attempt(() => readChips(repository));
   const chipIds = new Set(chips?.chips.map(chip => chip.id) ?? []);
+
+  await attempt(() => readMetalScores(repository));
 
   const profiles = await attempt(() => readProfiles(repository));
   if (profiles !== null) {

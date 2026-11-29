@@ -14,12 +14,26 @@ export interface GuardFailure {
     | 'source-returned-zero'
     | 'too-few-listings'
     | 'missing-provenance'
-    | 'invalid-price';
+    | 'invalid-price'
+    | 'unmapped-chip';
   readonly message: string;
 }
 
 function percent(fraction: number): string {
   return `${Math.round(fraction * 1000) / 10}%`;
+}
+
+/**
+ * Listings whose chip variant is not in chips.json. They are left out of
+ * the snapshot, and the run is flagged for a human to add the chip.
+ */
+export function unmappedChipFailures(
+  unmapped: readonly string[],
+): readonly GuardFailure[] {
+  return unmapped.map(description => ({
+    guard: 'unmapped-chip',
+    message: `Left out a listing whose chip is not in data/chips.json: ${description}. Add the chip, then re-run.`,
+  }));
 }
 
 /**
