@@ -93,9 +93,12 @@ pnpm backend run
 | `pnpm backend report [--snapshot <d>]`   | `results.json`                      | `report.md`, `ranking.csv`                      |
 | `pnpm backend diff <from> <to>`          | two snapshots and results           | change summary on stdout (or `--output <file>`) |
 | `pnpm backend run`                       | everything                          | all of the above, in order                      |
+| `pnpm backend chips`                     | EveryMac, `data/metal-scores.yaml`  | `data/chips.json`, `data/metal-scores.yaml`     |
 
 Exit codes: 0 success, 1 error, 2 validation failure, 3 anomaly guard
-failure (outputs are still written). See
+failure (outputs are still written). A listing whose chip is not in
+`data/chips.json` is left out and also exits 3, so the research pull request
+is still opened, labelled `needs-attention`. See
 [`apps/backend/README.md`](apps/backend/README.md) for adding a source
 adapter or a profile.
 
@@ -137,23 +140,19 @@ pnpm test:e2e
 
 ## Data status: read before relying on the ranking
 
-- **Prices** come from the Apple UK store (new and Certified Refurbished)
-  through structured adapters that read schema.org JSON-LD and the store's
-  embedded product data. Every listing links to its source page.
-- **Benchmarks are not yet verified.** Geekbench blocks automated access
-  and its `robots.txt` excludes AI agents, so it is not scraped. The
-  figures in `data/chips.json` were collected by a research agent from
-  search-result snippets of Notebookcheck, EveryMac, Tom's Guide and Apple
-  pages. They are marked `collectedBy: agent`, the sources are mixed, and
-  they need a human check against the linked pages.
-- **Some chips have no citable Geekbench 6 Metal score** (M4 8/8, M5 Pro
-  15/16, M5 Max 18/32, both M5 Ultra variants, M6 10/10). Figures are never
-  estimated, so listings with those chips are excluded and listed with the
-  reason. Filling those values in `data/chips.json` brings them into the
-  ranking.
-- **Third-party refurbishers and retailers are not collected yet.** The
-  proposal awaiting approval is in
-  [`docs/source-proposal.md`](docs/source-proposal.md).
+- **Prices** come from four sources, each read from machine-readable data
+  and linked from every listing: the Apple UK store (new and Certified
+  Refurbished), Hoxton Macs and MacFinder. How each was vetted, and why
+  Back Market, musicMagpie, Amazon, eBay and others are not collected, is
+  in [`docs/source-proposal.md`](docs/source-proposal.md).
+- **CPU benchmarks** are Geekbench 6 averages from EveryMac, one source for
+  every chip. Rebuild them with `pnpm backend chips`.
+- **Metal (GPU) scores need entering by hand.** Geekbench does not allow
+  automated collection and EveryMac does not publish them. Copy them from
+  Geekbench's Metal chart into `data/metal-scores.yaml` (instructions are in
+  the file), then run `pnpm backend chips`. Until then, chips with an
+  earlier agent-collected figure use it (flagged on the site) and chips
+  without one are left out of the ranking, with the reason shown.
 
 ## Engineering standards
 
@@ -221,8 +220,9 @@ hand to redeploy `main`.
   checks required, linear history, no force pushes.
 - **CODEOWNERS** review on `data/`, `results/`, `profiles/` and
   `packages/contracts/` (see `.github/CODEOWNERS`).
-- **Actions**: Settings → Actions → General → allow GitHub Actions to
-  create pull requests (needed by `research.yml`).
+- **Actions**: Settings → Actions → General → tick "Allow GitHub Actions to
+  create and approve pull requests". Without it, `research.yml` collects
+  the data but cannot open its pull request.
 - **Dependabot** is configured in `.github/dependabot.yml`: npm and GitHub
   Actions, grouped weekly.
 
