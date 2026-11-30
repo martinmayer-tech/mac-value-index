@@ -1,0 +1,260 @@
+# Geekbench Metal scores, entered by hand. See "instructions" below.
+# Rows with "metal: null" have not been entered yet; listings with those
+# chips are left out of the ranking until they are.
+schemaVersion: 1
+geekbenchVersion: "6"
+chartUrl: https://browser.geekbench.com/metal-benchmarks
+instructions: Geekbench does not allow automated collection, so these scores are copied by hand. Open the chart URL in a browser, find each chip, and fill in chartName (the name as the chart shows it), metal (the score), sourceUrl and retrievedDate (YYYY-MM-DD). Where the chart does not separate GPU core counts, use the matching entry and say so in note. Then run `pnpm backend chips` and commit the result through a pull request.
+scores:
+  - chipId: m1-8c-7g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m1-8c-8g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m1-max-10c-24g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m1-max-10c-32g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m1-pro-10c-14g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m1-pro-10c-16g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m1-pro-8c-14g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m1-ultra-20c-48g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m1-ultra-20c-64g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m2-8c-10g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m2-8c-8g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m2-max-12c-30g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m2-max-12c-38g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m2-pro-10c-16g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m2-pro-12c-19g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m2-ultra-24c-60g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m2-ultra-24c-76g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m3-8c-10g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m3-8c-8g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m3-max-14c-30g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m3-max-16c-40g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m3-pro-11c-14g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m3-pro-12c-18g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m3-ultra-28c-60g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m3-ultra-32c-80g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m4-10c-10g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m4-10c-8g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m4-8c-8g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m4-max-14c-32g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m4-max-16c-40g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m4-pro-12c-16g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m4-pro-14c-20g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m5-10c-10g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m5-10c-8g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m5-max-18c-32g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m5-max-18c-40g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m5-pro-15c-16g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m5-pro-18c-20g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m5-ultra-30c-64g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m5-ultra-36c-80g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m6-10c-10g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null
+  - chipId: m6-12c-12g
+    chartName: null
+    metal: null
+    sourceUrl: null
+    retrievedDate: null
+    note: null

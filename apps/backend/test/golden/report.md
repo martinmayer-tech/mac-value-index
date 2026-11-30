@@ -10,13 +10,13 @@ Mac mini M4 10/10-core 16GB 512GB (new) at £799 from Apple UK is the best value
 
 ## Top 10
 
-| Rank | Model | Chip | RAM | SSD | Condition | Price | Multi-core | Model headroom | Usable storage | Value score |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Mac mini](https://example.com/listing) | M4 (10-core CPU, 10-core GPU) | 16GB | 512GB | new | £799 | 14,978 | 4 GB (below 7B) | 362 GB | 42.87 |
-| 2 | [Mac mini](https://example.com/listing) | M4 Pro (12-core CPU, 16-core GPU) | 48GB | 1TB | Apple refurbished | £1,699 | 20,000 | 36 GB (32B) | 850 GB | 33.23 |
-| 3 | [Mac mini](https://example.com/listing) | M4 Pro (12-core CPU, 16-core GPU) | 48GB | 1TB | new | £1,999 | 20,000 | 36 GB (32B) | 850 GB | 28.25 |
-| 4 | [Mac mini](https://example.com/listing) | M4 Pro (12-core CPU, 16-core GPU) | 48GB | 1TB | third-party refurbished | £2,099 | 20,000 | 36 GB (32B) | 850 GB | 26.90 |
-| 5 | [MacBook Pro 16-inch](https://example.com/listing) | M4 Max (16-core CPU, 40-core GPU) | 128GB | 2TB | new | £5,199.50 | 25,760 | 116 GB (120B+) | 1,850 GB | 19.23 |
+| Rank | Model | Chip | RAM | SSD | Condition | Seller | Price | Multi-core | Model headroom | Usable storage | Value score |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [Mac mini](https://example.com/listing) | M4 (10-core CPU, 10-core GPU) | 16GB | 512GB | new | Apple UK | £799 | 14,978 | 4 GB (below 7B) | 362 GB | 42.87 |
+| 2 | [Mac mini](https://example.com/listing) | M4 Pro (12-core CPU, 16-core GPU) | 48GB | 1TB | Apple refurbished | Apple UK | £1,699 | 20,000 | 36 GB (32B) | 850 GB | 33.23 |
+| 3 | [Mac mini](https://example.com/listing) | M4 Pro (12-core CPU, 16-core GPU) | 48GB | 1TB | new | Apple UK | £1,999 | 20,000 | 36 GB (32B) | 850 GB | 28.25 |
+| 4 | [Mac mini](https://example.com/listing) | M4 Pro (12-core CPU, 16-core GPU) | 48GB | 1TB | third-party refurbished | Example Refurb (Excellent) | £2,099 | 20,000 | 36 GB (32B) | 850 GB | 26.90 |
+| 5 | [MacBook Pro 16-inch](https://example.com/listing) | M4 Max (16-core CPU, 40-core GPU) | 128GB | 2TB | new | Apple UK | £5,199.50 | 25,760 | 116 GB (120B+) | 1,850 GB | 19.23 |
 
 ## In plain English
 
@@ -96,7 +96,7 @@ Weights by profile:
 
 - Benchmarks measure short synthetic workloads. Sustained performance, thermal limits and real build or inference speed can differ.
 - Stock and prices change quickly, especially refurbished stock. Check the source listing before buying.
-- Warranty and returns differ between new, Apple refurbished and third-party refurbished machines.
+- Warranty and returns differ between new, Apple refurbished and third-party refurbished machines. Third-party refurbishers grade cosmetic condition (for example Premium, Excellent, Good, Fair); a lower grade means more visible wear, not lower performance.
 - Desktop prices exclude a display, keyboard and pointing device. Laptop prices include them.
 - Colour and display-finish variants of the same configuration are collapsed to the cheapest.
 
@@ -121,13 +121,13 @@ Chip specifications and benchmarks:
 
 ## Appendix: full ranking
 
-| Rank | Model | Chip | RAM | SSD | Condition | Price | Multi-core | Model headroom | Usable storage | Value score |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Mac mini](https://example.com/listing) | M4 (10-core CPU, 10-core GPU) | 16GB | 512GB | new | £799 | 14,978 | 4 GB (below 7B) | 362 GB | 42.87 |
-| 2 | [Mac mini](https://example.com/listing) | M4 Pro (12-core CPU, 16-core GPU) | 48GB | 1TB | Apple refurbished | £1,699 | 20,000 | 36 GB (32B) | 850 GB | 33.23 |
-| 3 | [Mac mini](https://example.com/listing) | M4 Pro (12-core CPU, 16-core GPU) | 48GB | 1TB | new | £1,999 | 20,000 | 36 GB (32B) | 850 GB | 28.25 |
-| 4 | [Mac mini](https://example.com/listing) | M4 Pro (12-core CPU, 16-core GPU) | 48GB | 1TB | third-party refurbished | £2,099 | 20,000 | 36 GB (32B) | 850 GB | 26.90 |
-| 5 | [MacBook Pro 16-inch](https://example.com/listing) | M4 Max (16-core CPU, 40-core GPU) | 128GB | 2TB | new | £5,199.50 | 25,760 | 116 GB (120B+) | 1,850 GB | 19.23 |
+| Rank | Model | Chip | RAM | SSD | Condition | Seller | Price | Multi-core | Model headroom | Usable storage | Value score |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [Mac mini](https://example.com/listing) | M4 (10-core CPU, 10-core GPU) | 16GB | 512GB | new | Apple UK | £799 | 14,978 | 4 GB (below 7B) | 362 GB | 42.87 |
+| 2 | [Mac mini](https://example.com/listing) | M4 Pro (12-core CPU, 16-core GPU) | 48GB | 1TB | Apple refurbished | Apple UK | £1,699 | 20,000 | 36 GB (32B) | 850 GB | 33.23 |
+| 3 | [Mac mini](https://example.com/listing) | M4 Pro (12-core CPU, 16-core GPU) | 48GB | 1TB | new | Apple UK | £1,999 | 20,000 | 36 GB (32B) | 850 GB | 28.25 |
+| 4 | [Mac mini](https://example.com/listing) | M4 Pro (12-core CPU, 16-core GPU) | 48GB | 1TB | third-party refurbished | Example Refurb (Excellent) | £2,099 | 20,000 | 36 GB (32B) | 850 GB | 26.90 |
+| 5 | [MacBook Pro 16-inch](https://example.com/listing) | M4 Max (16-core CPU, 40-core GPU) | 128GB | 2TB | new | Apple UK | £5,199.50 | 25,760 | 116 GB (120B+) | 1,850 GB | 19.23 |
 
 ## Appendix: exclusions
 

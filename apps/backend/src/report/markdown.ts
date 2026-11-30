@@ -37,6 +37,14 @@ function link(text: string, url: string): string {
   return `[${text}](${url})`;
 }
 
+/** Seller, with the cosmetic grade where the seller states one. */
+function sellerLabel(listing: ResultListing): string {
+  return listing.grade === null ||
+    listing.condition !== 'third-party-refurbished'
+    ? listing.seller
+    : `${listing.seller} (${listing.grade})`;
+}
+
 function rankingRow(entry: RankedListing, listing: ResultListing): string[] {
   return [
     String(entry.rank),
@@ -45,6 +53,7 @@ function rankingRow(entry: RankedListing, listing: ResultListing): string[] {
     `${listing.ramGb}GB`,
     formatStorage(listing.ssdGb),
     conditionLabel(listing.condition),
+    sellerLabel(listing),
     formatGbp(listing.priceGbp),
     formatNumber(entry.components.multiCore.raw),
     `${formatNumber(entry.derived.memoryHeadroomGb)} GB (${entry.derived.modelClass})`,
@@ -60,6 +69,7 @@ const RANKING_HEADERS = [
   'RAM',
   'SSD',
   'Condition',
+  'Seller',
   'Price',
   'Multi-core',
   'Model headroom',
@@ -248,7 +258,7 @@ function methodologySection(results: Results): string {
 const CAVEATS = [
   'Benchmarks measure short synthetic workloads. Sustained performance, thermal limits and real build or inference speed can differ.',
   'Stock and prices change quickly, especially refurbished stock. Check the source listing before buying.',
-  'Warranty and returns differ between new, Apple refurbished and third-party refurbished machines.',
+  'Warranty and returns differ between new, Apple refurbished and third-party refurbished machines. Third-party refurbishers grade cosmetic condition (for example Premium, Excellent, Good, Fair); a lower grade means more visible wear, not lower performance.',
   'Desktop prices exclude a display, keyboard and pointing device. Laptop prices include them.',
   'Colour and display-finish variants of the same configuration are collapsed to the cheapest.',
 ];

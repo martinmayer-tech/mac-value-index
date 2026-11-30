@@ -213,12 +213,18 @@ describe('backend CLI', () => {
     expect(await listResultDates(h.repository)).toEqual([]);
   });
 
-  it('exits 2 when a listing has a chip missing from chips.json', async () => {
-    const code = await h.run(['collect'], {
+  it('leaves out a listing whose chip is not in chips.json and exits 3', async () => {
+    const report = path.join(h.root, 'guards.md');
+    const code = await h.run(['collect', '--guard-report', report], {
       adapters: [adapter(() => [...fifty(), raw(99, {chipFamily: 'M9'})])],
     });
-    expect(code).toBe(EXIT_INVALID);
-    expect(h.err.join('\n')).toContain('M9 with 12-core CPU and 16-core GPU');
+    expect(code).toBe(EXIT_GUARD);
+    expect(
+      (await readSnapshot(h.repository, '2026-01-05')).listings,
+    ).toHaveLength(50);
+    expect(await readFile(report, 'utf8')).toContain(
+      '**unmapped-chip**: Left out a listing whose chip is not in data/chips.json: M9 with 12-core CPU and 16-core GPU',
+    );
   });
 
   it('prints adapter warnings and honours --source and --date', async () => {

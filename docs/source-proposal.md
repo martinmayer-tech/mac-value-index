@@ -1,85 +1,80 @@
-# Proposal: third-party sources and benchmark data
+# Sources: vetting record
 
-Status: **awaiting approval**. Nothing in this document is built.
+Status as of 2026-11-29. The specification asks for third-party sources to
+be proposed and approved before they are built. This records what was
+checked, what was approved and why the others were not built.
 
-The specification asks for the list of third-party sources and the adapter
-kind for each to be proposed and approved before any are built. It also
-asks to be consulted before any assumption that changes the ranking.
+Every candidate was checked for:
 
-## What is collected today
+- its `robots.txt` rules for a generic crawler and for AI agents;
+- whether it answered an automated request at all;
+- whether listings carry machine-readable data (a product feed, an API or
+  schema.org JSON-LD) with chip, CPU and GPU cores, memory, storage, price
+  and stock.
 
-| Source                         | Kind       | Condition         | Status |
-| ------------------------------ | ---------- | ----------------- | ------ |
-| Apple UK Store                 | structured | new               | built  |
-| Apple UK Certified Refurbished | structured | apple-refurbished | built  |
+## Built
 
-## Proposed third-party sources
+| Source                         | Condition         | Adapter    | How it reads listings                                                                                    | Warranty stated |
+| ------------------------------ | ----------------- | ---------- | -------------------------------------------------------------------------------------------------------- | --------------- |
+| Apple UK Store                 | new               | structured | Configurator data and JSON-LD on each configuration page                                                 | 1 year          |
+| Apple UK Certified Refurbished | apple-refurbished | structured | Product grid and JSON-LD on the refurbished store page                                                   | 1 year          |
+| Hoxton Macs                    | third-party       | structured | Shopify product feed (`/products.json`): model, chip, cores, memory, storage, grade, price and stock     | 1 year          |
+| MacFinder                      | third-party       | structured | WordPress product API for stock and attributes, then JSON-LD on each in-stock product page for the price | 1 year          |
 
-None of these sites has been fetched: the build environment's network
-policy allows only the Apple and Geekbench hosts. For each one, the first
-step is to read its `robots.txt` and terms of use. A source that disallows
-automated access is dropped and reported.
+Hoxton Macs and MacFinder were approved on 2026-11-29.
 
-Refurbishers (graded stock, 12-month warranty minimum, back to M1 Max and
-M1 Ultra):
+Both third-party adapters skip a listing rather than guess:
 
-| Source            | Proposed kind                                 | To confirm                             |
-| ----------------- | --------------------------------------------- | -------------------------------------- |
-| Hoxton Macs       | structured, if product pages carry JSON-LD    | robots.txt, terms, warranty length     |
-| MResell UK        | structured, if product pages carry JSON-LD    | robots.txt, terms, warranty length     |
-| Back Market UK    | agent (marketplace, many sellers per listing) | robots.txt, terms, per-seller warranty |
-| Amazon Renewed UK | agent, if permitted                           | robots.txt, terms (likely to disallow) |
+- Hoxton Macs: when the CPU or GPU core count is not stated, or the text
+  states more than one (for example an M5 Max laptop listed without saying
+  whether it has a 32-core or 40-core GPU).
+- MacFinder: when a product's title, summary and attributes disagree (one
+  product's title said "M5 10-core" while its attributes said "M6, 12-core
+  GPU").
 
-Retailers, for the best current price of new machines (recorded separately
-from Apple's price):
+## Not built
 
-| Source     | Proposed kind                              | To confirm        |
-| ---------- | ------------------------------------------ | ----------------- |
-| John Lewis | structured, if product pages carry JSON-LD | robots.txt, terms |
-| Currys     | structured, if product pages carry JSON-LD | robots.txt, terms |
-| KRCS       | structured, if product pages carry JSON-LD | robots.txt, terms |
-| Costco UK  | agent                                      | robots.txt, terms |
+| Source         | Finding                                                                                                                                    |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Back Market    | The site answers automated requests with HTTP 403.                                                                                         |
+| musicMagpie    | Every request, including `robots.txt`, meets a Cloudflare challenge page.                                                                  |
+| Amazon UK      | `robots.txt` explicitly disallows AI agents, including Claude-User and ClaudeBot.                                                          |
+| eBay UK        | `robots.txt` states that automated access is prohibited except for search engines.                                                         |
+| MResell        | Allowed, and prices are in JSON-LD, but memory, storage and cores are loaded by script. Would need an agent adapter and an API key secret. |
+| CeX            | Allowed, but listings are built by script from a separate data host. Deferred.                                                             |
+| Laptops Direct | Allowed, but listing pages carry no product data, and stock is mainly new. Deferred.                                                       |
 
-Decisions needed:
+## Benchmarks
 
-1. Which of these to pursue.
-2. Approval to add each chosen host to the environment's network allowlist.
-3. Whether agent adapters are wanted at all. They need an API key stored as
-   a repository secret and cost money per run.
+Approved on 2026-11-29: CPU figures from EveryMac, Metal entered by hand.
 
-## Benchmark data
+- **CPU**: EveryMac publishes, for every Mac model, Geekbench 6 single-core
+  and multi-core averages of user-submitted results. That is one consistent
+  source for every Apple silicon chip, old and new. `pnpm backend chips`
+  reads it. Where several Macs share a chip, the figure comes from a
+  better-cooled desktop first (Mac Studio, Mac Pro, Mac mini), then
+  MacBook Pro, iMac and MacBook Air, and the newest model among equals.
+- **Memory bandwidth, cores and maximum memory**: from the same EveryMac
+  pages, which quote Apple's figures.
+- **Metal**: EveryMac's GPU fields are empty, and Geekbench does not allow
+  automated collection. Scores are copied by hand into
+  `data/metal-scores.yaml` from Geekbench's own Metal chart. Until a chip's
+  score is entered, an earlier agent-collected figure is kept where one
+  exists (marked as needing a human check); chips with no figure at all are
+  left out of the ranking.
+- **Bandwidth gaps**: EveryMac does not quote bandwidth for the base M1 and
+  the M2 with an 8-core GPU, so listings with those chips are left out until
+  a figure is added.
 
-Geekbench's site blocks automated access and its `robots.txt` excludes AI
-agents, so it is not collected from. The current `data/chips.json` was
-filled by a research agent from search-result snippets of secondary
-sources. Every record is flagged `collectedBy: agent`.
+## Assumptions that affect the ranking
 
-Open points, each of which changes the ranking:
-
-1. **Verification.** Each figure needs checking against its linked page.
-2. **Mixed sources.** Most CPU and Metal figures are Notebookcheck averages
-   of its own test units; some are EveryMac averages of user submissions or
-   a single Tom's Guide review run. Choosing one source family would be
-   more consistent.
-3. **Missing Metal scores.** No citable Geekbench 6 Metal score was found
-   for M4 (8/8), M5 Pro (15/16), M5 Max (18/32), M5 Ultra (30/64 and
-   36/80) or M6 (10/10); M6 (10/10) also lacks a memory bandwidth figure.
-   Those listings are excluded from the ranking rather than estimated.
-   Options: enter the figures by hand from Geekbench's Mac benchmark chart;
-   or move to Geekbench 7, which most outlets now use for the newest chips,
-   for every chip at once.
-4. **M6 (12/12) Metal score.** The recorded figure (101,981) is contested:
-   other outlets report roughly 87,000 to 91,000.
-
-## Assumptions made so far that affect the ranking
-
-- "GPU and bandwidth" is half normalised Metal score, half normalised
-  memory bandwidth (`gpuAndBandwidthSplit` in each profile).
+- "GPU and bandwidth" is half normalised Metal score, half normalised memory
+  bandwidth (`gpuAndBandwidthSplit` in each profile).
 - A listing is excluded, not scored at zero, when a weighted metric has no
   verified figure.
 - 1 TB is counted as 1,000 GB.
-- Colour and display-finish variants are collapsed to the cheapest.
+- Colour, display-finish and cosmetic-grade variants of one configuration
+  from the same seller are collapsed to the cheapest. The grade of that
+  cheapest listing is shown.
 - The external SSD for the storage sensitivity is priced from the Apple UK
-  store (SanDisk Professional PRO-G40 2TB, £699.95), the only allowed
-  source. Other retailers are likely to be cheaper.
-- Model-class thresholds are in each profile, with their assumptions.
+  store (SanDisk Professional PRO-G40 2TB, £699.95).

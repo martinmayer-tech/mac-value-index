@@ -125,9 +125,17 @@ const description = `Which Apple silicon Mac gives the most development capabili
                     {listing.model}
                   </a>{' '}
                   <span class="top10-detail">
-                    {listing.chip.label} · {listing.ramGb}GB RAM ·{' '}
-                    {formatStorage(listing.ssdGb)} SSD ·{' '}
-                    {conditionLabel(listing.condition)}
+                    <abbr
+                      title={`${listing.chip.cpuCores}-core CPU, ${listing.chip.gpuCores}-core GPU`}
+                    >
+                      {listing.chip.family} {listing.chip.cpuCores}/
+                      {listing.chip.gpuCores}-core
+                    </abbr>{' '}
+                    · {listing.ramGb}GB · {formatStorage(listing.ssdGb)} ·{' '}
+                    {conditionLabel(listing.condition)}, {listing.seller}
+                    {listing.condition === 'third-party-refurbished' &&
+                      listing.grade !== null &&
+                      ` (${listing.grade})`}
                   </span>
                 </p>
                 <div class="top10-figures">
@@ -167,7 +175,8 @@ const description = `Which Apple silicon Mac gives the most development capabili
                   </a>
                 </p>
                 <p class="meta">
-                  {listing.chip.label}, {conditionLabel(listing.condition)}
+                  {listing.chip.label}, {conditionLabel(listing.condition)},{' '}
+                  {listing.seller}
                 </p>
                 <p>
                   {formatGbp(listing.priceGbp)} · rank {entry.rank} · value{' '}

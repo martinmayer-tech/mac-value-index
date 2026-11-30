@@ -56,6 +56,9 @@ HTTP uses the native `fetch`; the CLI uses `node:util` `parseArgs`.
 - Nothing is invented or estimated. A listing that cannot be read is
   dropped with a warning.
 
+Third-party adapters skip a listing rather than guess when a core count is
+missing or ambiguous, or when the source contradicts itself.
+
 Behind an HTTPS proxy, set `NODE_USE_ENV_PROXY=1` so that Node's `fetch`
 honours `HTTPS_PROXY`.
 
@@ -93,6 +96,25 @@ An agent adapter (`kind: 'agent'`) must return a source URL for every
 listing, set `collectedBy: 'agent'`, read its API key from an environment
 variable and throw `AdapterSkippedError` when the key is absent. Check the
 provider's current documentation for SDK, model and tool names.
+
+## Updating chip data
+
+`data/chips.json` is generated; do not edit it by hand.
+
+1. Run `pnpm backend chips`. It reads every Apple silicon model page on
+   EveryMac (about 110 requests at one per second) and rebuilds the chip
+   variants with Geekbench 6 CPU scores, Apple's memory bandwidth, the core
+   split and maximum memory.
+2. Enter Metal scores in `data/metal-scores.yaml`. The command adds a row
+   for every chip and keeps rows already filled in. For each, copy the score
+   from <https://browser.geekbench.com/metal-benchmarks> in a browser, with
+   `chartName`, `sourceUrl` and `retrievedDate`. Geekbench does not allow
+   automated collection, so this step is manual.
+3. Run `pnpm backend chips` again, then `score` and `report`, and open a
+   pull request.
+
+When a new Mac appears, the weekly research run leaves its listings out and
+flags the pull request until the chip is added this way.
 
 ## Adding a profile
 

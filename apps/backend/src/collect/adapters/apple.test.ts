@@ -441,10 +441,12 @@ describe('apple-uk-new', () => {
 });
 
 describe('adapter registry', () => {
-  it('lists the Apple adapters with unique ids', () => {
+  it('lists every adapter with a unique id', () => {
     expect(ADAPTERS.map(adapter => adapter.id)).toEqual([
       'apple-uk-new',
       'apple-uk-refurbished',
+      'hoxton-macs',
+      'macfinder',
     ]);
     expect(ADAPTERS.every(adapter => adapter.kind === 'structured')).toBe(true);
   });
