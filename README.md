@@ -93,7 +93,7 @@ pnpm backend run
 | `pnpm backend report [--snapshot <d>]`   | `results.json`                      | `report.md`, `ranking.csv`                      |
 | `pnpm backend diff <from> <to>`          | two snapshots and results           | change summary on stdout (or `--output <file>`) |
 | `pnpm backend run`                       | everything                          | all of the above, in order                      |
-| `pnpm backend chips`                     | EveryMac, `data/metal-scores.yaml`  | `data/chips.json`, `data/metal-scores.yaml`     |
+| `pnpm backend chips`                     | EveryMac, Notebookcheck             | `data/chips.json`, `data/metal-scores.yaml`     |
 
 Exit codes: 0 success, 1 error, 2 validation failure, 3 anomaly guard
 failure (outputs are still written). A listing whose chip is not in
@@ -146,13 +146,12 @@ pnpm test:e2e
   Back Market, musicMagpie, Amazon, eBay and others are not collected, is
   in [`docs/source-proposal.md`](docs/source-proposal.md).
 - **CPU benchmarks** are Geekbench 6 averages from EveryMac, one source for
-  every chip. Rebuild them with `pnpm backend chips`.
-- **Metal (GPU) scores need entering by hand.** Geekbench does not allow
-  automated collection and EveryMac does not publish them. Copy them from
-  Geekbench's Metal chart into `data/metal-scores.yaml` (instructions are in
-  the file), then run `pnpm backend chips`. Until then, chips with an
-  earlier agent-collected figure use it (flagged on the site) and chips
-  without one are left out of the ranking, with the reason shown.
+  every chip. **Metal (GPU) scores** are Notebookcheck's Geekbench 6 averages
+  for each GPU variant. Rebuild both with `pnpm backend chips`.
+- **Some chips have no Metal score** because Notebookcheck has not published
+  one (for example the M1, M2 and M3 Ultra). Listings with those chips are
+  left out of the ranking, with the reason shown. A score copied by hand
+  from Geekbench's Metal chart into `data/metal-scores.yaml` fills the gap.
 
 ## Engineering standards
 

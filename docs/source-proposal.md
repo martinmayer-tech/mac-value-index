@@ -46,25 +46,34 @@ Both third-party adapters skip a listing rather than guess:
 
 ## Benchmarks
 
-Approved on 2026-11-29: CPU figures from EveryMac, Metal entered by hand.
+Approved on 2026-11-29 (CPU) and 2026-12-01 (GPU): CPU figures from
+EveryMac, Metal scores from Notebookcheck. `pnpm backend chips` reads both.
 
 - **CPU**: EveryMac publishes, for every Mac model, Geekbench 6 single-core
   and multi-core averages of user-submitted results. That is one consistent
-  source for every Apple silicon chip, old and new. `pnpm backend chips`
-  reads it. Where several Macs share a chip, the figure comes from a
-  better-cooled desktop first (Mac Studio, Mac Pro, Mac mini), then
-  MacBook Pro, iMac and MacBook Air, and the newest model among equals.
+  source for every Apple silicon chip, old and new. Where several Macs share
+  a chip, the figure comes from a better-cooled desktop first (Mac Studio,
+  Mac Pro, Mac mini), then MacBook Pro, iMac and MacBook Air, and the
+  newest model among equals.
 - **Memory bandwidth, cores and maximum memory**: from the same EveryMac
   pages, which quote Apple's figures.
-- **Metal**: EveryMac's GPU fields are empty, and Geekbench does not allow
-  automated collection. Scores are copied by hand into
-  `data/metal-scores.yaml` from Geekbench's own Metal chart. Until a chip's
-  score is entered, an earlier agent-collected figure is kept where one
-  exists (marked as needing a human check); chips with no figure at all are
-  left out of the ranking.
+- **Metal (GPU)**: Notebookcheck publishes, for each Apple GPU variant, the
+  Geekbench 6 "GPU Metal" results of the machines it has tested. The
+  average is used, with the range recorded in the source note. Its
+  robots.txt allows these pages. This is a different source family from the
+  CPU figures: Notebookcheck's own test machines rather than Geekbench's
+  user averages.
+- **Why not Geekbench itself**: its site blocks automated requests and its
+  robots.txt excludes AI agents. EveryMac's GPU fields are empty.
+- **Gaps**: Notebookcheck has no Geekbench 6 Metal result for 20 chip
+  variants, including the M1, M2 and M3 Ultra, the M1 Max with 24 GPU cores,
+  the M2 Max with 38, the M2 Pro with 16, the M3 Max with 30, the M5 Pro
+  15/16, M5 Max 18/32, both M5 Ultras and the M6 10/10. Listings with those
+  chips are left out rather than estimated. A score copied by hand from
+  Geekbench's chart into `data/metal-scores.yaml` fills a gap and takes
+  priority over Notebookcheck.
 - **Bandwidth gaps**: EveryMac does not quote bandwidth for the base M1 and
-  the M2 with an 8-core GPU, so listings with those chips are left out until
-  a figure is added.
+  the M2 with an 8-core GPU.
 
 ## Assumptions that affect the ranking
 
