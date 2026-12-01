@@ -1,10 +1,10 @@
-# Geekbench Metal scores, entered by hand. See "instructions" below.
-# Rows with "metal: null" have not been entered yet; listings with those
-# chips are left out of the ranking until they are.
+# Optional Geekbench Metal scores, copied by hand. See "instructions" below.
+# Metal scores normally come from Notebookcheck. Fill a row only for a chip
+# Notebookcheck has no score for, or to replace its figure.
 schemaVersion: 1
 geekbenchVersion: "6"
 chartUrl: https://browser.geekbench.com/metal-benchmarks
-instructions: Geekbench does not allow automated collection, so these scores are copied by hand. Open the chart URL in a browser, find each chip, and fill in chartName (the name as the chart shows it), metal (the score), sourceUrl and retrievedDate (YYYY-MM-DD). Where the chart does not separate GPU core counts, use the matching entry and say so in note. Then run `pnpm backend chips` and commit the result through a pull request.
+instructions: Optional overrides. Metal scores are read automatically from Notebookcheck; a score entered here replaces that figure. Geekbench does not allow automated collection, so these are copied by hand. Open the chart URL in a browser, find each chip, and fill in chartName (the name as the chart shows it), metal (the score), sourceUrl and retrievedDate (YYYY-MM-DD). Where the chart does not separate GPU core counts, use the matching entry and say so in note. Then run `pnpm backend chips` and commit the result through a pull request.
 scores:
   - chipId: m1-8c-7g
     chartName: null
