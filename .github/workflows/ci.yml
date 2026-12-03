@@ -147,8 +147,16 @@ jobs:
         run: pnpm --filter web check:links
       - name: HTML validation
         run: pnpm --filter web check:html
-      - name: Lighthouse CI budgets
+      - name: Lighthouse CI budgets (median of three runs per page)
         run: pnpm --filter web check:lighthouse
+      - name: Upload the Lighthouse reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-reports
+          path: apps/web/.lighthouseci/
+          include-hidden-files: true
+          retention-days: 7
       - name: Install the Playwright browser
         run: pnpm --filter web exec playwright install --with-deps chromium
       - name: Build the site from the test fixture
