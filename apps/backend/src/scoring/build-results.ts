@@ -19,10 +19,10 @@ import type {
   Results,
   StorageSensitivity,
 } from '@mvi/contracts';
+import {paretoFrontier, rank, scoreListings} from '@mvi/scoring';
+import type {Scored, ScoreInput} from '@mvi/scoring';
 
 import {deriveMetrics, memoryHeadroomGb, usableStorageGb} from './derive.js';
-import {paretoFrontier, rank, scoreListings} from './score.js';
-import type {Scored, ScoreInput} from './score.js';
 import {
   chipLabel,
   conclusionText,

@@ -14,6 +14,12 @@ export default defineConfig({
         ),
       },
       {
+        find: /^@mvi\/scoring$/,
+        replacement: fileURLToPath(
+          new URL('./packages/scoring/src/index.ts', import.meta.url),
+        ),
+      },
+      {
         find: /^@mvi\/contracts$/,
         replacement: fileURLToPath(
           new URL('./packages/contracts/src/index.ts', import.meta.url),
@@ -44,6 +50,7 @@ export default defineConfig({
         lines: 80,
         branches: 80,
         'apps/backend/src/scoring/**': {lines: 95, branches: 95},
+        'packages/scoring/src/**': {lines: 95, branches: 95},
         'packages/contracts/src/**': {lines: 95, branches: 95},
       },
     },

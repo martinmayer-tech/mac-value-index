@@ -54,6 +54,9 @@ importers:
       '@mvi/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@mvi/scoring':
+        specifier: workspace:*
+        version: link:../../packages/scoring
       cheerio:
         specifier: ^1.2.0
         version: 1.2.0
@@ -79,6 +82,9 @@ importers:
       '@mvi/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@mvi/scoring':
+        specifier: workspace:*
+        version: link:../../packages/scoring
       '@observablehq/plot':
         specifier: ^0.6.19
         version: 0.6.19
@@ -155,6 +161,16 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+
+  packages/scoring:
+    dependencies:
+      '@mvi/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+    devDependencies:
+      fast-check:
+        specifier: ^4.10.2
+        version: 4.10.2
 
 packages:
 

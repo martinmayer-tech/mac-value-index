@@ -1,0 +1,22 @@
+{
+  "name": "@mvi/scoring",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pure scoring functions shared by the backend and the website, so a custom ranking in the browser uses exactly the backend's code",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@mvi/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "fast-check": "^4.10.2"
+  }
+}

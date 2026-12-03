@@ -199,7 +199,10 @@ export function createConfig({tsconfigRootDir}) {
 
     // Scoring is pure: no file access, network, clock or randomness.
     {
-      files: ['apps/backend/src/scoring/**/*.ts'],
+      files: [
+        'apps/backend/src/scoring/**/*.ts',
+        'packages/scoring/src/**/*.ts',
+      ],
       ignores: ['**/*.test.ts'],
       rules: {
         'no-restricted-imports': [
