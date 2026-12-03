@@ -1,5 +1,7 @@
-// Shapes the latest results into the small payload the ranking island
+// Shapes the latest results into the payload the Find a Mac island
 // receives. Values are copied from results.json; nothing is calculated.
+// The raw metric inputs are included so that the island can re-rank with
+// a reader's own weights, using the shared @mvi/scoring code.
 
 import type {Condition, FormFactor, MetricKey, Results} from '@mvi/contracts';
 import {METRIC_KEYS} from '@mvi/contracts/constants';
@@ -30,7 +32,11 @@ export interface RankingRow {
   readonly ramGb: number;
   readonly ssdGb: number;
   readonly priceGbp: number;
+  readonly year: number | null;
   readonly multiCore: number | null;
+  readonly singleCore: number | null;
+  readonly metal: number | null;
+  readonly memoryBandwidthGbPerSec: number | null;
   readonly seller: string;
   /** Cosmetic grade stated by a third-party refurbisher. */
   readonly grade: string | null;
@@ -54,6 +60,10 @@ export interface RankingData {
   readonly snapshotDate: string;
   readonly defaultProfileId: string;
   readonly profiles: readonly ProfileOption[];
+  /** Model class labels, smallest first, starting with the "below" label. */
+  readonly modelClasses: readonly string[];
+  /** How the default profile splits "GPU and bandwidth" (percentages). */
+  readonly gpuSplit: {readonly metal: number; readonly memoryBandwidth: number};
   readonly rows: readonly RankingRow[];
 }
 
@@ -116,7 +126,11 @@ export function buildRankingData(results: Results): RankingData {
       ramGb: listing.ramGb,
       ssdGb: listing.ssdGb,
       priceGbp: listing.priceGbp,
+      year: listing.year,
       multiCore: listing.chip.multiCore,
+      singleCore: listing.chip.singleCore,
+      metal: listing.chip.metal,
+      memoryBandwidthGbPerSec: listing.chip.memoryBandwidthGbPerSec,
       seller: listing.seller,
       grade:
         listing.condition === 'third-party-refurbished' ? listing.grade : null,
@@ -128,9 +142,24 @@ export function buildRankingData(results: Results): RankingData {
       figures: perProfile,
     });
   }
+  const defaultProfile = results.profiles.find(
+    result => result.profile.id === results.defaultProfileId,
+  )?.profile;
   return {
     snapshotDate: results.snapshotDate,
     defaultProfileId: results.defaultProfileId,
+    modelClasses:
+      defaultProfile === undefined
+        ? []
+        : [
+            defaultProfile.belowSmallestClassLabel,
+            ...defaultProfile.modelClasses.map(modelClass => modelClass.label),
+          ],
+    gpuSplit: {
+      metal: defaultProfile?.gpuAndBandwidthSplit.metal ?? 50,
+      memoryBandwidth:
+        defaultProfile?.gpuAndBandwidthSplit.memoryBandwidth ?? 50,
+    },
     profiles: results.profiles.map(result => ({
       id: result.profile.id,
       name: result.profile.name,

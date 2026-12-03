@@ -28,6 +28,9 @@ export interface ScoreInput {
   readonly usableStorageGb: number;
 }
 
+/** The parts of a profile that scoring uses. */
+export type ScoringWeights = Pick<Profile, 'weights' | 'gpuAndBandwidthSplit'>;
+
 export interface Scored {
   readonly id: string;
   readonly priceGbp: number;
@@ -64,7 +67,7 @@ function component(
 /** Scores every input against the best values in the same set. */
 export function scoreListings(
   inputs: readonly ScoreInput[],
-  profile: Profile,
+  profile: ScoringWeights,
 ): readonly Scored[] {
   const bestOf = {
     multiCore: best(inputs.map(input => input.multiCore)),

@@ -1,9 +1,18 @@
-// The ranking table's view: profile, filters and sort. Presentation only:
-// rows are filtered and ordered, never re-scored or re-ranked.
+// The Find a Mac view: weighting, search, filters and sort.
+//
+// Under a published profile, ranks and scores are the backend's, copied
+// from results.json. Under a custom weighting, listings are re-ranked in
+// the browser with the shared @mvi/scoring code, the same code the
+// backend uses, so the published weights reproduce the published ranking.
+// Filtering and sorting never change a rank: a rank is always among every
+// listing, filtered or not.
 
 import type {Condition, FormFactor} from '@mvi/contracts';
-import {CONDITIONS, FORM_FACTORS} from '@mvi/contracts/constants';
+import {CONDITIONS, FORM_FACTORS, METRIC_KEYS} from '@mvi/contracts/constants';
+import {compareScored, scoreListings} from '@mvi/scoring';
+import type {ScoreInput} from '@mvi/scoring';
 
+import {conditionLabel, formatStorage} from './format.js';
 import type {RankingData, RankingRow} from './ranking-data.js';
 
 export const SORT_KEYS = [
@@ -21,28 +30,69 @@ export const SORT_KEYS = [
 export type SortKey = (typeof SORT_KEYS)[number];
 export type SortDirection = 'asc' | 'desc';
 
+/** The weighting id for a reader's own weights. */
+export const CUSTOM = 'custom';
+
+/** Largest value of one custom importance slider. */
+export const MAX_IMPORTANCE = 100;
+
 export interface ViewState {
-  readonly profile: string;
+  /** A published profile id, or CUSTOM. */
+  readonly weighting: string;
+  /** Custom importance per metric, in METRIC_KEYS order (0 to 100). */
+  readonly custom: readonly number[];
+  /** Free-text search; every word must match. */
+  readonly query: string;
   /** Empty means every condition. */
   readonly conditions: readonly Condition[];
+  /** Empty means every seller. */
+  readonly sellers: readonly string[];
   readonly formFactor: FormFactor | null;
+  readonly chipFamily: string | null;
   readonly minRamGb: number | null;
   readonly minSsdGb: number | null;
   readonly maxPriceGbp: number | null;
-  readonly chipFamily: string | null;
+  /** Smallest acceptable local-LLM model class, for example "32B". */
+  readonly minModelClass: string | null;
+  readonly minMultiCore: number | null;
+  readonly minMetal: number | null;
+  readonly minYear: number | null;
   readonly sort: SortKey;
   readonly direction: SortDirection;
 }
 
+/** One listing's rank and scores under the current weighting. */
+export interface RankedFigures {
+  readonly rank: number;
+  readonly capabilityScore: number;
+  readonly valueScore: number;
+  /** Weighted score components, in METRIC_KEYS order. */
+  readonly components: readonly number[];
+}
+
+function profileWeights(data: RankingData, id: string): readonly number[] {
+  return (
+    data.profiles.find(profile => profile.id === id)?.weights ??
+    METRIC_KEYS.map(() => 20)
+  );
+}
+
 export function defaultViewState(data: RankingData): ViewState {
   return {
-    profile: data.defaultProfileId,
+    weighting: data.defaultProfileId,
+    custom: profileWeights(data, data.defaultProfileId),
+    query: '',
     conditions: [],
+    sellers: [],
     formFactor: null,
+    chipFamily: null,
     minRamGb: null,
     minSsdGb: null,
     maxPriceGbp: null,
-    chipFamily: null,
+    minModelClass: null,
+    minMultiCore: null,
+    minMetal: null,
+    minYear: null,
     sort: 'rank',
     direction: 'asc',
   };
@@ -53,6 +103,26 @@ export function initialDirection(key: SortKey): SortDirection {
   return key === 'multiCore' || key === 'capability' || key === 'value'
     ? 'desc'
     : 'asc';
+}
+
+/** The weights in use, in METRIC_KEYS order, summing to 100. */
+export function weightsInUse(
+  data: RankingData,
+  state: Pick<ViewState, 'weighting' | 'custom'>,
+): readonly number[] {
+  return state.weighting === CUSTOM
+    ? normalisedWeights(state.custom)
+    : profileWeights(data, state.weighting);
+}
+
+/** Custom importance turned into weights that sum to 100. */
+export function normalisedWeights(
+  custom: readonly number[],
+): readonly number[] {
+  const total = custom.reduce((sum, value) => sum + value, 0);
+  return total <= 0
+    ? custom.map(() => 0)
+    : custom.map(value => (value / total) * 100);
 }
 
 function isOneOf<T extends string>(
@@ -70,30 +140,58 @@ function positiveNumber(text: string | null): number | null {
   return Number.isFinite(value) && value > 0 ? value : null;
 }
 
+function list(text: string | null): readonly string[] {
+  return (text ?? '')
+    .split(',')
+    .map(item => item.trim())
+    .filter(item => item !== '');
+}
+
 /** Reads a view from a URL query string, ignoring anything invalid. */
 export function decodeViewState(query: string, data: RankingData): ViewState {
   const params = new URLSearchParams(query);
   const defaults = defaultViewState(data);
-  const profile = params.get('profile') ?? '';
+  const weighting = params.get('profile') ?? '';
   const sort = params.get('sort') ?? '';
   const direction = params.get('dir');
   const formFactor = params.get('form') ?? '';
   const chipFamily = params.get('chip');
+  const modelClass = params.get('cls');
   const families = new Set(data.rows.map(row => row.chipFamily));
+  const sellers = new Set(data.rows.map(row => row.seller));
   const sortKey = isOneOf(SORT_KEYS, sort) ? sort : defaults.sort;
+  const custom = list(params.get('w')).map(Number);
+  const validCustom =
+    custom.length === METRIC_KEYS.length &&
+    custom.every(
+      value => Number.isFinite(value) && value >= 0 && value <= MAX_IMPORTANCE,
+    ) &&
+    custom.some(value => value > 0);
   return {
-    profile: data.profiles.some(option => option.id === profile)
-      ? profile
-      : defaults.profile,
+    weighting:
+      weighting === CUSTOM ||
+      data.profiles.some(option => option.id === weighting)
+        ? weighting
+        : defaults.weighting,
+    custom: validCustom ? custom : defaults.custom,
+    query: (params.get('q') ?? '').slice(0, 100),
     conditions: CONDITIONS.filter(condition =>
-      (params.get('condition') ?? '').split(',').includes(condition),
+      list(params.get('condition')).includes(condition),
     ),
+    sellers: list(params.get('seller')).filter(seller => sellers.has(seller)),
     formFactor: isOneOf(FORM_FACTORS, formFactor) ? formFactor : null,
+    chipFamily:
+      chipFamily !== null && families.has(chipFamily) ? chipFamily : null,
     minRamGb: positiveNumber(params.get('ram')),
     minSsdGb: positiveNumber(params.get('ssd')),
     maxPriceGbp: positiveNumber(params.get('price')),
-    chipFamily:
-      chipFamily !== null && families.has(chipFamily) ? chipFamily : null,
+    minModelClass:
+      modelClass !== null && data.modelClasses.includes(modelClass)
+        ? modelClass
+        : null,
+    minMultiCore: positiveNumber(params.get('mc')),
+    minMetal: positiveNumber(params.get('gpu')),
+    minYear: positiveNumber(params.get('year')),
     sort: sortKey,
     direction:
       direction === 'asc' || direction === 'desc'
@@ -105,8 +203,14 @@ export function decodeViewState(query: string, data: RankingData): ViewState {
 /** Writes a view as a query string, leaving out defaults. */
 export function encodeViewState(state: ViewState, data: RankingData): string {
   const params = new URLSearchParams();
-  if (state.profile !== data.defaultProfileId) {
-    params.set('profile', state.profile);
+  if (state.weighting !== data.defaultProfileId) {
+    params.set('profile', state.weighting);
+  }
+  if (state.weighting === CUSTOM) {
+    params.set('w', state.custom.join(','));
+  }
+  if (state.query.trim() !== '') {
+    params.set('q', state.query.trim());
   }
   if (state.conditions.length > 0) {
     params.set(
@@ -114,20 +218,24 @@ export function encodeViewState(state: ViewState, data: RankingData): string {
       CONDITIONS.filter(c => state.conditions.includes(c)).join(','),
     );
   }
-  if (state.formFactor !== null) {
-    params.set('form', state.formFactor);
+  if (state.sellers.length > 0) {
+    params.set('seller', [...state.sellers].sort().join(','));
   }
-  if (state.minRamGb !== null) {
-    params.set('ram', String(state.minRamGb));
-  }
-  if (state.minSsdGb !== null) {
-    params.set('ssd', String(state.minSsdGb));
-  }
-  if (state.maxPriceGbp !== null) {
-    params.set('price', String(state.maxPriceGbp));
-  }
-  if (state.chipFamily !== null) {
-    params.set('chip', state.chipFamily);
+  const optional: readonly (readonly [string, string | number | null])[] = [
+    ['form', state.formFactor],
+    ['chip', state.chipFamily],
+    ['ram', state.minRamGb],
+    ['ssd', state.minSsdGb],
+    ['price', state.maxPriceGbp],
+    ['cls', state.minModelClass],
+    ['mc', state.minMultiCore],
+    ['gpu', state.minMetal],
+    ['year', state.minYear],
+  ];
+  for (const [key, value] of optional) {
+    if (value !== null) {
+      params.set(key, String(value));
+    }
   }
   if (state.sort !== 'rank' || state.direction !== 'asc') {
     params.set('sort', state.sort);
@@ -136,30 +244,150 @@ export function encodeViewState(state: ViewState, data: RankingData): string {
   return params.toString();
 }
 
-/** Rows ranked under the profile that pass every filter. */
+/**
+ * Rank and scores for every listing under the current weighting. A
+ * published profile's come from the backend. A custom weighting's are
+ * calculated here with @mvi/scoring over every listing that has all five
+ * metric inputs.
+ */
+export function rankedFigures(
+  data: RankingData,
+  weighting: string,
+  custom: readonly number[],
+): ReadonlyMap<string, RankedFigures> {
+  if (weighting !== CUSTOM) {
+    const figures = new Map<string, RankedFigures>();
+    for (const row of data.rows) {
+      const entry = row.figures[weighting];
+      if (entry !== undefined) {
+        figures.set(row.id, entry);
+      }
+    }
+    return figures;
+  }
+  const inputs: ScoreInput[] = [];
+  for (const row of data.rows) {
+    const base = row.figures[data.defaultProfileId];
+    if (
+      base !== undefined &&
+      row.multiCore !== null &&
+      row.singleCore !== null &&
+      row.metal !== null &&
+      row.memoryBandwidthGbPerSec !== null
+    ) {
+      inputs.push({
+        id: row.id,
+        priceGbp: row.priceGbp,
+        multiCore: row.multiCore,
+        singleCore: row.singleCore,
+        metal: row.metal,
+        memoryBandwidthGbPerSec: row.memoryBandwidthGbPerSec,
+        memoryHeadroomGb: base.memoryHeadroomGb,
+        usableStorageGb: base.usableStorageGb,
+      });
+    }
+  }
+  const [
+    multiCore = 0,
+    memoryHeadroom = 0,
+    gpuAndBandwidth = 0,
+    singleCore = 0,
+    usableStorage = 0,
+  ] = normalisedWeights(custom);
+  const scored = [
+    ...scoreListings(inputs, {
+      weights: {
+        multiCore,
+        memoryHeadroom,
+        gpuAndBandwidth,
+        singleCore,
+        usableStorage,
+      },
+      gpuAndBandwidthSplit: data.gpuSplit,
+    }),
+  ].sort(compareScored);
+  return new Map(
+    scored.map((entry, index) => [
+      entry.id,
+      {
+        rank: index + 1,
+        capabilityScore: entry.capabilityScore,
+        valueScore: entry.valueScore,
+        components: METRIC_KEYS.map(key => entry.components[key].weighted),
+      },
+    ]),
+  );
+}
+
+/** The text a search is matched against. */
+export function searchText(row: RankingRow): string {
+  return [
+    row.model,
+    row.chipLabel,
+    row.chipFamily,
+    `${row.ramGb}gb`,
+    formatStorage(row.ssdGb),
+    row.formFactor,
+    conditionLabel(row.condition),
+    row.condition === 'new' ? '' : 'refurbished',
+    row.seller,
+    row.grade ?? '',
+    row.year === null ? '' : String(row.year),
+  ]
+    .join(' ')
+    .toLowerCase();
+}
+
+/** Every word of the query appears in the row's text. */
+export function matchesQuery(row: RankingRow, query: string): boolean {
+  const words = query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(word => word !== '');
+  if (words.length === 0) {
+    return true;
+  }
+  const text = searchText(row);
+  return words.every(word => text.includes(word));
+}
+
+/** Rows ranked under the weighting that pass every filter. */
 export function filterRows(
-  rows: readonly RankingRow[],
+  data: RankingData,
+  figures: ReadonlyMap<string, RankedFigures>,
   state: ViewState,
 ): readonly RankingRow[] {
-  return rows.filter(
+  const classIndex = (label: string | undefined): number =>
+    label === undefined ? -1 : data.modelClasses.indexOf(label);
+  const minClass =
+    state.minModelClass === null ? -1 : classIndex(state.minModelClass);
+  return data.rows.filter(
     row =>
-      row.figures[state.profile] !== undefined &&
+      figures.has(row.id) &&
+      matchesQuery(row, state.query) &&
       (state.conditions.length === 0 ||
         state.conditions.includes(row.condition)) &&
+      (state.sellers.length === 0 || state.sellers.includes(row.seller)) &&
       (state.formFactor === null || row.formFactor === state.formFactor) &&
+      (state.chipFamily === null || row.chipFamily === state.chipFamily) &&
       (state.minRamGb === null || row.ramGb >= state.minRamGb) &&
       (state.minSsdGb === null || row.ssdGb >= state.minSsdGb) &&
       (state.maxPriceGbp === null || row.priceGbp <= state.maxPriceGbp) &&
-      (state.chipFamily === null || row.chipFamily === state.chipFamily),
+      (minClass < 0 ||
+        classIndex(row.figures[data.defaultProfileId]?.modelClass) >=
+          minClass) &&
+      (state.minMultiCore === null ||
+        (row.multiCore ?? 0) >= state.minMultiCore) &&
+      (state.minMetal === null || (row.metal ?? 0) >= state.minMetal) &&
+      (state.minYear === null || (row.year ?? 0) >= state.minYear),
   );
 }
 
 function sortValue(
   row: RankingRow,
   key: SortKey,
-  profile: string,
+  figures: RankedFigures | undefined,
 ): number | string {
-  const figures = row.figures[profile];
   switch (key) {
     case 'rank':
       return figures?.rank ?? Number.MAX_SAFE_INTEGER;
@@ -184,17 +412,18 @@ function sortValue(
   }
 }
 
-/** Orders rows by a column; ties fall back to the backend's rank. */
+/** Orders rows by a column; ties fall back to the rank. */
 export function sortRows(
   rows: readonly RankingRow[],
-  state: ViewState,
+  figures: ReadonlyMap<string, RankedFigures>,
+  state: Pick<ViewState, 'sort' | 'direction'>,
 ): readonly RankingRow[] {
   const sign = state.direction === 'asc' ? 1 : -1;
   const rankOf = (row: RankingRow): number =>
-    row.figures[state.profile]?.rank ?? Number.MAX_SAFE_INTEGER;
+    figures.get(row.id)?.rank ?? Number.MAX_SAFE_INTEGER;
   return [...rows].sort((a, b) => {
-    const left = sortValue(a, state.sort, state.profile);
-    const right = sortValue(b, state.sort, state.profile);
+    const left = sortValue(a, state.sort, figures.get(a.id));
+    const right = sortValue(b, state.sort, figures.get(b.id));
     const order =
       typeof left === 'string' && typeof right === 'string'
         ? left.localeCompare(right, 'en-GB', {numeric: true})
@@ -203,12 +432,27 @@ export function sortRows(
   });
 }
 
-/** Applies the filters and the sort. */
-export function visibleRows(
-  data: RankingData,
-  state: ViewState,
-): readonly RankingRow[] {
-  return sortRows(filterRows(data.rows, state), state);
+export interface View {
+  readonly figures: ReadonlyMap<string, RankedFigures>;
+  /** Matching rows, in the chosen sort order. */
+  readonly rows: readonly RankingRow[];
+  /** The best-ranked matching row, whatever the sort order. */
+  readonly best: RankingRow | null;
+  /** How many listings are ranked under the weighting. */
+  readonly total: number;
+}
+
+/** Applies the weighting, the filters and the sort. */
+export function buildView(data: RankingData, state: ViewState): View {
+  const figures = rankedFigures(data, state.weighting, state.custom);
+  const matching = filterRows(data, figures, state);
+  const byRank = sortRows(matching, figures, {sort: 'rank', direction: 'asc'});
+  return {
+    figures,
+    rows: sortRows(matching, figures, state),
+    best: byRank[0] ?? null,
+    total: figures.size,
+  };
 }
 
 /** Distinct values offered by the filter controls, from the data itself. */
@@ -217,6 +461,8 @@ export function filterOptions(data: RankingData): {
   readonly ssd: readonly number[];
   readonly chipFamilies: readonly string[];
   readonly conditions: readonly Condition[];
+  readonly sellers: readonly string[];
+  readonly years: readonly number[];
 } {
   const numeric = (values: readonly number[]): readonly number[] =>
     [...new Set(values)].sort((a, b) => a - b);
@@ -228,6 +474,10 @@ export function filterOptions(data: RankingData): {
     ),
     conditions: CONDITIONS.filter(condition =>
       data.rows.some(row => row.condition === condition),
+    ),
+    sellers: [...new Set(data.rows.map(row => row.seller))].sort(),
+    years: numeric(
+      data.rows.flatMap(row => (row.year === null ? [] : [row.year])),
     ),
   };
 }
