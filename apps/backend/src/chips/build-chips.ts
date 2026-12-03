@@ -9,6 +9,7 @@ import type {
 } from '@mvi/contracts';
 
 import type {EveryMacModel} from './everymac.js';
+import type {NotebookcheckGpu} from './notebookcheck.js';
 
 /**
  * Which model's page supplies a chip's CPU scores when several Macs share
@@ -54,10 +55,15 @@ function generationOf(family: string): number {
 
 export interface BuildChipsResult {
   readonly chips: ChipsFile;
-  /** Chip ids whose Metal score has not been entered by hand. */
+  /** Chip ids with no Metal score from any source. */
   readonly metalNotEntered: readonly string[];
   /** Chip variants for which no page had Geekbench 6 CPU scores. */
   readonly withoutCpuScores: readonly string[];
+}
+
+/** Key that matches a GPU to every chip variant with that GPU. */
+function gpuKey(family: string, gpuCores: number): string {
+  return `${family.toLowerCase()}|${gpuCores}`;
 }
 
 export function buildChips(
@@ -65,7 +71,13 @@ export function buildChips(
   existing: ChipsFile,
   metalScores: MetalScoresFile | null,
   date: string,
+  gpus: readonly NotebookcheckGpu[] = [],
 ): BuildChipsResult {
+  const gpuByKey = new Map(
+    gpus
+      .filter(gpu => gpu.metal !== null)
+      .map(gpu => [gpuKey(gpu.chipFamily, gpu.gpuCores), gpu]),
+  );
   const groups = new Map<string, EveryMacModel[]>();
   for (const model of models) {
     const id = chipId(model.chipFamily, model.cpuCores, model.gpuCores);
@@ -159,8 +171,9 @@ export function buildChips(
     let metal: number | null = null;
     let collectedBy: ChipVariant['collectedBy'] = 'structured';
     let metalNote =
-      'No verified Geekbench 6 Metal score yet; enter it in data/metal-scores.yaml.';
+      'No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml.';
     const enteredMetal = entered?.metal ?? null;
+    const gpu = gpuByKey.get(gpuKey(first.chipFamily, first.gpuCores));
     if (
       entered !== undefined &&
       enteredMetal !== null &&
@@ -175,6 +188,10 @@ export function buildChips(
         retrievedDate: entered.retrievedDate,
         note: metalNote,
       });
+    } else if (gpu !== undefined && gpu.metal !== null) {
+      metal = gpu.metal;
+      metalNote = `Geekbench 6 Metal ${gpu.metal} is Notebookcheck's average for the ${gpu.name} (range ${gpu.metalMin ?? '?'} to ${gpu.metalMax ?? '?'}, "${gpu.benchmark ?? ''}").`;
+      sources.push({url: gpu.url, retrievedDate: date, note: metalNote});
     } else if (previous !== undefined && previous.geekbench.metal !== null) {
       metal = previous.geekbench.metal;
       collectedBy = 'agent';
@@ -235,7 +252,7 @@ export function buildChips(
       chips,
     },
     metalNotEntered: chips
-      .filter(chip => (metalById.get(chip.id)?.metal ?? null) === null)
+      .filter(chip => chip.geekbench.metal === null)
       .map(chip => chip.id),
     withoutCpuScores,
   };
@@ -244,7 +261,8 @@ export function buildChips(
 export const METAL_CHART_URL = 'https://browser.geekbench.com/metal-benchmarks';
 
 export const METAL_INSTRUCTIONS =
-  'Geekbench does not allow automated collection, so these scores are copied by hand. ' +
+  'Optional overrides. Metal scores are read automatically from Notebookcheck; a score entered here replaces that figure. ' +
+  'Geekbench does not allow automated collection, so these are copied by hand. ' +
   'Open the chart URL in a browser, find each chip, and fill in chartName (the name as the chart shows it), ' +
   'metal (the score), sourceUrl and retrievedDate (YYYY-MM-DD). ' +
   'Where the chart does not separate GPU core counts, use the matching entry and say so in note. ' +

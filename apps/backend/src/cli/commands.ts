@@ -7,6 +7,7 @@ import type {ListingSnapshot} from '@mvi/contracts';
 
 import {buildChips, metalScoresTemplate} from '../chips/build-chips.js';
 import {collectEveryMac} from '../chips/collect-everymac.js';
+import {collectNotebookcheck} from '../chips/collect-notebookcheck.js';
 import {ADAPTERS} from '../collect/adapters/index.js';
 import {collect} from '../collect/collect.js';
 import {runGuards, unmappedChipFailures} from '../collect/guards.js';
@@ -61,7 +62,7 @@ Commands:
   score [--snapshot <date>]
   report [--snapshot <date>]
   diff <from> <to> [--output <file>]
-  chips [--date <YYYY-MM-DD>]   rebuild data/chips.json from EveryMac and data/metal-scores.yaml
+  chips [--date <YYYY-MM-DD>]   rebuild data/chips.json from EveryMac and Notebookcheck
   run [--source <id>]... [--date <date>] [--diff-output <file>] [--guard-report <file>]
 
 Exit codes: 0 success, 1 error, 2 validation failure, 3 anomaly guard failure
@@ -203,12 +204,20 @@ async function chipsStage(
     },
     deps.out,
   );
+  const gpus = await collectNotebookcheck(
+    http,
+    line => {
+      deps.err(`warning: ${line}`);
+    },
+    deps.out,
+  );
   const metalScores = await readMetalScores(repository);
   const built = buildChips(
     models,
     await readChips(repository),
     metalScores,
     date,
+    gpus,
   );
   await writeChips(repository, built.chips);
   await writeMetalScores(
@@ -224,7 +233,9 @@ async function chipsStage(
     );
   }
   deps.out(
-    `${built.metalNotEntered.length} chips still need a Metal score entered by hand in data/metal-scores.yaml.`,
+    built.metalNotEntered.length === 0
+      ? 'Every chip has a Metal score.'
+      : `No Metal score for ${built.metalNotEntered.length} chips: ${built.metalNotEntered.join(', ')}. Listings with them are left out; a score can be entered by hand in data/metal-scores.yaml.`,
   );
   return EXIT_OK;
 }

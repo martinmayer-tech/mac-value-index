@@ -159,9 +159,9 @@ export async function readMetalScores(
   return parseContract(metalScoresFileSchema, data, name);
 }
 
-const METAL_SCORES_HEADER = `# Geekbench Metal scores, entered by hand. See "instructions" below.
-# Rows with "metal: null" have not been entered yet; listings with those
-# chips are left out of the ranking until they are.
+const METAL_SCORES_HEADER = `# Optional Geekbench Metal scores, copied by hand. See "instructions" below.
+# Metal scores normally come from Notebookcheck. Fill a row only for a chip
+# Notebookcheck has no score for, or to replace its figure.
 `;
 
 export async function writeMetalScores(

@@ -25,6 +25,7 @@ import {
   parseEveryMacPage,
 } from './everymac.js';
 import type {EveryMacModel} from './everymac.js';
+import {NOTEBOOKCHECK_LIST_URL} from './notebookcheck.js';
 
 const STUDIO =
   'everymac/mac-studio-m1-max-10-core-cpu-24-core-gpu-2022-specs.html';
@@ -194,7 +195,8 @@ describe('buildChips', () => {
       geekbench: {metal: 80000},
       collectedBy: 'agent',
     });
-    expect(kept.metalNotEntered).toEqual(['m2-max-12c-30g']);
+    // An earlier figure counts as a score, though it is flagged.
+    expect(kept.metalNotEntered).toEqual([]);
 
     const entered = buildChips(
       [model({})],
@@ -318,6 +320,9 @@ describe('chips command', () => {
     for (const index of EVERYMAC_INDEXES) {
       pages[`${EVERYMAC_ORIGIN}${index}`] = '<html></html>';
     }
+    pages['https://www.notebookcheck.net/robots.txt'] =
+      'User-agent: *\nDisallow: /cdn-cgi/';
+    pages[NOTEBOOKCHECK_LIST_URL] = '<html></html>';
     pages[`${EVERYMAC_ORIGIN}${EVERYMAC_INDEXES[1] ?? ''}`] =
       '<a href="/systems/apple/mac-studio/specs/mac-studio-m1-max-10-core-cpu-24-core-gpu-2022-specs.html">M1 Max</a>' +
       '<a href="/systems/apple/mac-studio/specs/mac-studio-m9-broken-specs.html">broken</a>';
@@ -358,7 +363,9 @@ describe('chips command', () => {
     expect(out.join('\n')).toContain(
       'Wrote data/chips.json: 2 chip variants from 1 EveryMac pages',
     );
-    expect(out.join('\n')).toContain('2 chips still need a Metal score');
+    expect(out.join('\n')).toContain(
+      'No Metal score for 1 chips: m1-max-10c-24g.',
+    );
     expect(err.join('\n')).toContain(
       'Could not read https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m9-broken-specs.html (HTTP 404).',
     );
