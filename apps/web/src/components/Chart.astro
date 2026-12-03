@@ -3,6 +3,7 @@ import type {ProfileResult, ResultListing} from '@mvi/contracts';
 
 import {chartPoints, renderChart} from '../lib/chart.js';
 import {conditionLabel, formatGbp, formatNumber} from '../lib/format.js';
+import {withBase} from '../lib/paths.js';
 import {listingName} from '../lib/snapshots.js';
 
 interface Props {
@@ -57,8 +58,8 @@ const symbolPaths = {
       {formatGbp(Math.min(...prices))} to {formatGbp(Math.max(...prices))}.{' '}
       {frontier.length} are on the Pareto frontier: no other listing is both
       cheaper and more capable. Shape and colour both show the condition. The
-      same figures are in the <a href="#ranking">ranking table</a>, which lists
-      price, capability score and Pareto status for every listing.
+      same figures are in the <a href={withBase('find/')}>Find a Mac table</a>,
+      which lists price, capability score and Pareto status for every listing.
     </figcaption>
   </figure>
   <details>

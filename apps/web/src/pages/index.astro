@@ -1,6 +1,6 @@
 ---
 import Chart from '../components/Chart.astro';
-import {RankingTable} from '../components/RankingTable.tsx';
+import QuickFind from '../components/QuickFind.astro';
 import Base from '../layouts/Base.astro';
 import {
   conditionLabel,
@@ -12,7 +12,6 @@ import {
   isoDate,
 } from '../lib/format.js';
 import {withBase} from '../lib/paths.js';
-import {buildRankingData} from '../lib/ranking-data.js';
 import {
   defaultProfileResult,
   getLatestSnapshot,
@@ -32,7 +31,6 @@ const winnerEntry = rankOf.get(winner?.id ?? '');
 const top10 = result.ranking.filter(entry => entry.isTop10);
 const ageDays = daysBetween(date, isoDate(new Date()));
 const stale = ageDays > STALE_AFTER_DAYS;
-const rankingData = buildRankingData(results);
 const unverifiedChips = results.chips.filter(
   chip => chip.collectedBy === 'agent',
 ).length;
@@ -84,6 +82,7 @@ const description = `Which Apple silicon Mac gives the most development capabili
         </time>
         . See the <a href={withBase('sources/')}>sources</a>.
       </p>
+      <QuickFind results={results} />
       {stale && (
         <p class="notice" role="note" data-testid="stale-notice">
           <strong>Prices may be out of date.</strong> This snapshot is {ageDays}{' '}
@@ -192,15 +191,15 @@ const description = `Which Apple silicon Mac gives the most development capabili
     </ul>
   </section>
 
-  <section aria-labelledby="ranking-heading" id="ranking">
-    <h2 id="ranking-heading">Full ranking</h2>
-    <p class="meta">
-      Every ranking is calculated in advance. Switching profile shows that
-      profile's ranking; filtering and sorting never change a rank.
+  <section aria-labelledby="find-heading">
+    <h2 id="find-heading">
+      Search all {result.ranking.length} ranked listings
+    </h2>
+    <p>
+      <a href={withBase('find/')}>Find a Mac</a> lets you search by model, chip
+      or seller, filter by budget, memory, the local LLMs it must run and
+      benchmark scores, and rank by your own priorities.
     </p>
-    {/* Hydrate when the table scrolls into view: it is below the fold, and
-        hydrating on load would block the main thread on slower devices. */}
-    <RankingTable client:visible data={rankingData} />
   </section>
 
   <section aria-labelledby="refurb-heading">
