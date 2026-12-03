@@ -7,3 +7,6 @@ onlyBuiltDependencies:
 overrides:
   # Patched release for a high-severity advisory reached through @lhci/cli.
   basic-ftp: '>=6.2.1'
+  # Patched release for a critical advisory (GHSA-ghv9-86vm-4v8m) reached
+  # through ESLint and other development tools.
+  cross-spawn: '^7.1.0'
