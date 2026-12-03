@@ -23,12 +23,19 @@ async function shownIds(page: Page): Promise<readonly string[]> {
 }
 
 async function waitForIsland(page: Page): Promise<void> {
-  // The island hydrates when it scrolls into view.
-  await page.locator('.ranking').scrollIntoViewIfNeeded();
-  await expect(page.locator('.ranking')).toHaveAttribute(
-    'data-hydrated',
-    'true',
-  );
+  await expect(page.locator('.find')).toHaveAttribute('data-hydrated', 'true');
+}
+
+async function openFind(page: Page, query = ''): Promise<void> {
+  await page.goto(`find/${query}`);
+  await waitForIsland(page);
+}
+
+async function openMoreFilters(page: Page): Promise<void> {
+  const details = page.locator('details.more-filters');
+  if ((await details.getAttribute('open')) === null) {
+    await details.locator('summary').click();
+  }
 }
 
 function gbp(amount: number): string {
@@ -97,6 +104,31 @@ test.describe('home page', () => {
     );
   });
 
+  test('links to Find a Mac with a quick search that needs no JavaScript', async ({
+    page,
+  }) => {
+    await page.goto('');
+    await page.getByLabel('Budget up to (£)').fill('1500');
+    await page.getByLabel('Type').selectOption('desktop');
+    await page.getByRole('button', {name: 'Find', exact: true}).click();
+    await expect(page).toHaveURL(
+      /\/mac-value-index\/find\/\?price=1500.*form=desktop/,
+    );
+    await waitForIsland(page);
+    await expect(page.getByLabel('Maximum price (£)')).toHaveValue('1500');
+    const ids = await shownIds(page);
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) {
+      expect(listing(id).priceGbp).toBeLessThanOrEqual(1500);
+      expect(listing(id).formFactor).toBe('desktop');
+    }
+    await expect(
+      page.getByRole('link', {name: 'Find a Mac'}).first(),
+    ).toHaveAttribute('href', '/mac-value-index/find/');
+  });
+});
+
+test.describe('Find a Mac', () => {
   test('makes no network request beyond its own origin', async ({page}) => {
     const external: string[] = [];
     page.on('request', request => {
@@ -104,30 +136,32 @@ test.describe('home page', () => {
         external.push(request.url());
       }
     });
-    await page.goto('');
-    await waitForIsland(page);
-    await page.getByLabel('Profile', {exact: true}).selectOption('cpu-heavy');
+    await openFind(page);
+    await page.getByLabel('Rank by').selectOption('cpu-heavy');
+    await page.getByLabel('Search').fill('mac mini');
     expect(external).toEqual([]);
   });
-});
 
-test.describe('ranking table', () => {
-  test('starts with the default profile in rank order', async ({page}) => {
-    await page.goto('');
-    await waitForIsland(page);
+  test('starts with the default profile in rank order and shows the best match', async ({
+    page,
+  }) => {
+    await openFind(page);
     expect(await shownIds(page)).toEqual(rankedIds(DEFAULT));
     await expect(
       page.locator('.ranking-table th[aria-sort="ascending"]'),
     ).toHaveText(/Rank/);
+    await expect(page.getByTestId('best-match')).toHaveAttribute(
+      'data-listing-id',
+      rankedIds(DEFAULT)[0] ?? '',
+    );
   });
 
-  test('profile switch shows that profile’s order from results.json', async ({
+  test('switching profile shows that profile’s order from results.json', async ({
     page,
   }) => {
-    await page.goto('');
-    await waitForIsland(page);
+    await openFind(page);
     for (const id of ['cpu-heavy', 'memory-heavy']) {
-      await page.getByLabel('Profile', {exact: true}).selectOption(id);
+      await page.getByLabel('Rank by').selectOption(id);
       expect(await shownIds(page)).toEqual(rankedIds(id));
       await expect(page).toHaveURL(new RegExp(`profile=${id}`));
     }
@@ -137,13 +171,76 @@ test.describe('ranking table', () => {
     ).toHaveText((first?.valueScore ?? 0).toFixed(2));
   });
 
-  test('filters keep the backend rank and survive a reload', async ({page}) => {
-    await page.goto('');
+  test('own weighting starts from the profile and re-ranks in the browser', async ({
+    page,
+  }) => {
+    await openFind(page);
+    await page.getByLabel('Rank by').selectOption('custom');
+    await expect(page.getByTestId('weights')).toBeVisible();
+    // Starting from the published weights reproduces the published order.
+    expect(await shownIds(page)).toEqual(rankedIds(DEFAULT));
+    await expect(page).toHaveURL(/profile=custom&w=30%2C35%2C15%2C10%2C10/);
+
+    // Put all the weight on the GPU and bandwidth.
+    for (const [label, value] of [
+      ['Multi-core', '0'],
+      ['Memory headroom', '0'],
+      ['Single-core', '0'],
+      ['Usable storage', '0'],
+      ['GPU and bandwidth', '100'],
+    ] as const) {
+      await page.getByRole('slider', {name: label}).fill(value);
+    }
+    await expect(
+      page.locator('output[for="weight-gpuAndBandwidth"]'),
+    ).toHaveText('100%');
+    await expect(page.locator('.ranking-status')).toContainText(
+      'your own weighting',
+    );
+    const reordered = await shownIds(page);
+    expect(reordered).not.toEqual(rankedIds(DEFAULT));
+    expect([...reordered].sort()).toEqual([...rankedIds(DEFAULT)].sort());
+
+    await page.reload();
     await waitForIsland(page);
-    await page.getByLabel('Form factor').selectOption('laptop');
-    await page.getByLabel('Apple refurbished').check();
+    expect(await shownIds(page)).toEqual(reordered);
+  });
+
+  test('search narrows the list without changing ranks', async ({page}) => {
+    await openFind(page);
+    await page.getByLabel('Search').fill('mac mini');
+    await expect(page).toHaveURL(/q=mac\+mini/);
+    const ids = await shownIds(page);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(ids.length).toBeLessThan(rankedIds(DEFAULT).length);
+    for (const id of ids) {
+      expect(listing(id).model).toBe('Mac mini');
+    }
+    const ranks = await page
+      .locator('.ranking-table tr.row td:first-child')
+      .allInnerTexts();
+    const published = profile(DEFAULT).ranking;
+    expect(ranks.map(rank => rank.trim())).toEqual(
+      ids.map(id =>
+        String(published.find(entry => entry.listingId === id)?.rank),
+      ),
+    );
+    await page.getByLabel('Search').fill('no such mac');
+    await expect(page.locator('.ranking-table')).toContainText(
+      'No listing matches.',
+    );
+    await expect(page.locator('.best-match')).toContainText(
+      'No listing matches',
+    );
+  });
+
+  test('filters keep the backend rank and survive a reload', async ({page}) => {
+    await openFind(page);
+    await page.getByLabel('Desktop or laptop').selectOption('laptop');
     await page.getByLabel('Minimum RAM').selectOption('24');
     await page.getByLabel('Maximum price (£)').fill('4000');
+    await openMoreFilters(page);
+    await page.getByLabel('Apple refurbished').check();
 
     const expected = profile(DEFAULT)
       .ranking.filter(entry => {
@@ -168,7 +265,7 @@ test.describe('ranking table', () => {
       expected.map(item => item.rank),
     );
     await expect(page.locator('.ranking-status')).toContainText(
-      `Showing ${expected.length} of ${profile(DEFAULT).ranking.length}`,
+      `${expected.length} of ${profile(DEFAULT).ranking.length} listings match`,
     );
 
     await expect(page).toHaveURL(
@@ -177,19 +274,45 @@ test.describe('ranking table', () => {
     await page.reload();
     await waitForIsland(page);
     expect(await shownIds(page)).toEqual(expected.map(item => item.id));
-    await expect(page.getByLabel('Form factor')).toHaveValue('laptop');
+    await expect(page.getByLabel('Desktop or laptop')).toHaveValue('laptop');
+    // More filters opens by itself when one of its filters is in use.
+    await expect(page.locator('details.more-filters')).toHaveAttribute(
+      'open',
+      '',
+    );
     await expect(page.getByLabel('Apple refurbished')).toBeChecked();
 
-    await page.getByRole('button', {name: 'Reset view'}).click();
+    await page.getByRole('button', {name: 'Reset'}).click();
     expect(await shownIds(page)).toEqual(rankedIds(DEFAULT));
     await expect(page).not.toHaveURL(/\?/);
+  });
+
+  test('filters by the local LLMs a Mac must run and by benchmarks', async ({
+    page,
+  }) => {
+    await openFind(page);
+    await page.getByLabel('Must run local LLMs up to').selectOption('32B');
+    await openMoreFilters(page);
+    await page.getByLabel('Minimum multi-core score').fill('20000');
+    const classes = profile(DEFAULT).profile.modelClasses.map(c => c.label);
+    const ids = await shownIds(page);
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) {
+      const entry = profile(DEFAULT).ranking.find(
+        item => item.listingId === id,
+      );
+      expect(
+        classes.indexOf(entry?.derived.modelClass ?? ''),
+      ).toBeGreaterThanOrEqual(classes.indexOf('32B'));
+      expect(listing(id).chip.multiCore ?? 0).toBeGreaterThanOrEqual(20000);
+    }
+    await expect(page).toHaveURL(/cls=32B&mc=20000/);
   });
 
   test('sorts by a column, exposes aria-sort and survives a reload', async ({
     page,
   }) => {
-    await page.goto('');
-    await waitForIsland(page);
+    await openFind(page);
     const priceHeader = page.locator('.ranking-table th', {hasText: 'Price'});
     await priceHeader.getByRole('button').click();
     await expect(priceHeader).toHaveAttribute('aria-sort', 'ascending');
@@ -208,18 +331,16 @@ test.describe('ranking table', () => {
     await expect(
       page.locator('.ranking-table th', {hasText: 'Price'}),
     ).toHaveAttribute('aria-sort', 'descending');
-    const shown = await shownIds(page);
-    expect(shown[0]).toBe(byPrice.at(-1)?.listingId);
+    expect((await shownIds(page))[0]).toBe(byPrice.at(-1)?.listingId);
     await expect(
       page.locator('.ranking-table th', {hasText: 'Rank'}),
     ).toHaveAttribute('aria-sort', 'none');
   });
 
-  test('row expansion shows components, unit costs and the source', async ({
+  test('row expansion shows components, benchmarks and the source', async ({
     page,
   }) => {
-    await page.goto('');
-    await waitForIsland(page);
+    await openFind(page);
     const first = profile(DEFAULT).ranking[0];
     if (first === undefined) {
       throw new Error('fixture has no ranking');
@@ -247,11 +368,12 @@ test.describe('ranking table', () => {
   });
 
   test('is usable with the keyboard alone', async ({page}) => {
-    await page.goto('');
-    await waitForIsland(page);
-    await page.getByLabel('Profile', {exact: true}).focus();
+    await openFind(page);
+    await page.getByLabel('Search').focus();
     await page.keyboard.press('Tab');
-    await expect(page.getByLabel('Form factor')).toBeFocused();
+    await expect(page.getByLabel('Rank by')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.getByLabel('Desktop or laptop')).toBeFocused();
     const sortButton = page
       .locator('.ranking-table th', {hasText: 'Value score'})
       .getByRole('button');
@@ -398,6 +520,8 @@ test.describe('themes', () => {
 test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
   for (const path of [
     '',
+    'find/',
+    'find/?profile=custom&cls=14B&ssd=1000',
     'reports/',
     `reports/${LATEST}/`,
     'methodology/',
@@ -407,6 +531,9 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
       test(`/${path} has no violations (${colorScheme})`, async ({page}) => {
         await page.emulateMedia({colorScheme});
         await page.goto(path);
+        if (path.startsWith('find/')) {
+          await waitForIsland(page);
+        }
         const {violations} = await new AxeBuilder({page})
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
           .analyze();
@@ -424,7 +551,7 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
 test.describe('without JavaScript', () => {
   test.use({javaScriptEnabled: false});
 
-  test('shows the conclusion and the full default ranking as a plain table', async ({
+  test('shows the conclusion, a working quick search and the full ranking', async ({
     page,
   }) => {
     await page.goto('');
@@ -432,8 +559,13 @@ test.describe('without JavaScript', () => {
       profile(DEFAULT).conclusion.text,
     );
     await expect(page.getByTestId('top10').locator('li')).toHaveCount(10);
+    // The quick search is a plain form, so it works without JavaScript.
+    await page.getByLabel('Memory').selectOption('24');
+    await page.getByRole('button', {name: 'Find', exact: true}).click();
+    await expect(page).toHaveURL(/\/find\/\?price=&ram=24/);
+    // Without JavaScript, Find a Mac shows the full default ranking.
     expect(await shownIds(page)).toEqual(rankedIds(DEFAULT));
-    await expect(page.getByLabel('Profile', {exact: true})).toBeDisabled();
+    await expect(page.getByLabel('Rank by')).toBeDisabled();
     await expect(page.locator('noscript')).toHaveCount(1);
     await page.getByRole('link', {name: 'Reports'}).click();
     await expect(page.locator('.report-list a').first()).toHaveText(LATEST);
@@ -444,7 +576,14 @@ test.describe('on a phone @phone', () => {
   test('has no horizontal scrolling and stacks the table into cards', async ({
     page,
   }) => {
-    for (const path of ['', `reports/${LATEST}/`, 'sources/', 'methodology/']) {
+    for (const path of [
+      '',
+      'find/',
+      'find/?profile=custom',
+      `reports/${LATEST}/`,
+      'sources/',
+      'methodology/',
+    ]) {
       await page.goto(path);
       const overflow = await page.evaluate(
         () =>
@@ -455,7 +594,7 @@ test.describe('on a phone @phone', () => {
         0,
       );
     }
-    await page.goto('');
+    await page.goto('find/');
     const display = await page
       .locator('.ranking-table tr.row td')
       .first()
