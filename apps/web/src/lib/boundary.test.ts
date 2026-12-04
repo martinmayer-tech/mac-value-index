@@ -1,5 +1,7 @@
 // Guards the architecture: the web app presents results and nothing else.
 // The ESLint boundary rule is the main enforcement; this test backs it up.
+// Custom weighting on Find a Mac scores through the shared @mvi/scoring
+// package, never with scoring code written in the web app.
 
 import {readdir, readFile} from 'node:fs/promises';
 import path from 'node:path';

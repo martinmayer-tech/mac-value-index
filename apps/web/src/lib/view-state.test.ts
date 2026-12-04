@@ -4,14 +4,20 @@ import {buildRankingData, METRIC_LABELS} from './ranking-data.js';
 import type {RankingData, RankingRow} from './ranking-data.js';
 import {fixtureResults} from './test-fixture.js';
 import {
+  buildView,
+  CUSTOM,
   decodeViewState,
   defaultViewState,
   encodeViewState,
   filterOptions,
   filterRows,
   initialDirection,
+  matchesQuery,
+  normalisedWeights,
+  rankedFigures,
+  searchText,
   sortRows,
-  visibleRows,
+  weightsInUse,
 } from './view-state.js';
 import type {ViewState} from './view-state.js';
 
@@ -23,133 +29,195 @@ beforeAll(async () => {
   base = defaultViewState(data);
 });
 
+function view(changes: Partial<ViewState>) {
+  return buildView(data, {...base, ...changes});
+}
+
+function row(predicate: (candidate: RankingRow) => boolean): RankingRow {
+  const found = data.rows.find(predicate);
+  if (found === undefined) {
+    throw new Error('no matching row in the fixture');
+  }
+  return found;
+}
+
 describe('buildRankingData', () => {
-  it('copies the backend figures without changing them', async () => {
+  it('copies the backend figures and the inputs custom ranking needs', async () => {
     const results = await fixtureResults();
     const [result] = results.profiles;
     const first = result?.ranking[0];
-    const row = data.rows.find(candidate => candidate.id === first?.listingId);
-    const figures = row?.figures[results.defaultProfileId];
-    expect(figures?.rank).toBe(1);
-    expect(figures?.valueScore).toBeCloseTo(first?.valueScore ?? 0, 4);
-    expect(figures?.capabilityScore).toBeCloseTo(
-      first?.capabilityScore ?? 0,
+    const top = row(candidate => candidate.id === first?.listingId);
+    expect(top.figures[results.defaultProfileId]?.rank).toBe(1);
+    expect(top.figures[results.defaultProfileId]?.valueScore).toBeCloseTo(
+      first?.valueScore ?? 0,
       4,
     );
-    expect(figures?.modelClass).toBe(first?.derived.modelClass);
-    expect(figures?.components).toHaveLength(5);
+    const listing = results.listings.find(item => item.id === top.id);
+    expect(top).toMatchObject({
+      year: listing?.year,
+      singleCore: listing?.chip.singleCore,
+      metal: listing?.chip.metal,
+      memoryBandwidthGbPerSec: listing?.chip.memoryBandwidthGbPerSec,
+    });
     expect(Object.keys(METRIC_LABELS)).toHaveLength(5);
   });
 
-  it('includes only ranked listings, and every profile', async () => {
-    const results = await fixtureResults();
-    const ranked = new Set(
-      results.profiles.flatMap(result =>
-        result.ranking.map(entry => entry.listingId),
-      ),
-    );
-    expect(data.rows).toHaveLength(ranked.size);
-    expect(data.rows.length).toBeLessThan(results.listings.length);
+  it('lists model classes smallest first and the GPU split', () => {
+    expect(data.modelClasses).toEqual([
+      'below 7B',
+      '7B',
+      '14B',
+      '32B',
+      '70B',
+      '120B+',
+    ]);
+    expect(data.gpuSplit).toEqual({metal: 50, memoryBandwidth: 50});
     expect(data.profiles.map(profile => profile.id)).toEqual([
       'secondary-dev-llm',
       'cpu-heavy',
       'memory-heavy',
     ]);
-    expect(data.profiles[0]?.weights).toEqual([30, 35, 15, 10, 10]);
-    expect(data.snapshotDate).toBe('2026-11-14');
   });
 });
 
-describe('default view', () => {
-  it('shows every listing for the default profile in rank order', () => {
-    const rows = visibleRows(data, base);
-    expect(rows).toHaveLength(data.rows.length);
-    expect(rows.map(row => row.figures[base.profile]?.rank)).toEqual(
-      rows.map((_, index) => index + 1),
+describe('custom weighting', () => {
+  it('reproduces every published ranking exactly from its weights', () => {
+    for (const profile of data.profiles) {
+      const published = rankedFigures(data, profile.id, []);
+      const custom = rankedFigures(data, CUSTOM, profile.weights);
+      expect(custom.size).toBe(published.size);
+      for (const [id, figures] of published) {
+        const mine = custom.get(id);
+        expect(mine?.rank).toBe(figures.rank);
+        expect(mine?.valueScore).toBeCloseTo(figures.valueScore, 3);
+        expect(mine?.capabilityScore).toBeCloseTo(figures.capabilityScore, 3);
+      }
+    }
+  });
+
+  it('scales importance to weights that sum to 100', () => {
+    expect(normalisedWeights([1, 1, 2, 0, 0])).toEqual([25, 25, 50, 0, 0]);
+    expect(normalisedWeights([0, 0, 0, 0, 0])).toEqual([0, 0, 0, 0, 0]);
+    expect(
+      weightsInUse(data, {weighting: CUSTOM, custom: [10, 0, 0, 0, 0]}),
+    ).toEqual([100, 0, 0, 0, 0]);
+    expect(weightsInUse(data, base)).toEqual([30, 35, 15, 10, 10]);
+  });
+
+  it('re-ranks by what the reader cares about', () => {
+    const gpuOnly = rankedFigures(data, CUSTOM, [0, 0, 100, 0, 0]);
+    const ranked = [...gpuOnly.entries()].sort((a, b) => a[1].rank - b[1].rank);
+    const best = row(candidate => candidate.id === ranked[0]?.[0]);
+    // With only GPU and bandwidth weighted, every listing's capability is
+    // that one component, and the components are reported in order.
+    expect(gpuOnly.get(best.id)?.components[2]).toBeCloseTo(
+      gpuOnly.get(best.id)?.capabilityScore ?? -1,
+      6,
+    );
+    expect(gpuOnly.get(best.id)?.components[0]).toBe(0);
+    expect(ranked.map(entry => entry[1].rank)).toEqual(
+      ranked.map((_entry, index) => index + 1),
     );
   });
 });
 
-describe('filters', () => {
-  it('filters by condition', () => {
-    const rows = filterRows(data.rows, {
-      ...base,
-      conditions: ['apple-refurbished'],
-    });
-    expect(rows.length).toBeGreaterThan(0);
-    expect(rows.every(row => row.condition === 'apple-refurbished')).toBe(true);
-    expect(
-      filterRows(data.rows, {
-        ...base,
-        conditions: ['new', 'apple-refurbished'],
-      }),
-    ).toHaveLength(data.rows.length);
+describe('search', () => {
+  it('matches every word against model, chip, memory, condition and seller', () => {
+    const mini = row(candidate => candidate.model === 'Mac mini');
+    expect(searchText(mini)).toContain('mac mini');
+    expect(matchesQuery(mini, 'MAC   mini')).toBe(true);
+    expect(matchesQuery(mini, `${mini.ramGb}gb mini`)).toBe(true);
+    expect(matchesQuery(mini, 'mini studio')).toBe(false);
+    expect(matchesQuery(mini, '')).toBe(true);
+    const refurbished = row(candidate => candidate.condition !== 'new');
+    expect(matchesQuery(refurbished, 'refurbished')).toBe(true);
   });
 
-  it('filters by form factor, RAM, SSD, price and chip family', () => {
-    const state: ViewState = {
+  it('narrows the view without changing ranks', () => {
+    const all = view({});
+    const minis = view({query: 'mac mini'});
+    expect(minis.rows.length).toBeGreaterThan(0);
+    expect(minis.rows.length).toBeLessThan(all.rows.length);
+    for (const match of minis.rows) {
+      expect(match.model).toBe('Mac mini');
+      expect(minis.figures.get(match.id)?.rank).toBe(
+        all.figures.get(match.id)?.rank,
+      );
+    }
+  });
+});
+
+describe('filters', () => {
+  it('filters by condition, seller, form factor, memory, storage, price and chip', () => {
+    const [seller] = filterOptions(data).sellers;
+    const rows = filterRows(data, rankedFigures(data, base.weighting, []), {
       ...base,
+      sellers: seller === undefined ? [] : [seller],
       formFactor: 'desktop',
       minRamGb: 24,
       minSsdGb: 1000,
       maxPriceGbp: 3000,
       chipFamily: 'M6',
-    };
-    const rows = filterRows(data.rows, state);
+    });
     expect(rows.length).toBeGreaterThan(0);
-    for (const row of rows) {
-      expect(row.formFactor).toBe('desktop');
-      expect(row.ramGb).toBeGreaterThanOrEqual(24);
-      expect(row.ssdGb).toBeGreaterThanOrEqual(1000);
-      expect(row.priceGbp).toBeLessThanOrEqual(3000);
-      expect(row.chipFamily).toBe('M6');
+    for (const match of rows) {
+      expect(match.seller).toBe(seller);
+      expect(match.formFactor).toBe('desktop');
+      expect(match.ramGb).toBeGreaterThanOrEqual(24);
+      expect(match.ssdGb).toBeGreaterThanOrEqual(1000);
+      expect(match.priceGbp).toBeLessThanOrEqual(3000);
+      expect(match.chipFamily).toBe('M6');
     }
+    expect(
+      view({conditions: ['apple-refurbished']}).rows.every(
+        match => match.condition === 'apple-refurbished',
+      ),
+    ).toBe(true);
   });
 
-  it('never changes a rank: filtered rows keep the backend rank', () => {
-    const rows = visibleRows(data, {...base, formFactor: 'laptop'});
-    const ranks = rows.map(row => row.figures[base.profile]?.rank ?? 0);
-    expect(ranks[0]).toBeGreaterThan(1);
-    expect([...ranks].sort((a, b) => a - b)).toEqual(ranks);
-  });
-
-  it('drops rows that are not ranked under the chosen profile', () => {
-    const [first] = data.rows;
-    if (first === undefined) {
-      throw new Error('no rows');
+  it('filters by the local LLMs a Mac must run', () => {
+    const rows = view({minModelClass: '32B'}).rows;
+    expect(rows.length).toBeGreaterThan(0);
+    for (const match of rows) {
+      const modelClass = match.figures[data.defaultProfileId]?.modelClass ?? '';
+      expect(data.modelClasses.indexOf(modelClass)).toBeGreaterThanOrEqual(
+        data.modelClasses.indexOf('32B'),
+      );
     }
-    const unranked: RankingRow = {...first, figures: {}};
-    expect(filterRows([unranked], base)).toEqual([]);
-    expect(sortRows([unranked, first], {...base, sort: 'value'})).toHaveLength(
-      2,
+    expect(view({minModelClass: '14B'}).rows.length).toBeGreaterThanOrEqual(
+      rows.length,
     );
-    expect(sortRows([unranked, first], base)[0]).toBe(first);
+  });
+
+  it('filters by benchmark scores and release year', () => {
+    const fast = view({
+      minMultiCore: 20000,
+      minMetal: 90000,
+      minYear: 2024,
+    }).rows;
+    expect(fast.length).toBeGreaterThan(0);
+    for (const match of fast) {
+      expect(match.multiCore).toBeGreaterThanOrEqual(20000);
+      expect(match.metal).toBeGreaterThanOrEqual(90000);
+      expect(match.year).toBeGreaterThanOrEqual(2024);
+    }
+    expect(view({minMultiCore: 999_999}).rows).toEqual([]);
+    expect(view({minMultiCore: 999_999}).best).toBeNull();
   });
 
   it('offers filter values found in the data', () => {
     const options = filterOptions(data);
     expect(options.ram).toEqual([...options.ram].sort((a, b) => a - b));
-    expect(options.ram[0]).toBeGreaterThanOrEqual(16);
-    expect(options.ssd[0]).toBeGreaterThanOrEqual(512);
-    expect(options.chipFamilies).toContain('M6');
+    expect(options.sellers).toEqual([...options.sellers].sort());
+    expect(options.years.every(year => year >= 2020)).toBe(true);
     expect(options.conditions).toEqual(['new', 'apple-refurbished']);
+    expect(options.chipFamilies).toContain('M6');
   });
 });
 
-describe('sorting', () => {
-  it('sorts by price in both directions', () => {
-    const ascending = sortRows(data.rows, {...base, sort: 'price'});
-    const prices = ascending.map(row => row.priceGbp);
-    expect([...prices].sort((a, b) => a - b)).toEqual(prices);
-    const descending = sortRows(data.rows, {
-      ...base,
-      sort: 'price',
-      direction: 'desc',
-    });
-    expect(descending[0]?.priceGbp).toBe(Math.max(...prices));
-  });
-
+describe('sorting and the best match', () => {
   it('sorts by every column without losing rows', () => {
+    const figures = rankedFigures(data, base.weighting, []);
     for (const sort of [
       'rank',
       'model',
@@ -162,37 +230,32 @@ describe('sorting', () => {
       'capability',
       'value',
     ] as const) {
-      expect(sortRows(data.rows, {...base, sort})).toHaveLength(
-        data.rows.length,
-      );
+      expect(
+        sortRows(data.rows, figures, {sort, direction: 'asc'}),
+      ).toHaveLength(data.rows.length);
     }
-    const byValue = sortRows(data.rows, {
-      ...base,
-      sort: 'value',
+    const byPrice = sortRows(data.rows, figures, {
+      sort: 'price',
       direction: 'desc',
     });
-    expect(byValue[0]?.figures[base.profile]?.rank).toBe(1);
-    const byModel = sortRows(data.rows, {...base, sort: 'model'});
-    expect(byModel[0]?.model.startsWith('iMac')).toBe(true);
+    expect(byPrice[0]?.priceGbp).toBe(
+      Math.max(...data.rows.map(r => r.priceGbp)),
+    );
   });
 
-  it('falls back to rank for ties, and does not change its input', () => {
-    const before = data.rows.map(row => row.id);
-    const sorted = sortRows(data.rows, {...base, sort: 'condition'});
-    expect(data.rows.map(row => row.id)).toEqual(before);
-    const firstGroup = sorted.filter(row => row.condition === 'new');
-    const ranks = firstGroup.map(row => row.figures[base.profile]?.rank ?? 0);
-    expect([...ranks].sort((a, b) => a - b)).toEqual(ranks);
-  });
-
-  it('follows the selected profile’s pre-calculated order', () => {
-    const rows = visibleRows(data, {...base, profile: 'memory-heavy'});
-    expect(rows.map(row => row.figures['memory-heavy']?.rank)).toEqual(
-      rows.map((_, index) => index + 1),
+  it('picks the best-ranked match whatever the sort order', () => {
+    const sorted = view({
+      sort: 'price',
+      direction: 'desc',
+      formFactor: 'laptop',
+    });
+    const ranks = sorted.rows.map(
+      match => sorted.figures.get(match.id)?.rank ?? 0,
     );
-    expect(rows.map(row => row.id)).not.toEqual(
-      visibleRows(data, base).map(row => row.id),
+    expect(sorted.figures.get(sorted.best?.id ?? '')?.rank).toBe(
+      Math.min(...ranks),
     );
+    expect(sorted.total).toBe(data.rows.length);
   });
 
   it('chooses a sensible first direction per column', () => {
@@ -200,6 +263,27 @@ describe('sorting', () => {
     expect(initialDirection('value')).toBe('desc');
     expect(initialDirection('capability')).toBe('desc');
     expect(initialDirection('multiCore')).toBe('desc');
+  });
+
+  it('skips rows not ranked under a published profile', () => {
+    const [first] = data.rows;
+    if (first === undefined) {
+      throw new Error('no rows');
+    }
+    const unranked: RankingRow = {...first, id: 'unranked', figures: {}};
+    const figures = rankedFigures(
+      {...data, rows: [unranked, first]},
+      base.weighting,
+      [],
+    );
+    expect(figures.has('unranked')).toBe(false);
+    const custom = rankedFigures(
+      {...data, rows: [unranked, first]},
+      CUSTOM,
+      [1, 1, 1, 1, 1],
+    );
+    expect(custom.has('unranked')).toBe(false);
+    expect(custom.get(first.id)?.rank).toBe(1);
   });
 });
 
@@ -209,41 +293,56 @@ describe('URL query string', () => {
     expect(decodeViewState('', data)).toEqual(base);
   });
 
-  it('round-trips a full view', () => {
+  it('round-trips a full view, custom weights included', () => {
+    const [seller] = filterOptions(data).sellers;
     const state: ViewState = {
-      profile: 'cpu-heavy',
+      ...base,
+      weighting: CUSTOM,
+      custom: [10, 20, 60, 5, 5],
+      query: 'mac mini',
       conditions: ['new', 'apple-refurbished'],
-      formFactor: 'laptop',
-      minRamGb: 32,
+      sellers: seller === undefined ? [] : [seller],
+      formFactor: 'desktop',
+      chipFamily: 'M6',
+      minRamGb: 24,
       minSsdGb: 1000,
       maxPriceGbp: 2500,
-      chipFamily: 'M5 Pro',
+      minModelClass: '14B',
+      minMultiCore: 15000,
+      minMetal: 80000,
+      minYear: 2025,
       sort: 'price',
       direction: 'desc',
     };
     const query = encodeViewState(state, data);
-    expect(query).toBe(
-      'profile=cpu-heavy&condition=new%2Capple-refurbished&form=laptop&ram=32&ssd=1000&price=2500&chip=M5+Pro&sort=price&dir=desc',
-    );
+    expect(query).toContain('profile=custom&w=10%2C20%2C60%2C5%2C5&q=mac+mini');
+    expect(query).toContain('cls=14B&mc=15000&gpu=80000&year=2025');
     expect(decodeViewState(`?${query}`, data)).toEqual(state);
   });
 
   it('ignores anything invalid', () => {
     expect(
       decodeViewState(
-        '?profile=nope&condition=used,new&form=tablet&ram=-4&ssd=abc&price=&chip=M99&sort=colour&dir=sideways',
+        '?profile=nope&condition=used,new&seller=Nobody&form=tablet&ram=-4&ssd=abc&price=&chip=M99&cls=9000B&mc=x&gpu=-1&year=&sort=colour&dir=sideways&w=1,2,3',
         data,
       ),
     ).toEqual({...base, conditions: ['new']});
+    expect(decodeViewState('?profile=custom&w=0,0,0,0,0', data).custom).toEqual(
+      base.custom,
+    );
+    expect(
+      decodeViewState('?profile=custom&w=1,2,3,4,500', data).custom,
+    ).toEqual(base.custom);
   });
 
-  it('defaults the direction to the column’s first direction', () => {
+  it('keeps custom weights out of the URL unless custom weighting is chosen', () => {
+    expect(encodeViewState({...base, custom: [1, 2, 3, 4, 5]}, data)).toBe('');
+    expect(encodeViewState({...base, weighting: 'cpu-heavy'}, data)).toBe(
+      'profile=cpu-heavy',
+    );
     expect(decodeViewState('sort=value', data)).toMatchObject({
       sort: 'value',
       direction: 'desc',
     });
-    expect(encodeViewState({...base, direction: 'desc'}, data)).toBe(
-      'sort=rank&dir=desc',
-    );
   });
 });

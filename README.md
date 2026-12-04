@@ -28,8 +28,11 @@ flowchart TD
 ```
 
 - The backend does all research and all calculation.
-- The frontend is a static view of `results/`. It has no scoring logic, no
-  price data of its own and makes no network requests at runtime.
+- The frontend is a static view of `results/`. It has no price data of its
+  own and makes no network requests at runtime. Published rankings are
+  always the backend's; the one exception is "My own weighting" on Find a
+  Mac, which re-ranks in the browser with the backend's own scoring code
+  from `packages/scoring`.
 - The contract between them is `packages/contracts`: zod schemas for every
   data file. Neither app imports the other.
 
@@ -40,6 +43,7 @@ flowchart TD
 | `apps/backend`       | Research and calculation pipeline (CLI)            | humans     |
 | `apps/web`           | Astro static site                                  | humans     |
 | `packages/contracts` | zod schemas and inferred types for every data file | humans     |
+| `packages/scoring`   | Pure scoring functions shared by backend and web   | humans     |
 | `packages/config`    | Shared TypeScript, ESLint and Prettier config      | humans     |
 | `data/`              | `chips.json` and one listing snapshot per run      | backend    |
 | `profiles/`          | Scoring weight profiles (YAML)                     | humans     |
@@ -169,11 +173,18 @@ Deviations, recorded as the specification asks:
 - **TypeScript 6**, not 7: typescript-eslint and `astro check` do not yet
   support TypeScript 7.
 - **Theme toggle without JavaScript.** The site must have zero client
-  JavaScript outside the ranking island, so the manual theme toggle is
+  JavaScript outside the Find a Mac island, so the manual theme toggle is
   CSS-only. It follows the system setting by default; a manual choice
   applies to the current page and is not remembered between pages.
 - **Value score scale.** The value score is the capability score (zero to 100) per £1,000, so the numbers are readable. The ranking order is the
   same as capability divided by price.
+- **Find a Mac** ([initiative](docs/initiatives/find-a-mac.md)). The
+  frontend specification puts the ranking island on the home page and keeps
+  all scoring out of the frontend. The island now lives on its own page,
+  `/find/`, and the home page has a quick search that works without
+  JavaScript. The frontend imports `@mvi/scoring` for one feature only:
+  re-ranking with the reader's own weights. Those ranks are labelled as
+  calculated in the browser; published rankings and reports are unchanged.
 - **Node.js 22** is pinned because it is the LTS line this was built and
   tested on. Astro 7 needs 22.23.4 or later.
 

@@ -1,5 +1,10 @@
 // Capability and value scores, and the ranking order.
 //
+// Shared by the backend, which calculates the published rankings, and the
+// website, which re-ranks with a reader's own weights. Both use this code,
+// so a custom ranking with a profile's weights matches the published one.
+// Pure: no I/O, clock, randomness or Node.js APIs, so it runs in a browser.
+//
 // Normalisation: every metric is divided by the best (largest) value of
 // that metric among the listings being scored, giving zero to one. The
 // same function is used for the normal ranking and the sensitivity run.
@@ -22,6 +27,9 @@ export interface ScoreInput {
   readonly memoryHeadroomGb: number;
   readonly usableStorageGb: number;
 }
+
+/** The parts of a profile that scoring uses. */
+export type ScoringWeights = Pick<Profile, 'weights' | 'gpuAndBandwidthSplit'>;
 
 export interface Scored {
   readonly id: string;
@@ -59,7 +67,7 @@ function component(
 /** Scores every input against the best values in the same set. */
 export function scoreListings(
   inputs: readonly ScoreInput[],
-  profile: Profile,
+  profile: ScoringWeights,
 ): readonly Scored[] {
   const bestOf = {
     multiCore: best(inputs.map(input => input.multiCore)),

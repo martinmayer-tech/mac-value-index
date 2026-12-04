@@ -1,0 +1,85 @@
+---
+// A plain HTML form that opens Find a Mac with the chosen filters. It
+// works without JavaScript: the browser builds the query string.
+import type {Results} from '@mvi/contracts';
+
+import {formatStorage} from '../lib/format.js';
+import {withBase} from '../lib/paths.js';
+
+interface Props {
+  results: Results;
+}
+
+const {results} = Astro.props;
+const ram = [...new Set(results.listings.map(listing => listing.ramGb))]
+  .filter(value => value >= 16)
+  .sort((a, b) => a - b);
+const ssd = [...new Set(results.listings.map(listing => listing.ssdGb))]
+  .filter(value => value >= 512)
+  .sort((a, b) => a - b);
+---
+
+<form
+  class="quick-find"
+  action={withBase('find/')}
+  method="get"
+  aria-labelledby="quick-find-heading"
+>
+  <h2 id="quick-find-heading" class="quick-find-heading">
+    Find a Mac for your needs
+  </h2>
+  <div class="quick-find-fields">
+    <div class="field">
+      <label for="quick-price">Budget up to (£)</label>
+      <input
+        id="quick-price"
+        name="price"
+        type="number"
+        min="0"
+        step="100"
+        inputmode="numeric"
+      />
+    </div>
+    <div class="field">
+      <label for="quick-ram">Memory</label>
+      <select id="quick-ram" name="ram">
+        <option value="">Any</option>
+        {ram.map(value => (
+          <option value={String(value)}>{value}GB or more</option>
+        ))}
+      </select>
+    </div>
+    <div class="field">
+      <label for="quick-ssd">Storage</label>
+      <select id="quick-ssd" name="ssd">
+        <option value="">Any</option>
+        {ssd.map(value => (
+          <option value={String(value)}>{formatStorage(value)} or more</option>
+        ))}
+      </select>
+    </div>
+    <div class="field">
+      <label for="quick-form">Type</label>
+      <select id="quick-form" name="form">
+        <option value="">Desktop or laptop</option>
+        <option value="desktop">Desktop</option>
+        <option value="laptop">Laptop</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="quick-condition">Condition</label>
+      <select id="quick-condition" name="condition">
+        <option value="">New or refurbished</option>
+        <option value="new">New only</option>
+        <option value="apple-refurbished,third-party-refurbished">
+          Refurbished only
+        </option>
+      </select>
+    </div>
+    <div class="field field-submit">
+      <button type="submit" class="button button-primary">
+        Find
+      </button>
+    </div>
+  </div>
+</form>

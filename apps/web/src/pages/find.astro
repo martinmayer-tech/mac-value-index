@@ -1,0 +1,26 @@
+---
+import {FindMac} from '../components/FindMac.tsx';
+import Base from '../layouts/Base.astro';
+import {withBase} from '../lib/paths.js';
+import {buildRankingData} from '../lib/ranking-data.js';
+import {getLatestSnapshot} from '../lib/snapshots.js';
+
+const snapshot = await getLatestSnapshot();
+const {results, date} = snapshot.data;
+const data = buildRankingData(results);
+---
+
+<Base
+  title="Find a Mac"
+  description={`Search and filter ${data.rows.length} ranked Macs, new and refurbished, by budget, memory, local LLM size and benchmarks, and rank them by your own priorities. Prices collected ${date}.`}
+  path="find/"
+  snapshotDate={date}
+>
+  <h1>Find a Mac</h1>
+  <p class="meta">
+    {data.rows.length} ranked listings, prices collected on{' '}
+    <time datetime={date}>{date}</time>. How the scores work is in the{' '}
+    <a href={withBase('methodology/')}>methodology</a>.
+  </p>
+  <FindMac client:load data={data} />
+</Base>

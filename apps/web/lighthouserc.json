@@ -6,6 +6,7 @@
       "startServerReadyTimeout": 60000,
       "url": [
         "http://localhost:4398/mac-value-index/",
+        "http://localhost:4398/mac-value-index/find/",
         "http://localhost:4398/mac-value-index/reports/",
         "http://localhost:4398/mac-value-index/methodology/",
         "http://localhost:4398/mac-value-index/sources/"
