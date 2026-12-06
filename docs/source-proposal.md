@@ -1,6 +1,6 @@
 # Sources: vetting record
 
-Status as of 2026-11-29. The specification asks for third-party sources to
+Status as of 2026-12-06. The specification asks for third-party sources to
 be proposed and approved before they are built. This records what was
 checked, what was approved and why the others were not built.
 
@@ -38,6 +38,7 @@ Both third-party adapters skip a listing rather than guess:
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Back Market    | The site answers automated requests with HTTP 403.                                                                                         |
 | musicMagpie    | Every request, including `robots.txt`, meets a Cloudflare challenge page.                                                                  |
+| gpu-monkey     | Checked 2026-12-06 as a second Metal source. `robots.txt` allows it, but every benchmark page meets a Cloudflare challenge page.           |
 | Amazon UK      | `robots.txt` explicitly disallows AI agents, including Claude-User and ClaudeBot.                                                          |
 | eBay UK        | `robots.txt` states that automated access is prohibited except for search engines.                                                         |
 | MResell        | Allowed, and prices are in JSON-LD, but memory, storage and cores are loaded by script. Would need an agent adapter and an API key secret. |
@@ -72,6 +73,12 @@ EveryMac, Metal scores from Notebookcheck. `pnpm backend chips` reads both.
   chips are left out rather than estimated. A score copied by hand from
   Geekbench's chart into `data/metal-scores.yaml` fills a gap and takes
   priority over Notebookcheck.
+- **Gaps re-checked on 2026-12-06**: still the same 20 variants, and they
+  cover 97 of the 353 listings collected that day (mostly M5 Pro, Max and
+  Ultra). Notebookcheck has pages for several of them, but those pages
+  carry other benchmarks, or Geekbench 7 Metal, which is not comparable
+  with Geekbench 6. No second source allows automated access (see
+  gpu-monkey above), so hand entry is the only way to close them.
 - **Bandwidth gaps**: EveryMac does not quote bandwidth for the base M1 and
   the M2 with an 8-core GPU.
 
