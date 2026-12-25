@@ -9,14 +9,14 @@ summary: 'Working record of the pipeline run, maintained by the orchestrator.'
 
 ## Header
 
-| Field          | Value                           |
-| -------------- | ------------------------------- |
-| Feature ID     | `0000001-device-model-contract` |
-| Pipeline start | `2026-12-25T20:20:05Z`          |
-| Tool           | `claude-code`                   |
-| Primary model  | `primary tier`                  |
-| Cheaper model  | `cheaper tier`                  |
-| Run speed      | `standard`                      |
+| Field | Value |
+| ------- | ------- |
+| Feature ID | `0000001-device-model-contract` |
+| Pipeline start | `2026-12-25T20:20:05Z` |
+| Tool | `claude-code` |
+| Primary model | `primary tier` |
+| Cheaper model | `cheaper tier` |
+| Run speed | `standard` |
 
 ---
 
@@ -24,18 +24,18 @@ summary: 'Working record of the pipeline run, maintained by the orchestrator.'
 
 ### P0: Discovery
 
-| Field                 | Value                                      |
-| --------------------- | ------------------------------------------ |
-| Start                 | `2026-12-25T20:20:05Z`                     |
-| End                   | `2026-12-25T20:22:59Z`                     |
-| Wall clock            | `2`                                        |
-| Wall clock (s)        | `174`                                      |
-| Model tier            | primary                                    |
-| Skills loaded         | ravintio-north-star, ravintio-orchestrator |
-| Agents spawned        | `0`                                        |
-| MCP calls             | `0`                                        |
-| Parallel task batches | `0`                                        |
-| Notes                 | `none`                                     |
+| Field | Value |
+| ------- | ------- |
+| Start | `2026-12-25T20:20:05Z` |
+| End | `2026-12-25T20:22:59Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `174` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
 
 Adoption mode: retrofit (signal: source in `apps/` and `packages/`, no archive, no `docs/about.md`).
 
@@ -72,35 +72,35 @@ Scope Lock complete. All four scenario paths captured.
 
 ### P1: Plan
 
-| Field                 | Value                  |
-| --------------------- | ---------------------- |
-| Start                 | `2026-12-25T20:22:59Z` |
-| End                   | `2026-12-25T20:26:03Z` |
-| Wall clock            | `3`                    |
-| Wall clock (s)        | `184`                  |
-| Model tier            | primary                |
-| Skills loaded         | ravintio-plan          |
-| Agents spawned        | `0`                    |
-| MCP calls             | `0`                    |
-| Parallel task batches | `0`                    |
-| Notes                 | `none`                 |
+| Field | Value |
+| ------- | ------- |
+| Start | `2026-12-25T20:22:59Z` |
+| End | `2026-12-25T20:26:03Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `184` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
 
 - Complete: P1 (2026-12-25T20:26:03Z)
 
 ### P2: Implement
 
-| Field                 | Value                  |
-| --------------------- | ---------------------- |
-| Start                 | `2026-12-25T20:26:03Z` |
-| End                   | `pending`              |
-| Wall clock            | `pending`              |
-| Wall clock (s)        | `pending`              |
-| Model tier            | primary                |
-| Skills loaded         | ravintio-implement     |
-| Agents spawned        | `0`                    |
-| MCP calls             | `0`                    |
-| Parallel task batches | `0`                    |
-| Notes                 | `none`                 |
+| Field | Value |
+| ------- | ------- |
+| Start | `2026-12-25T20:26:03Z` |
+| End | `2026-12-25T20:39:34Z` |
+| Wall clock | `13` |
+| Wall clock (s) | `811` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `6` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
 
 - In progress: REQ-001 test-writer (2026-12-25T20:26:28Z)
 - Done: REQ-001 test-writer (code, haiku, low, 2026-12-25T20:27:13Z)
@@ -131,3 +131,19 @@ Scope Lock complete. All four scenario paths captured.
 
 Deviation: pnpm check linted the RAVINTIO pack, which this branch adds to main for the first time. ESLint and Prettier now skip pack-owned paths (ADR-0004). Design Component Paths gain packages/config/, .prettierignore, and docs/quirks.md. Recorded in docs/quirks.md (2026-12-25T20:35:28Z)
 Tests run: full suite: 270 passed, 0 failed (2026-12-25T20:35:28Z)
+- Complete: P2 (2026-12-25T20:39:34Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T20:39:34Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
