@@ -1,0 +1,25 @@
+doc: docs/mac-value-index-frontend.md
+type: reference
+scope: Write one sentence that says what this doc covers.
+out_of_scope:
+  - "History and plans belong in plan/."
+sections:
+  - "Responsibilities"
+  - "Stack"
+  - "Data loading"
+  - "Pages"
+  - "Home page, in this order"
+  - "Ranking table (Preact island)"
+  - "Design requirements"
+  - "Accessibility"
+  - "GitHub Pages specifics"
+  - "Performance budget"
+  - "Testing"
+  - "CI/CD touchpoints"
+  - "Definition of done"
+limits:
+  words: 1281
+  list_items: 10
+owner: ravintio-ship
+update_when: []
+mode: starter

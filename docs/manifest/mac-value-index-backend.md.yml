@@ -1,0 +1,33 @@
+doc: docs/mac-value-index-backend.md
+type: reference
+scope: Write one sentence that says what this doc covers.
+out_of_scope:
+  - "History and plans belong in plan/."
+sections:
+  - "Responsibilities"
+  - "Stack"
+  - "Pipeline"
+  - "Stage 1: collect (research)"
+  - "Scope of machines"
+  - "Source adapters"
+  - "Collection rules"
+  - "Listing snapshot: `data/listings/YYYY-MM-DD.json`"
+  - "Chip data: `data/chips.json`"
+  - "Anomaly guards"
+  - "Stage 2: score (calculations)"
+  - "Derived metrics, per listing"
+  - "Scores"
+  - "Profiles: `profiles/*.yaml`"
+  - "Also calculate"
+  - "Output: `results/YYYY-MM-DD/results.json`"
+  - "Stage 3: report"
+  - "Stage 4: diff"
+  - "Testing"
+  - "CI/CD touchpoints"
+  - "Definition of done"
+limits:
+  words: 1970
+  list_items: 10
+owner: ravintio-ship
+update_when: []
+mode: starter

@@ -1,0 +1,16 @@
+doc: docs/source-proposal.md
+type: reference
+scope: Write one sentence that says what this doc covers.
+out_of_scope:
+  - "History and plans belong in plan/."
+sections:
+  - "Built"
+  - "Not built"
+  - "Benchmarks"
+  - "Assumptions that affect the ranking"
+limits:
+  words: 958
+  list_items: 10
+owner: ravintio-ship
+update_when: []
+mode: starter

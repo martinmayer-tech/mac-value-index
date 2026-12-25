@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Living doc manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "doc",
+    "type",
+    "scope",
+    "out_of_scope",
+    "sections",
+    "limits",
+    "owner",
+    "update_when"
+  ],
+  "properties": {
+    "doc": {
+      "type": "string",
+      "description": "The path of the doc that the manifest governs"
+    },
+    "type": {
+      "enum": [
+        "tutorial",
+        "how-to",
+        "reference",
+        "explanation",
+        "decision record"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "description": "One sentence that says what the doc covers"
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Topics the doc must not hold, and where each belongs"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The only headings below the title, in order"
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "words",
+        "list_items"
+      ],
+      "properties": {
+        "words": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "list_items": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "owner": {
+      "type": "string",
+      "description": "The step or skill that keeps the doc current"
+    },
+    "update_when": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Path globs. A matching change requires a doc update."
+    },
+    "mode": {
+      "enum": [
+        "starter"
+      ],
+      "description": "Breaches are warnings until you remove this key"
+    }
+  }
+}
