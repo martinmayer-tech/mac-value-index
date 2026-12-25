@@ -125,3 +125,6 @@ Scope Lock complete. All four scenario paths captured.
 - Improve: REQ-003: no change worth making (2026-12-25T20:32:14Z)
   Tests run: REQ-003: apps/backend/src/scoring/ 56 passed. pnpm backend validate passed on 16 files (2026-12-25T20:32:14Z)
 - In progress: U4 living docs (2026-12-25T20:32:32Z)
+- RED: U4 (2026-12-25T20:32:34Z)
+- GREEN: U4 (2026-12-25T20:32:40Z)
+- Done: U4 (content, inline, none, 2026-12-25T20:32:40Z)
