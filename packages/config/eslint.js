@@ -80,6 +80,9 @@ export function createConfig({tsconfigRootDir}) {
         '**/playwright-report/**',
         '**/test-results/**',
         '**/.lighthouseci/**',
+        // The RAVINTIO pack runs its own checks (ADR-0004).
+        'ravintio-north-star/**',
+        '.claude/**',
       ],
     },
     js.configs.recommended,

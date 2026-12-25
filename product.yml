@@ -1,13 +1,13 @@
 # product.yml: product-level version manifest.
-id: "mac-value-index"
-name: "Mac Value Index"
-version: "0.1.0"
-feature: "none"
-versionPolicy: "max-component-version"
-releaseSize: "medium"
-baselineCommand: "pnpm install --frozen-lockfile && pnpm test"
+id: 'mac-value-index'
+name: 'Mac Value Index'
+version: '0.1.0'
+feature: 'none'
+versionPolicy: 'max-component-version'
+releaseSize: 'medium'
+baselineCommand: 'pnpm install --frozen-lockfile && pnpm test'
 components:
-  - id: "contracts"
-    path: "packages/contracts/component.yml"
-  - id: "backend"
-    path: "apps/backend/component.yml"
+  - id: 'contracts'
+    path: 'packages/contracts/component.yml'
+  - id: 'backend'
+    path: 'apps/backend/component.yml'

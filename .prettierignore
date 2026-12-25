@@ -16,3 +16,11 @@ apps/web/test/fixtures/
 # Supplied specification documents, kept verbatim.
 docs/mac-value-index-*.md
 LICENSE
+# The RAVINTIO pack and its plan records run their own checks (ADR-0004).
+ravintio-north-star/
+.claude/
+plan/
+docs/manifest/
+docs/adr/
+CLAUDE.md
+.github/workflows/ravintio.yml

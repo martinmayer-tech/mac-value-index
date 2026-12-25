@@ -40,6 +40,9 @@
 - results/
 - data/
 - product.yml
+- packages/config/
+- .prettierignore
+- docs/quirks.md
 
 ## Scope
 - In: device class and OS constants, enums, listing fields, adapter output, regenerated results, `component.yml` for contracts and backend.

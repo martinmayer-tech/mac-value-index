@@ -8,6 +8,7 @@ A manifest with `mode: starter` reports breaches as warnings. Rewrite the doc, t
 
 - `docs/adr/`
 - `docs/initiatives/find-a-mac.md`
+- `docs/quirks.md`
 - `docs/mac-value-index-backend.md`
 - `docs/mac-value-index-frontend.md`
 - `docs/mac-value-index-system-overview.md`

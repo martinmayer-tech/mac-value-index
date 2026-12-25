@@ -1,82 +1,82 @@
 # RAVINTIO Component Manifest
-id: "backend"
-name: "Research and calculation pipeline"
-feature: "0000001-device-model-contract"
-version: "0.2.0"
-status: "active"
-type: "component-pack"
-domain: "value-index"
-summary: "CLI that collects UK prices and benchmarks, scores them, and writes results and reports."
-systemContext: "Runs weekly in research.yml. Its committed output is the only data the web app reads."
+id: 'backend'
+name: 'Research and calculation pipeline'
+feature: '0000001-device-model-contract'
+version: '0.2.0'
+status: 'active'
+type: 'component-pack'
+domain: 'value-index'
+summary: 'CLI that collects UK prices and benchmarks, scores them, and writes results and reports.'
+systemContext: 'Runs weekly in research.yml. Its committed output is the only data the web app reads.'
 
 responsibilities:
-  - "Collect listings from vetted UK sources into data/listings/"
-  - "Build data/chips.json from benchmark sources"
-  - "Score snapshots against profiles into results/"
-  - "Render report.md and ranking.csv"
+  - 'Collect listings from vetted UK sources into data/listings/'
+  - 'Build data/chips.json from benchmark sources'
+  - 'Score snapshots against profiles into results/'
+  - 'Render report.md and ranking.csv'
 
 exceptions:
-  - "Must not publish data without a reviewed pull request"
-  - "Must not render the site"
+  - 'Must not publish data without a reviewed pull request'
+  - 'Must not render the site'
 
 purpose:
   notResponsibleFor:
-    - "Defining data file schemas"
-    - "Serving the site"
+    - 'Defining data file schemas'
+    - 'Serving the site'
 
 stack:
-  language: "typescript"
-  runtime: "node"
-  framework: "none"
-  frontend: "none"
-  styling: "none"
-  componentLibrary: "none"
-  database: "none"
-  orm: "none"
-  testing: "vitest"
-  iac: "none"
-  cloud: "none"
-  compute: "none"
-  ci: "github-actions"
+  language: 'typescript'
+  runtime: 'node'
+  framework: 'none'
+  frontend: 'none'
+  styling: 'none'
+  componentLibrary: 'none'
+  database: 'none'
+  orm: 'none'
+  testing: 'vitest'
+  iac: 'none'
+  cloud: 'none'
+  compute: 'none'
+  ci: 'github-actions'
 
 contract:
-  apiSpec: "none"
+  apiSpec: 'none'
   inputs:
-    - name: "pnpm backend {command}"
-      type: "event"
-      description: "CLI commands: collect, validate, score, report, diff, run, chips"
+    - name: 'pnpm backend {command}'
+      type: 'event'
+      description: 'CLI commands: collect, validate, score, report, diff, run, chips'
   outputs:
-    - name: "results/{date}/"
-      type: "event"
-      description: "results.json, report.md, and ranking.csv per snapshot"
+    - name: 'results/{date}/'
+      type: 'event'
+      description: 'results.json, report.md, and ranking.csv per snapshot'
   consumedBy: []
   consumes:
-    - "contracts"
-    - "scoring"
-  breakingChangePolicy: "requires-adr"
+    - 'contracts'
+    - 'scoring'
+  breakingChangePolicy: 'requires-adr'
 
 data:
   ownsData: true
-  dataContract: "apps/backend/docs/data-contract.md"
+  dataContract: 'apps/backend/docs/data-contract.md'
   tables:
-    - "data/listings/"
-    - "data/chips.json"
-    - "data/metal-scores.yaml"
-    - "results/"
-  schemaVersion: "1"
-  migrationPath: "apps/backend/docs/migrations/"
+    - 'data/listings/'
+    - 'data/chips.json'
+    - 'data/metal-scores.yaml'
+    - 'results/'
+  schemaVersion: '1'
+  migrationPath: 'apps/backend/docs/migrations/'
 
 scope:
   inScope:
-    - "Mac adapters set deviceClass and os"
+    - 'Mac adapters set deviceClass and os'
   outOfScope:
-    - "PC and server sources"
+    - 'PC and server sources'
   deferred: []
 
 risk:
-  level: "medium"
+  level: 'medium'
   items:
-    - "A scoring change alters published Mac rankings"
+    - 'A scoring change alters published Mac rankings'
 
 quality:
   testCoverage:
@@ -84,19 +84,19 @@ quality:
     integration: 0
     e2e: 0
   techDebt:
-    - "Raw listings still name an Apple chip family"
+    - 'Raw listings still name an Apple chip family'
   quirks: []
 
 pipeline:
-  templateVersion: "1.0.0"
-  featureMode: "retrofit"
-  domainKnowledgePath: "plan/current"
+  templateVersion: '1.0.0'
+  featureMode: 'retrofit'
+  domainKnowledgePath: 'plan/current'
 
 metadata:
-  createdAt: "2026-12-25T20:25:21Z"
-  updatedAt: "2026-12-25T20:25:21Z"
-  createdBy: "agent"
-  lastModifiedBy: "agent"
-  skill: "ravintio-plan"
-  tool: "claude-code"
-  model: "primary tier"
+  createdAt: '2026-12-25T20:25:21Z'
+  updatedAt: '2026-12-25T20:25:21Z'
+  createdBy: 'agent'
+  lastModifiedBy: 'agent'
+  skill: 'ravintio-plan'
+  tool: 'claude-code'
+  model: 'primary tier'

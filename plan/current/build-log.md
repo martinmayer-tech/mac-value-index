@@ -128,3 +128,6 @@ Scope Lock complete. All four scenario paths captured.
 - RED: U4 (2026-12-25T20:32:34Z)
 - GREEN: U4 (2026-12-25T20:32:40Z)
 - Done: U4 (content, inline, none, 2026-12-25T20:32:40Z)
+
+Deviation: pnpm check linted the RAVINTIO pack, which this branch adds to main for the first time. ESLint and Prettier now skip pack-owned paths (ADR-0004). Design Component Paths gain packages/config/, .prettierignore, and docs/quirks.md. Recorded in docs/quirks.md (2026-12-25T20:35:28Z)
+Tests run: full suite: 270 passed, 0 failed (2026-12-25T20:35:28Z)

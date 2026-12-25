@@ -1,9 +1,10 @@
 ---
-title: "Data Contract - backend"
-summary: "The data files the backend owns, their schemas, and their invariants."
-status: "active"
-version: "0.2.0"
+title: 'Data Contract - backend'
+summary: 'The data files the backend owns, their schemas, and their invariants.'
+status: 'active'
+version: '0.2.0'
 ---
+
 # Data Contract - backend
 
 The backend owns every generated data file. `packages/contracts` defines each schema. Every file carries `schemaVersion: 1`.
@@ -14,10 +15,10 @@ The backend owns every generated data file. `packages/contracts` defines each sc
 
 One snapshot per collect run, validated by `listingSnapshotSchema`. The listing fields below are new in 0.2.0. The other fields are unchanged.
 
-| Column | Type | Nullable | Default | Constraints |
-|--------|------|----------|---------|------------|
-| deviceClass | enum `mac`, `laptop-pc`, `desktop-pc`, `server` | no | `mac` on input | ADR-0002 |
-| os | enum `macos`, `windows`, `linux`, `none` | no | `macos` on input | ADR-0002 |
+| Column      | Type                                            | Nullable | Default          | Constraints |
+| ----------- | ----------------------------------------------- | -------- | ---------------- | ----------- |
+| deviceClass | enum `mac`, `laptop-pc`, `desktop-pc`, `server` | no       | `mac` on input   | ADR-0002    |
+| os          | enum `macos`, `windows`, `linux`, `none`        | no       | `macos` on input | ADR-0002    |
 
 ### results/YYYY-MM-DD/results.json
 
@@ -34,7 +35,7 @@ Unchanged in 0.2.0.
 
 ## Migration History
 
-| ID | Version | Description | Status | Destructive |
-|----|---------|------------|--------|------------|
-| M-001 | 0.1.0 | Initial schema | applied | no |
-| M-002 | 0.2.0 | Add `deviceClass` and `os` with input defaults | proposed | no |
+| ID    | Version | Description                                    | Status   | Destructive |
+| ----- | ------- | ---------------------------------------------- | -------- | ----------- |
+| M-001 | 0.1.0   | Initial schema                                 | applied  | no          |
+| M-002 | 0.2.0   | Add `deviceClass` and `os` with input defaults | proposed | no          |
