@@ -120,3 +120,7 @@ Scope Lock complete. All four scenario paths captured.
 - In progress: REQ-003 test-writer (2026-12-25T20:31:22Z)
 - Done: REQ-003 test-writer (code, haiku, low, 2026-12-25T20:31:54Z)
 - In progress: REQ-003 implementer (2026-12-25T20:31:54Z)
+- Done: REQ-003 implementer (content, inline, none, 2026-12-25T20:32:14Z): regenerated results/2026-12-06/results.json and the golden results.json. Diff is additions only: 706 and 18 lines of deviceClass and os.
+- Done: REQ-003 refactor (code, inline, none, 2026-12-25T20:32:14Z): no refactor needed
+- Improve: REQ-003: no change worth making (2026-12-25T20:32:14Z)
+  Tests run: REQ-003: apps/backend/src/scoring/ 56 passed. pnpm backend validate passed on 16 files (2026-12-25T20:32:14Z)
