@@ -46,6 +46,8 @@ export function sampleListing(overrides: Partial<Listing> = {}): Listing {
     model: 'Mac mini',
     year: 2024,
     formFactor: 'desktop',
+    deviceClass: 'mac',
+    os: 'macos',
     chipId: 'm4-pro-12c-16g',
     ramGb: 48,
     ssdGb: 1000,

@@ -326,8 +326,8 @@ describe('req-001-device-class-os-fields: listing device fields', () => {
 
   it('AC-1 defaults deviceClass to mac and os to macos for older listings', () => {
     const listing: Record<string, unknown> = {...sampleListing()};
-    delete listing.deviceClass;
-    delete listing.os;
+    delete listing['deviceClass'];
+    delete listing['os'];
     const parsed = listingSchema.parse(listing);
     expect(parsed).toMatchObject({deviceClass: 'mac', os: 'macos'});
   });

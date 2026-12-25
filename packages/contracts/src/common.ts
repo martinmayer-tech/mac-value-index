@@ -4,7 +4,9 @@ import {
   ADAPTER_KINDS,
   COLLECTED_BY,
   CONDITIONS,
+  DEVICE_CLASSES,
   FORM_FACTORS,
+  OPERATING_SYSTEMS,
   SCHEMA_VERSION,
 } from './constants.js';
 
@@ -36,6 +38,12 @@ export type Condition = z.infer<typeof conditionSchema>;
 
 export const formFactorSchema = z.enum(FORM_FACTORS);
 export type FormFactor = z.infer<typeof formFactorSchema>;
+
+export const deviceClassSchema = z.enum(DEVICE_CLASSES);
+export type DeviceClass = z.infer<typeof deviceClassSchema>;
+
+export const osSchema = z.enum(OPERATING_SYSTEMS);
+export type OperatingSystem = z.infer<typeof osSchema>;
 
 export const collectedBySchema = z.enum(COLLECTED_BY);
 export type CollectedBy = z.infer<typeof collectedBySchema>;

@@ -105,3 +105,7 @@ Scope Lock complete. All four scenario paths captured.
 - In progress: REQ-001 test-writer (2026-12-25T20:26:28Z)
 - Done: REQ-001 test-writer (code, haiku, low, 2026-12-25T20:27:13Z)
 - In progress: REQ-001 implementer (2026-12-25T20:27:13Z)
+- Done: REQ-001 implementer (code, haiku, low, 2026-12-25T20:28:14Z)
+- Done: REQ-001 refactor (code, inline, low, 2026-12-25T20:28:14Z): sample listing and test bracket access fixed for tsc
+- Improve: REQ-001: no reviewer cycle. The change is three enum lines and two fields, so the agent judged no change worth making (2026-12-25T20:28:14Z)
+  Tests run: REQ-001: packages/contracts/src/contracts.test.ts, packages/contracts/src/results.test.ts (2026-12-25T20:28:14Z)
