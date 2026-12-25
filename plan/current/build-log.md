@@ -118,3 +118,5 @@ Scope Lock complete. All four scenario paths captured.
 - Improve: REQ-002: no reviewer cycle. Each adapter gains two literal lines, so the agent judged no change worth making (2026-12-25T20:31:04Z)
   Tests run: REQ-002: apps/backend/src/collect/ (2026-12-25T20:31:04Z). The golden results.json test fails until REQ-003 updates it.
 - In progress: REQ-003 test-writer (2026-12-25T20:31:22Z)
+- Done: REQ-003 test-writer (code, haiku, low, 2026-12-25T20:31:54Z)
+- In progress: REQ-003 implementer (2026-12-25T20:31:54Z)
