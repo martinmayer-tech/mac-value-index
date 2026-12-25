@@ -258,3 +258,42 @@ describe('macfinder', () => {
     expect(warnings[0]).toMatch(/no price on its page/);
   });
 });
+
+describe('req-002-adapters-set-device-fields: third-party adapters', () => {
+  it('AC-1 hoxton-macs sets deviceClass mac and os macos on every listing', async () => {
+    const base = 'https://www.hoxtonmacs.co.uk/products.json?limit=250&page=';
+    const listings = await hoxtonMacs.collect(
+      context({
+        [`${base}1`]: {body: await fixture('hoxton/products-page-1.json')},
+        [`${base}2`]: {body: '{"products":[]}'},
+      }),
+    );
+    expect(listings.length).toBeGreaterThan(0);
+    for (const listing of listings) {
+      expect(listing).toMatchObject({deviceClass: 'mac', os: 'macos'});
+    }
+  });
+
+  it('AC-1 macfinder sets deviceClass mac and os macos on every listing', async () => {
+    const items = await macFinderItems();
+    const page = await fixture('macfinder/product-macbook-air-m4.html');
+    const routes: Record<string, Route> = {};
+    const listUrl = (n: number): string =>
+      `https://macfinder.co.uk/wp-json/wp/v2/product?per_page=100&page=${n}&_fields=id,link,title,excerpt,class_list`;
+    routes[listUrl(1)] = {body: JSON.stringify(items)};
+    routes[listUrl(2)] = {
+      status: 400,
+      body: '{"code":"rest_post_invalid_page_number"}',
+    };
+    for (const result of items.map(parseMacFinderProduct)) {
+      if (result.kind === 'candidate') {
+        routes[result.candidate.url] = {body: page};
+      }
+    }
+    const listings = await macFinder.collect(context(routes));
+    expect(listings.length).toBeGreaterThan(0);
+    for (const listing of listings) {
+      expect(listing).toMatchObject({deviceClass: 'mac', os: 'macos'});
+    }
+  });
+});

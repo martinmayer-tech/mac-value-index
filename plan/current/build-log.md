@@ -110,3 +110,5 @@ Scope Lock complete. All four scenario paths captured.
 - Improve: REQ-001: no reviewer cycle. The change is three enum lines and two fields, so the agent judged no change worth making (2026-12-25T20:28:14Z)
   Tests run: REQ-001: packages/contracts/src/contracts.test.ts, packages/contracts/src/results.test.ts (2026-12-25T20:28:14Z)
 - In progress: REQ-002 test-writer (2026-12-25T20:28:23Z)
+- Done: REQ-002 test-writer (code, haiku, low, 2026-12-25T20:29:35Z)
+- In progress: REQ-002 implementer (2026-12-25T20:29:35Z)
