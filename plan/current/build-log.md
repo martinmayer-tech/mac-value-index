@@ -67,4 +67,4 @@ Scope Lock (error path): A listing with an unknown device class or OS fails vali
 Scope Lock (cross-session continuity): Every artifact commits at once. An interrupted run resumes from the build log, and regenerated results stay deterministic. [source: agent]
 
 Scope Lock complete. All four scenario paths captured.
-
+- Design confirmed: agent (2026-12-25T20:22:53Z)
