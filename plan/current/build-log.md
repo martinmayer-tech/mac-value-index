@@ -103,3 +103,5 @@ Scope Lock complete. All four scenario paths captured.
 | Notes                 | `none`                 |
 
 - In progress: REQ-001 test-writer (2026-12-25T20:26:28Z)
+- Done: REQ-001 test-writer (code, haiku, low, 2026-12-25T20:27:13Z)
+- In progress: REQ-001 implementer (2026-12-25T20:27:13Z)

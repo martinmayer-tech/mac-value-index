@@ -1,6 +1,8 @@
 import {describe, expect, it} from 'vitest';
 import {z} from 'zod';
 
+import {DEVICE_CLASSES, OPERATING_SYSTEMS} from './constants.js';
+
 import {
   assertSupportedSchemaVersion,
   chipCoreKey,
@@ -303,5 +305,55 @@ describe('metal-scores.yaml', () => {
         metalScoresFileSchema.safeParse({...file, scores: [first, first]}),
       ),
     ).toEqual(['scores: duplicate chip id "m1-max-10c-32g"']);
+  });
+});
+
+// req-001: device class and operating system fields on listings
+describe('req-001-device-class-os-fields: listing device fields', () => {
+  function issuePaths(result: z.ZodSafeParseResult<unknown>): PropertyKey[][] {
+    return result.success ? [] : result.error.issues.map(issue => issue.path);
+  }
+
+  it('exports the device class and operating system constants', () => {
+    expect(DEVICE_CLASSES).toEqual([
+      'mac',
+      'laptop-pc',
+      'desktop-pc',
+      'server',
+    ]);
+    expect(OPERATING_SYSTEMS).toEqual(['macos', 'windows', 'linux', 'none']);
+  });
+
+  it('AC-1 defaults deviceClass to mac and os to macos for older listings', () => {
+    const listing: Record<string, unknown> = {...sampleListing()};
+    delete listing.deviceClass;
+    delete listing.os;
+    const parsed = listingSchema.parse(listing);
+    expect(parsed).toMatchObject({deviceClass: 'mac', os: 'macos'});
+  });
+
+  it('AC-2 rejects an unknown deviceClass at path deviceClass', () => {
+    const result = listingSchema.safeParse({
+      ...sampleListing(),
+      deviceClass: 'phone',
+    });
+    expect(result.success).toBe(false);
+    expect(issuePaths(result)).toEqual([['deviceClass']]);
+  });
+
+  it('AC-2 rejects an unknown os at path os', () => {
+    const result = listingSchema.safeParse({...sampleListing(), os: 'beos'});
+    expect(result.success).toBe(false);
+    expect(issuePaths(result)).toEqual([['os']]);
+  });
+
+  it('keeps an explicit server class and linux os on a valid listing', () => {
+    const result = listingSchema.safeParse({
+      ...sampleListing(),
+      deviceClass: 'server',
+      os: 'linux',
+    });
+    expect(result.success).toBe(true);
+    expect(result.data).toMatchObject({deviceClass: 'server', os: 'linux'});
   });
 });
