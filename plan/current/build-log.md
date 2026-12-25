@@ -147,3 +147,4 @@ Tests run: full suite: 270 passed, 0 failed (2026-12-25T20:35:28Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Version: parse5 8.1.1 latest at registry.npmjs.org (2026-12-25T20:39:56Z) (2026-12-25T20:39:56Z)
