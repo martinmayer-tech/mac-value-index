@@ -1,21 +1,22 @@
 ---
-title: "Build Log - 0000001-device-model-contract"
-summary: "Working record of the pipeline run, maintained by the orchestrator."
+title: 'Build Log - 0000001-device-model-contract'
+summary: 'Working record of the pipeline run, maintained by the orchestrator.'
 ---
+
 # Build Log - 0000001-device-model-contract
 
 > Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
 
 ## Header
 
-| Field | Value |
-|-------|-------|
-| Feature ID | `0000001-device-model-contract` |
-| Pipeline start | `2026-12-25T20:20:05Z` |
-| Tool | `claude-code` |
-| Primary model | `primary tier` |
-| Cheaper model | `cheaper tier` |
-| Run speed | `standard` |
+| Field          | Value                           |
+| -------------- | ------------------------------- |
+| Feature ID     | `0000001-device-model-contract` |
+| Pipeline start | `2026-12-25T20:20:05Z`          |
+| Tool           | `claude-code`                   |
+| Primary model  | `primary tier`                  |
+| Cheaper model  | `cheaper tier`                  |
+| Run speed      | `standard`                      |
 
 ---
 
@@ -23,18 +24,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ### P0: Discovery
 
-| Field | Value |
-|-------|-------|
-| Start | `2026-12-25T20:20:05Z` |
-| End | `2026-12-25T20:22:59Z` |
-| Wall clock | `2` |
-| Wall clock (s) | `174` |
-| Model tier | primary |
-| Skills loaded | ravintio-north-star, ravintio-orchestrator |
-| Agents spawned | `0` |
-| MCP calls | `0` |
-| Parallel task batches | `0` |
-| Notes | `none` |
+| Field                 | Value                                      |
+| --------------------- | ------------------------------------------ |
+| Start                 | `2026-12-25T20:20:05Z`                     |
+| End                   | `2026-12-25T20:22:59Z`                     |
+| Wall clock            | `2`                                        |
+| Wall clock (s)        | `174`                                      |
+| Model tier            | primary                                    |
+| Skills loaded         | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned        | `0`                                        |
+| MCP calls             | `0`                                        |
+| Parallel task batches | `0`                                        |
+| Notes                 | `none`                                     |
 
 Adoption mode: retrofit (signal: source in `apps/` and `packages/`, no archive, no `docs/about.md`).
 
@@ -46,7 +47,6 @@ Baseline: started 2026-12-25T20:20:40Z in a clean clone. Output in the scratchpa
 
 Product id: `mac-value-index`, from the repo name. `product.yml` lands after the design confirms.
 
-
 P0 exchange (problem): Q: What user problem does this feature solve? / A: The ranking can only describe Apple silicon Macs. PC and server listings need a device class and an OS before any later feature can add them. Source: north star Goal, roadmap row 1.
 
 P0 exchange (scope): Q: Does the device model include CPU and GPU parts now? / A: No. CPU and GPU benchmark parts belong to row 2, which owns the benchmark table. Row 1 adds device class and OS only. Source: roadmap rows 1 and 2, thin-slice practice.
@@ -57,7 +57,6 @@ P0 exchange (acceptance): Q: How is "Mac scores unchanged" measured? / A: Every 
 
 P0 exchange (components): Q: Which components change? / A: `packages/contracts` (schema) and `apps/backend` (adapters and collect). Each gets a `component.yml`. Source: CLAUDE.md Hard Limit 2.
 
-
 Scope Lock (happy path): Collect sets `deviceClass` and `os` on each Mac listing. Scoring then gives the same rankings as before. [source: agent]
 
 Scope Lock (first-run path): Older snapshots parse with the defaults. The first score run after the change needs no data migration. [source: agent]
@@ -67,36 +66,40 @@ Scope Lock (error path): A listing with an unknown device class or OS fails vali
 Scope Lock (cross-session continuity): Every artifact commits at once. An interrupted run resumes from the build log, and regenerated results stay deterministic. [source: agent]
 
 Scope Lock complete. All four scenario paths captured.
+
 - Design confirmed: agent (2026-12-25T20:22:53Z)
 - Complete: P0 (2026-12-25T20:22:59Z)
 
 ### P1: Plan
 
-| Field | Value |
-|-------|-------|
-| Start | `2026-12-25T20:22:59Z` |
-| End | `2026-12-25T20:26:03Z` |
-| Wall clock | `3` |
-| Wall clock (s) | `184` |
-| Model tier | primary |
-| Skills loaded | ravintio-plan |
-| Agents spawned | `0` |
-| MCP calls | `0` |
-| Parallel task batches | `0` |
-| Notes | `none` |
+| Field                 | Value                  |
+| --------------------- | ---------------------- |
+| Start                 | `2026-12-25T20:22:59Z` |
+| End                   | `2026-12-25T20:26:03Z` |
+| Wall clock            | `3`                    |
+| Wall clock (s)        | `184`                  |
+| Model tier            | primary                |
+| Skills loaded         | ravintio-plan          |
+| Agents spawned        | `0`                    |
+| MCP calls             | `0`                    |
+| Parallel task batches | `0`                    |
+| Notes                 | `none`                 |
+
 - Complete: P1 (2026-12-25T20:26:03Z)
 
 ### P2: Implement
 
-| Field | Value |
-|-------|-------|
-| Start | `2026-12-25T20:26:03Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
-| Model tier | primary |
-| Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
-| MCP calls | `0` |
-| Parallel task batches | `0` |
-| Notes | `none` |
+| Field                 | Value                  |
+| --------------------- | ---------------------- |
+| Start                 | `2026-12-25T20:26:03Z` |
+| End                   | `pending`              |
+| Wall clock            | `pending`              |
+| Wall clock (s)        | `pending`              |
+| Model tier            | primary                |
+| Skills loaded         | ravintio-implement     |
+| Agents spawned        | `0`                    |
+| MCP calls             | `0`                    |
+| Parallel task batches | `0`                    |
+| Notes                 | `none`                 |
+
+- In progress: REQ-001 test-writer (2026-12-25T20:26:28Z)
