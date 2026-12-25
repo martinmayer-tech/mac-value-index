@@ -35,3 +35,36 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Adoption mode: retrofit (signal: source in `apps/` and `packages/`, no archive, no `docs/about.md`).
+
+Version: `0.1.0` in `package.json`. This run bumps to `0.2.0` (minor, additive).
+
+Backlog pickup: none open.
+
+Baseline: started 2026-12-25T20:20:40Z in a clean clone. Output in the scratchpad `baseline.txt`. Result: 255 tests pass, `None.` recorded.
+
+Product id: `mac-value-index`, from the repo name. `product.yml` lands after the design confirms.
+
+
+P0 exchange (problem): Q: What user problem does this feature solve? / A: The ranking can only describe Apple silicon Macs. PC and server listings need a device class and an OS before any later feature can add them. Source: north star Goal, roadmap row 1.
+
+P0 exchange (scope): Q: Does the device model include CPU and GPU parts now? / A: No. CPU and GPU benchmark parts belong to row 2, which owns the benchmark table. Row 1 adds device class and OS only. Source: roadmap rows 1 and 2, thin-slice practice.
+
+P0 exchange (compatibility): Q: How do the historical snapshots stay valid? / A: The new fields take a zod default of `mac` and `macos` on input. Committed snapshots parse unchanged, and `schemaVersion` stays 1. Source: north star Limit on Mac results, ADR-0002.
+
+P0 exchange (acceptance): Q: How is "Mac scores unchanged" measured? / A: Every ranking entry in the regenerated `results/2026-12-06/results.json` matches the committed one. Only the new listing fields differ. Source: north star Limit, determinism check.
+
+P0 exchange (components): Q: Which components change? / A: `packages/contracts` (schema) and `apps/backend` (adapters and collect). Each gets a `component.yml`. Source: CLAUDE.md Hard Limit 2.
+
+
+Scope Lock (happy path): Collect sets `deviceClass` and `os` on each Mac listing. Scoring then gives the same rankings as before. [source: agent]
+
+Scope Lock (first-run path): Older snapshots parse with the defaults. The first score run after the change needs no data migration. [source: agent]
+
+Scope Lock (error path): A listing with an unknown device class or OS fails validation with a field path, and `pnpm backend validate` exits 2. [source: agent]
+
+Scope Lock (cross-session continuity): Every artifact commits at once. An interrupted run resumes from the build log, and regenerated results stay deterministic. [source: agent]
+
+Scope Lock complete. All four scenario paths captured.
+
