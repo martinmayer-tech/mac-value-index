@@ -1,12 +1,14 @@
 import {
   collectedBySchema,
   conditionSchema,
+  deviceClassSchema,
   formFactorSchema,
   gbpSchema,
   httpsUrlSchema,
   isoDateSchema,
   nonEmptyStringSchema,
   nonNegativeIntSchema,
+  osSchema,
   positiveIntSchema,
 } from '@mvi/contracts';
 import type {AdapterKind, Condition} from '@mvi/contracts';
@@ -24,6 +26,8 @@ export const rawListingSchema = z.strictObject({
   model: nonEmptyStringSchema,
   year: z.int().min(2020).max(2100).nullable(),
   formFactor: formFactorSchema,
+  deviceClass: deviceClassSchema,
+  os: osSchema,
   /** Chip family as the source names it, for example "M4 Pro". */
   chipFamily: z.string().regex(/^M\d+(?: (?:Pro|Max|Ultra))?$/),
   cpuCores: positiveIntSchema,

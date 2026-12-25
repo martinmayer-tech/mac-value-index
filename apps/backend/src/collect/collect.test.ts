@@ -18,6 +18,8 @@ function raw(overrides: Partial<RawListing> = {}): RawListing {
     model: 'Mac mini',
     year: 2024,
     formFactor: 'desktop',
+    deviceClass: 'mac',
+    os: 'macos',
     chipFamily: 'M4 Pro',
     cpuCores: 12,
     gpuCores: 16,
@@ -361,7 +363,7 @@ describe('req-002-adapters-set-device-fields: normalise', () => {
   });
 
   it('copies deviceClass and os from a raw listing onto the output listing', () => {
-    const input = {...raw(), deviceClass: 'mac', os: 'macos'};
+    const input = {...raw(), deviceClass: 'mac' as const, os: 'macos' as const};
     const {listings} = normalise([input], chips);
     expect(listings).toHaveLength(1);
     expect(listings[0]).toMatchObject({deviceClass: 'mac', os: 'macos'});

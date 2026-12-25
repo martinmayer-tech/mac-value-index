@@ -112,3 +112,8 @@ Scope Lock complete. All four scenario paths captured.
 - In progress: REQ-002 test-writer (2026-12-25T20:28:23Z)
 - Done: REQ-002 test-writer (code, haiku, low, 2026-12-25T20:29:35Z)
 - In progress: REQ-002 implementer (2026-12-25T20:29:35Z)
+- Done: REQ-002 implementer (code, haiku, low, 2026-12-25T20:31:04Z)
+- Rework: REQ-002 (REQ-002 refactor): two exact-match adapter expectations and a test literal type needed the new fields (2026-12-25T20:31:04Z)
+- Done: REQ-002 refactor (code, inline, low, 2026-12-25T20:31:04Z)
+- Improve: REQ-002: no reviewer cycle. Each adapter gains two literal lines, so the agent judged no change worth making (2026-12-25T20:31:04Z)
+  Tests run: REQ-002: apps/backend/src/collect/ (2026-12-25T20:31:04Z). The golden results.json test fails until REQ-003 updates it.

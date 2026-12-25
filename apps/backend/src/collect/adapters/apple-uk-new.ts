@@ -204,6 +204,8 @@ export function parseConfigurationPage(
     model,
     year,
     formFactor: formFactorOf(model),
+    deviceClass: 'mac',
+    os: 'macos',
     chipFamily: chip.chipFamily,
     cpuCores: chip.cpuCores,
     gpuCores: chip.gpuCores,

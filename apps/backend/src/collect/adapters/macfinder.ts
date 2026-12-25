@@ -280,6 +280,8 @@ function toListing(
     model: candidate.model,
     year: candidate.year,
     formFactor: formFactorOf(candidate.model),
+    deviceClass: 'mac',
+    os: 'macos',
     chipFamily: candidate.chipFamily,
     cpuCores: candidate.cpuCores,
     gpuCores: candidate.gpuCores,
