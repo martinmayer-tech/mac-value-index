@@ -1,0 +1,15 @@
+# Agent tool config
+.claude/
+CLAUDE.md
+
+# Reply-prefix misses log, written by the check-reply-prefix hook (0000342).
+# Local to each machine and never committed.
+plan/.prefix-misses.log
+
+# Human session ack (0000218, 0000624). Local to the human's session, never committed.
+plan/.initiative-ack
+
+# Run files (0000014). The orchestrator writes plan/.run-speed at each feature start,
+# and two hooks write plan/.orchestrator-loaded once per session. Never committed.
+plan/.run-speed
+plan/.orchestrator-loaded

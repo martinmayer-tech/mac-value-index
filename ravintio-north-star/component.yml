@@ -1,0 +1,131 @@
+# RAVINTIO Component Manifest
+id: "ravintio-north-star"
+name: "RAVINTIO North Star"
+feature: "0000012-deleted-branch-reset"
+version: "0.18.0"
+status: "active"
+type: "component-pack"
+domain: "developer-tooling"
+summary: "RAVINTIO North Star: the human writes a loose north star, and the agents plan, build, validate, and merge features towards it without a human gate."
+systemContext: "Installed into a Claude Code project via setup.sh or setup.ps1. Provides enforcement hooks, structured standards, and the ten agent skills that drive the outer loop and the five-phase pipeline."
+lineage:
+  product: "RAVINTIO Zero, cut down to its basics, then reworked into North Star"
+  repository: "RAVINTIO/ravintio-zero"
+  commit: "9c3e981c66f361b9acf57477de5178a707f8d573"
+  packVersion: "0.189.0"
+
+responsibilities:
+  - "Turn the north star in plan/north-star.md into a roadmap in plan/roadmap.md and run each feature in order (ravintio-north-star skill)"
+  - "Drive each feature through five phases, P0 Discovery to P4 Ship, with an agent-confirmed design before any code"
+  - "Record every agent decision in an ADR with a Decided by field, checked by consistency-check.mjs"
+  - "Enforce the design gate: block in-project writes outside the declared component scope, and block code under an unconfirmed design (gate-write, check-design)"
+  - "Allow the agent's own squash merge in two exact shapes, and block every other merge (merge-guard)"
+  - "Block requirement weakening without approval (ratchet-check) and forced git adds (block-forced-add)"
+  - "Load the orchestrator at session start and, in strict mode, require a per-session acknowledgement (auto-trigger-orchestrator, check-orchestrator-presence)"
+  - "Check reply prefixes, reply writing, and the clock as advisory Stop and PostToolUse hooks"
+  - "Run the TDD trio per requirement: test-writer (RED), implementer (GREEN), refactor"
+  - "Keep a build log per run and check it at ship with build-log-check.mjs"
+  - "Govern living docs with docs-check.mjs and prose with prose-check.mjs, in git hooks and CI"
+  - "Run the pack suite in the CI pack-tests job on every open or updated PR"
+  - "Set the product version across the files in version-files.txt at ship, before the archive"
+  - "Install git hooks (pre-commit, pre-push, commit-msg) and the CI workflow (hooks/ravintio.yml)"
+  - "Offer starter archetypes through setup.sh archetype"
+
+exceptions:
+  - "Does not generate application code. That is the implement phase's job in consumer projects."
+  - "Supports Claude Code only."
+  - "Has no run modes and no human gates. The north star is the only routine human input."
+  - "Runs one feature at a time. It has no parallel feature runs and no background driver."
+  - "Does not clear or compact its own context, and never asks the human to clear it. It commits every artifact at each context bookend."
+
+stack:
+  language: "bash | powershell | javascript"
+  runtime: "node"
+  framework: "none"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "node:test"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  inputs:
+    - name: "plan/north-star.md"
+      type: "file"
+      description: "The human's goal, limits, quality bar, status, and speed"
+    - name: "stdin (hook payload)"
+      type: "event"
+      description: "JSON hook payload from Claude Code lifecycle events"
+  outputs:
+    - name: "plan/roadmap.md and plan/north-star-report.md"
+      type: "file"
+      description: "The agent's feature plan and the final report"
+    - name: "stdout (additionalContext or block message)"
+      type: "event"
+      description: "gate-write and merge-guard block messages, check-design scope injection"
+  consumedBy: ["claude-code-hooks"]
+  consumes: ["github-rest-api"]
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: false
+  tables: []
+  schemaVersion: "0.0.0"
+
+scope:
+  inScope:
+    - "Skills: ravintio-north-star, ravintio-orchestrator, ravintio-plan, ravintio-implement, ravintio-validate-and-accept, ravintio-ship, ravintio-test-writer, ravintio-implementer, ravintio-refactor, ravintio-loop-runner, ravintio-workflow-review"
+    - "Enforcement hooks: gate-write, check-design, ratchet-check, em-dash-guard, merge-guard, block-forced-add, auto-trigger-orchestrator, check-orchestrator-presence, check-reply-prefix, check-reply-writing, loop-continue, clock-context, plus the shared design-confirmation and read-stdin modules"
+    - "Git hooks: pre-commit, pre-push, commit-msg. CI workflow: hooks/ravintio.yml"
+    - "Standards, templates, and schemas, read by full path from ravintio-north-star/"
+    - "Templates for the north star, the roadmap, and the final report"
+    - "Archetypes: archetypes/ catalogue and protected.json, scripts/archetype.mjs, scripts/resolve-override.mjs, scripts/archetype-gates.mjs"
+    - "Scripts: baseline-command, baseline-failures, branch-reset, build-log-check, build-log-close, build-log-mark, check-attribution, check-pr-into-main, ci-wait, clean-clone-test, consistency-check, docs-check, github-settings, hook-check, install-lifecycle, post-squash, product-version, prose-check, reserve-id, resume-detect, token-meter, version-files, workflow-metrics, writing-style, backlog-index"
+    - "Tests: tests/*.test.mjs on node:test"
+    - "setup.sh and setup.ps1 for Claude Code registration"
+  outOfScope:
+    - "Application-level code generation (handled by the implement phase in consumer projects)"
+    - "Any agentic tool other than Claude Code"
+    - "Parallel feature runs and a background driver"
+  deferred:
+    - "A setup flag that writes plan/north-star.md. The template covers the need."
+
+risk:
+  level: "medium"
+  items:
+    - "The agent merges unreviewed code into main. P3, green CI, and the ADR trail are the safeguards. The human reviews at any time."
+    - "Pulling a newer upstream RAVINTIO Zero pack reintroduces the removed subsystems and the human gates. Diff against the lineage commit above."
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  testSuite: "node --test \"ravintio-north-star/tests/*.test.mjs\""
+  techDebt: []
+  quirks:
+    - "gate-write component path matching is prefix-based, so very short prefixes may over-permit"
+    - "ratchet-check treats a reworded criterion as remove plus add and blocks it. The .ratchet-approve marker is the intended path for legitimate rewording."
+    - "product-version.mjs parses only the constrained product.template.yml shape, not arbitrary YAML"
+    - "baseline-failures.mjs reads the pack runner format and node:test TAP output. For other runners, P0 and P3 compare failing suites by name by hand."
+    - "merge-guard reads the whole Bash command text, heredocs included. A Bash call that writes text naming a merge command is blocked. Write such files with the Write tool. A PR create call reads its request file with --input."
+    - "Claude Code runs the skill and hook copies in .claude/, which git ignores. P2 copies each pack edit there, and P3 diffs the trees."
+    - "Node 22 does not run a bare test folder with --test, so the suite command uses a quoted glob."
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "standard-iterative"
+  domainKnowledgePath: "plan/current"
+
+metadata:
+  createdAt: "2026-05-02"
+  updatedAt: "2026-12-05"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-implement"
+  tool: "claude-code"
