@@ -12,7 +12,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 
 | Order | Feature id | Title | Outcome towards the north star | Status | PR |
 |-------|-----------|-------|-------------------------------|--------|----|
-| 1 | 0000001-device-model-contract | Platform-neutral device model | Every listing uses one schema with class, OS, CPU, GPU, and form factor. Mac scores stay byte-identical. | planned | - |
+| 1 | 0000001-device-model-contract | Platform-neutral device model | Every listing uses one schema with class, OS, CPU, GPU, and form factor. Mac scores stay byte-identical. | active | - |
 | 2 | 0000002-cross-platform-benchmarks | Cross-platform benchmark data | A CPU and GPU benchmark table covers Mac and PC parts from one Geekbench 6 family, with an ADR for the GPU API. | planned | - |
 | 3 | 0000003-pc-laptop-first-source | PC laptops from a first source | One vetted UK source feeds Windows and Linux laptops end to end into scored results. | planned | - |
 | 4 | 0000004-site-class-filter | Device class and OS filter | The site filters rankings by device class and OS, and shows a class only once it has 20 scored listings. | planned | - |
@@ -26,3 +26,4 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 One line per change to the table after the first commit: `{ISO-8601 time}: {change} ({reason})`.
 
 - 2026-12-25T20:19:32Z: roadmap written from the north star.
+- 2026-12-25T20:20:05Z: 0000001-device-model-contract set to active (first planned row).
