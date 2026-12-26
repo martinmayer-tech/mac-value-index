@@ -35,3 +35,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Blocked: no allowed host gives PC laptop listings within the north star Limits. Laptops Direct answers automated reads with a JavaScript bot check (2026-12-26T17:40:41Z)
