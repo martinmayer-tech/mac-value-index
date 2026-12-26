@@ -1,0 +1,13 @@
+doc: docs/decisions-index.md
+type: reference
+scope: Lists each decision record in docs/adr/ with its title and status.
+out_of_scope:
+  - "The decisions themselves belong in docs/adr/."
+sections:
+  - "All decision records"
+  - "Status key"
+limits:
+  words: 600
+  list_items: 10
+owner: ravintio-ship
+update_when: []

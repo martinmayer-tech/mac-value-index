@@ -1,7 +1,7 @@
 ---
 title: "ADR 0002: Additive device class and OS fields with input defaults"
 summary: "Listings gain deviceClass and os fields. Missing values default to mac and macos on input, so schemaVersion stays 1 and old snapshots stay valid."
-status: "proposed"
+status: "accepted"
 component: "contracts"
 version: "0.1.0"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "ADR 0006: Accept two domutils advisories until cheerio updates"
 summary: "The human accepts GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr. pnpm audit ignores the two ids until cheerio depends on domutils 4.1.0 or later."
-status: "proposed"
+status: "accepted"
 component: "backend"
 version: "0.1.0"
 ---

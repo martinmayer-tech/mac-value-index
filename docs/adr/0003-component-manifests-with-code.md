@@ -1,7 +1,7 @@
 ---
 title: "ADR 0003: Component manifests live with the existing code"
 summary: "Each component keeps its code in apps/ or packages/. Its component.yml and docs sit beside that code, not under src/."
-status: "proposed"
+status: "accepted"
 component: "contracts"
 version: "0.1.0"
 ---

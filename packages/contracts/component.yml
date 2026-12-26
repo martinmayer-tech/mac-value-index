@@ -81,7 +81,7 @@ quality:
 pipeline:
   templateVersion: '1.0.0'
   featureMode: 'retrofit'
-  domainKnowledgePath: 'plan/current'
+  domainKnowledgePath: 'plan/_archive/0000001-device-model-contract-2026-12-26'
 
 metadata:
   createdAt: '2026-12-25T20:25:21Z'

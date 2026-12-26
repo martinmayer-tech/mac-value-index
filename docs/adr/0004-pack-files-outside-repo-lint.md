@@ -1,7 +1,7 @@
 ---
 title: "ADR 0004: Pack files stay outside the repo lint and format checks"
 summary: "ESLint and Prettier skip the RAVINTIO pack and its plan records. The pack runs its own checks on them."
-status: "proposed"
+status: "accepted"
 component: "contracts"
 version: "0.1.0"
 ---

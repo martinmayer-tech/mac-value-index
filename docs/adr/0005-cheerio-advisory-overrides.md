@@ -1,7 +1,7 @@
 ---
 title: "ADR 0005: Override parse5 for a cheerio advisory, hold domutils"
 summary: "parse5 moves to 8.1.1 through a pnpm override. domutils 4 breaks cheerio, so its two advisories stay open for the human to decide."
-status: "proposed"
+status: "accepted"
 component: "backend"
 version: "0.1.0"
 ---
