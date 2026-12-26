@@ -47,6 +47,7 @@ ADR-0007 chose OpenCL as the one GPU API for every class. Macs still rank on Met
 
 **Negative:**
 - Published Mac scores change. Apple GPUs score lower on OpenCL than on Metal, so Apple's own API no longer shows them at their best.
+- A hand-entered score in `data/metal-scores.yaml` no longer fills a ranking gap. It stays as a reference figure.
 
 **Risks:**
 - The methodology page must state the Metal gap (row 9).
