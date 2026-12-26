@@ -53,6 +53,7 @@ can be run on its own:
 | `pnpm backend report [--snapshot <date>]` | `results.json` | `report.md`, `ranking.csv` |
 | `pnpm backend diff <from> <to>` | two snapshots and results | change summary markdown on stdout |
 | `pnpm backend run` | everything | all of the above, in order |
+| `pnpm backend parts [--date <date>]` | `data/pc-parts-wanted.yaml`, Notebookcheck pages | `data/pc-parts.json` |
 
 Code layout:
 
@@ -169,6 +170,16 @@ date.
   version at file level.
 - This file changes rarely. Update it by hand or with an agent adapter,
   always through a reviewed pull request.
+
+### PC parts data: `data/pc-parts.json`
+
+Per PC CPU: Geekbench 6 single-core and multi-core averages. Per PC GPU:
+the Geekbench 6 OpenCL average. Each entry links its Notebookcheck page.
+
+- `pnpm backend parts` reads the pages that `data/pc-parts-wanted.yaml`
+  lists, one at a time. A failed page keeps null scores and a note.
+- The parser takes the newest Geekbench 6 block and ignores Geekbench 7.
+- No ranking reads this file yet. See ADR-0007 for the OpenCL choice.
 
 ### Anomaly guards
 

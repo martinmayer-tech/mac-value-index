@@ -26,7 +26,16 @@ Validated by `resultsFileSchema`. Each result listing extends the listing, so it
 
 ### data/chips.json and data/metal-scores.yaml
 
-Unchanged in 0.2.0.
+Unchanged in 0.3.0.
+
+### data/pc-parts.json and data/pc-parts-wanted.yaml
+
+Added in 0.3.0 (ADR-0007, ADR-0008). Both start at `schemaVersion: 1`.
+
+- `pc-parts-wanted.yaml`: `cpus` and `gpus`, each a list of `{id, url}`. Every `url` is a Notebookcheck page. Humans and the agent edit it.
+- `pc-parts.json`: `geekbenchVersion`, `retrievedDate`, `cpus`, and `gpus`. The backend writes it with `pnpm backend parts`.
+- A CPU entry holds `singleCore` and `multiCore`. A GPU entry holds `openCl`. Each score is a positive integer or null.
+- Every entry holds `id`, `name`, `benchmark`, `sourceUrl`, `retrievedDate`, and `note`. Ids are unique within each list.
 
 ## Invariants
 
@@ -35,7 +44,8 @@ Unchanged in 0.2.0.
 
 ## Migration History
 
-| ID    | Version | Description                                    | Status   | Destructive |
-| ----- | ------- | ---------------------------------------------- | -------- | ----------- |
-| M-001 | 0.1.0   | Initial schema                                 | applied  | no          |
-| M-002 | 0.2.0   | Add `deviceClass` and `os` with input defaults | proposed | no          |
+| ID    | Version | Description                                        | Status   | Destructive |
+| ----- | ------- | -------------------------------------------------- | -------- | ----------- |
+| M-001 | 0.1.0   | Initial schema                                     | applied  | no          |
+| M-003 | 0.3.0   | Add the PC parts table and wanted list (new files) | applied  | no          |
+| M-002 | 0.2.0   | Add `deviceClass` and `os` with input defaults     | proposed | no          |

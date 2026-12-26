@@ -120,3 +120,4 @@ Tests run: REQ-002: apps/backend/src/parts/, apps/backend/src/chips/ 22 passed (
 Tests run: REQ-003: apps/backend/ 174 passed (2026-12-26T14:56:36Z)
 Live run: `pnpm backend parts --date 2026-12-26` wrote 15 CPUs and 12 GPUs, 0 without a Geekbench 6 score, in 28 requests. `pnpm backend validate` passed 18 files (2026-12-26T14:57:49Z).
 - In progress: U4 living docs (2026-12-26T14:57:59Z)
+- Done: U4 living docs (docs, primary, low, 2026-12-26T14:58:35Z): data contract, backend guide, source proposal, both manifests. M-002 status corrected to applied.

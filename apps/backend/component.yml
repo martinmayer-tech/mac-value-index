@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: 'backend'
 name: 'Research and calculation pipeline'
-feature: '0000001-device-model-contract'
-version: '0.2.0'
+feature: '0000002-cross-platform-benchmarks'
+version: '0.3.0'
 status: 'active'
 type: 'component-pack'
 domain: 'value-index'
@@ -12,6 +12,7 @@ systemContext: 'Runs weekly in research.yml. Its committed output is the only da
 responsibilities:
   - 'Collect listings from vetted UK sources into data/listings/'
   - 'Build data/chips.json from benchmark sources'
+  - 'Build data/pc-parts.json from Notebookcheck CPU and GPU pages'
   - 'Score snapshots against profiles into results/'
   - 'Render report.md and ranking.csv'
 
@@ -44,7 +45,7 @@ contract:
   inputs:
     - name: 'pnpm backend {command}'
       type: 'event'
-      description: 'CLI commands: collect, validate, score, report, diff, run, chips'
+      description: 'CLI commands: collect, validate, score, report, diff, run, chips, parts'
   outputs:
     - name: 'results/{date}/'
       type: 'event'
@@ -62,6 +63,7 @@ data:
     - 'data/listings/'
     - 'data/chips.json'
     - 'data/metal-scores.yaml'
+    - 'data/pc-parts.json'
     - 'results/'
   schemaVersion: '1'
   migrationPath: 'apps/backend/docs/migrations/'
@@ -69,6 +71,7 @@ data:
 scope:
   inScope:
     - 'Mac adapters set deviceClass and os'
+    - 'PC CPU and GPU Geekbench 6 scores in data/pc-parts.json'
   outOfScope:
     - 'PC and server sources'
   deferred: []
@@ -77,6 +80,7 @@ risk:
   level: 'medium'
   items:
     - 'A scoring change alters published Mac rankings'
+    - 'Notebookcheck changes its benchmark markup'
 
 quality:
   testCoverage:

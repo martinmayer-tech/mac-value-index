@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: 'contracts'
 name: 'Data contracts'
-feature: '0000001-device-model-contract'
-version: '0.2.0'
+feature: '0000002-cross-platform-benchmarks'
+version: '0.3.0'
 status: 'active'
 type: 'component-pack'
 domain: 'value-index'
@@ -59,8 +59,9 @@ data:
 scope:
   inScope:
     - 'Device class and OS enums and listing fields'
+    - 'PC parts table and wanted list schemas'
   outOfScope:
-    - 'CPU and GPU parts for PCs'
+    - 'Server parts'
   deferred:
     - 'Form factors mini, tower, and rack'
 
