@@ -1,0 +1,27 @@
+---
+// Names each device class the site leaves out of this snapshot (ADR-0015).
+import {deviceClassLabel, formatNumber} from '../lib/format.js';
+import type {HiddenClass} from '../lib/site-view.js';
+import {MIN_CLASS_LISTINGS} from '../lib/site-view.js';
+
+interface Props {
+  hidden: readonly HiddenClass[];
+}
+
+const {hidden} = Astro.props;
+---
+
+{hidden.length > 0 && (
+  <p class="meta" data-testid="hidden-classes">
+    Not shown yet:{' '}
+    {hidden
+      .map(
+        entry =>
+          `${deviceClassLabel(entry.deviceClass)} (${formatNumber(entry.rankedCount)} ranked)`,
+      )
+      .join(', ')}
+    . A class appears once {MIN_CLASS_LISTINGS} of its listings rank under the
+    default profile. Ranks keep their published values, so gaps can appear. The
+    downloadable report lists every class.
+  </p>
+)}

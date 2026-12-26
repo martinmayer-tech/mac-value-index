@@ -1,5 +1,6 @@
 ---
 import {FindMac} from '../components/FindMac.tsx';
+import HiddenClasses from '../components/HiddenClasses.astro';
 import Base from '../layouts/Base.astro';
 import {withBase} from '../lib/paths.js';
 import {buildRankingData} from '../lib/ranking-data.js';
@@ -22,5 +23,6 @@ const data = buildRankingData(results);
     <time datetime={date}>{date}</time>. How the scores work is in the{' '}
     <a href={withBase('methodology/')}>methodology</a>.
   </p>
+  <HiddenClasses hidden={results.hiddenClasses} />
   <FindMac client:load data={data} />
 </Base>

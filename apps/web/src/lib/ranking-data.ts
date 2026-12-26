@@ -125,21 +125,21 @@ export function buildRankingData(results: SiteResults): RankingData {
     rows.push({
       id: listing.id,
       model: listing.model,
-      chipLabel: listing.chip.label,
-      chipFamily: listing.chip.family,
+      chipLabel: listing.hardware.label,
+      chipFamily: listing.hardware.family,
       formFactor: listing.formFactor,
       condition: listing.condition,
       ramGb: listing.ramGb,
       ssdGb: listing.ssdGb,
       priceGbp: listing.priceGbp,
       year: listing.year,
-      multiCore: listing.chip.multiCore,
-      singleCore: listing.chip.singleCore,
+      multiCore: listing.hardware.multiCore,
+      singleCore: listing.hardware.singleCore,
       gpuScore:
         results.gpuBenchmark === 'opencl'
-          ? listing.chip.openCl
-          : listing.chip.metal,
-      memoryBandwidthGbPerSec: listing.chip.memoryBandwidthGbPerSec,
+          ? listing.hardware.openCl
+          : listing.hardware.metal,
+      memoryBandwidthGbPerSec: listing.hardware.memoryBandwidthGbPerSec,
       seller: listing.seller,
       grade:
         listing.condition === 'third-party-refurbished' ? listing.grade : null,

@@ -1,5 +1,7 @@
 ---
 import Chart from '../components/Chart.astro';
+import HardwareName from '../components/HardwareName.astro';
+import HiddenClasses from '../components/HiddenClasses.astro';
 import QuickFind from '../components/QuickFind.astro';
 import Base from '../layouts/Base.astro';
 import {
@@ -26,9 +28,12 @@ const {results, date} = snapshot.data;
 const result = defaultProfileResult(results);
 const listings = listingLookup(results);
 const rankOf = new Map(result.ranking.map(entry => [entry.listingId, entry]));
-const winner = listings.get(result.conclusion.winnerListingId ?? '');
+// With the winner in a hidden class, show the best shown listing (ADR-0015).
+const winner = listings.get(
+  result.conclusion.winnerListingId ?? result.ranking[0]?.listingId ?? '',
+);
 const winnerEntry = rankOf.get(winner?.id ?? '');
-const top10 = result.ranking.filter(entry => entry.isTop10);
+const top10 = result.ranking.slice(0, 10);
 const ageDays = daysBetween(date, isoDate(new Date()));
 const stale = ageDays > STALE_AFTER_DAYS;
 const unverifiedChips = results.chips.filter(
@@ -52,6 +57,7 @@ const description = `Which Apple silicon Mac gives the most development capabili
       <p class="conclusion-text" data-testid="conclusion">
         {result.conclusion.text}
       </p>
+      <HiddenClasses hidden={results.hiddenClasses} />
       {winner !== undefined && winnerEntry !== undefined && (
         <div class="winner">
           <p class="meta">
@@ -64,8 +70,8 @@ const description = `Which Apple silicon Mac gives the most development capabili
           </p>
           <p class="winner-price">{formatGbp(winner.priceGbp)}</p>
           <dl>
-            <dt>Chip</dt>
-            <dd>{winner.chip.label}</dd>
+            <dt>{winner.chipId === null ? 'CPU and GPU' : 'Chip'}</dt>
+            <dd>{winner.hardware.label}</dd>
             <dt>Condition</dt>
             <dd>
               {conditionLabel(winner.condition)}, {winner.seller}
@@ -124,13 +130,8 @@ const description = `Which Apple silicon Mac gives the most development capabili
                     {listing.model}
                   </a>{' '}
                   <span class="top10-detail">
-                    <abbr
-                      title={`${listing.chip.cpuCores}-core CPU, ${listing.chip.gpuCores}-core GPU`}
-                    >
-                      {listing.chip.family} {listing.chip.cpuCores}/
-                      {listing.chip.gpuCores}-core
-                    </abbr>{' '}
-                    · {listing.ramGb}GB · {formatStorage(listing.ssdGb)} ·{' '}
+                    <HardwareName hardware={listing.hardware} /> ·{' '}
+                    {listing.ramGb}GB · {formatStorage(listing.ssdGb)} ·{' '}
                     {conditionLabel(listing.condition)}, {listing.seller}
                     {listing.condition === 'third-party-refurbished' &&
                       listing.grade !== null &&
@@ -174,7 +175,7 @@ const description = `Which Apple silicon Mac gives the most development capabili
                   </a>
                 </p>
                 <p class="meta">
-                  {listing.chip.label}, {conditionLabel(listing.condition)},{' '}
+                  {listing.hardware.label}, {conditionLabel(listing.condition)},{' '}
                   {listing.seller}
                 </p>
                 <p>

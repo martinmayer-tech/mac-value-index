@@ -94,3 +94,17 @@ Scope Lock complete. All four scenario paths captured.
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- In progress: REQ-001 test-writer (2026-12-26T16:50:58Z)
+- RED: REQ-001 (2026-12-26T16:50:58Z): not run on its own. Tests and code landed in one step
+- GREEN: REQ-001 (2026-12-26T16:50:58Z)
+- Done: REQ-001 (code, primary, low, 2026-12-26T16:50:58Z): `siteView` gives every listing a `hardware` view. Pages, the chart, and island rows read it. `HardwareName` shows a chip or a CPU and GPU
+
+Tests run: REQ-001: apps/web 47 passed (2026-12-26T16:50:58Z)
+
+- In progress: REQ-002 test-writer (2026-12-26T16:50:58Z)
+- RED: REQ-002 (2026-12-26T16:50:58Z): not run on its own. Tests and code landed in one step
+- GREEN: REQ-002 (2026-12-26T16:50:58Z)
+- Done: REQ-002 (code, primary, medium, 2026-12-26T16:50:58Z): a non-Mac class below 20 ranked listings leaves every list. Band picks and hidden winners fall back by the backend rules. `HiddenClasses` notes it on the home and find pages
+
+Tests run: REQ-002: apps/web 47 passed (2026-12-26T16:50:58Z)

@@ -55,12 +55,12 @@ describe('buildRankingData', () => {
     const listing = results.listings.find(item => item.id === top.id);
     expect(top).toMatchObject({
       year: listing?.year,
-      singleCore: listing?.chip.singleCore,
+      singleCore: listing?.hardware.singleCore,
       gpuScore:
         results.gpuBenchmark === 'opencl'
-          ? listing?.chip.openCl
-          : listing?.chip.metal,
-      memoryBandwidthGbPerSec: listing?.chip.memoryBandwidthGbPerSec,
+          ? listing?.hardware.openCl
+          : listing?.hardware.metal,
+      memoryBandwidthGbPerSec: listing?.hardware.memoryBandwidthGbPerSec,
     });
     expect(Object.keys(METRIC_LABELS)).toHaveLength(5);
   });
@@ -359,7 +359,7 @@ describe('req-004-site-gpu-labels: GPU API on the site', () => {
     const listing = results.listings.find(
       item => item.id === older.rows[0]?.id,
     );
-    expect(older.rows[0]?.gpuScore).toBe(listing?.chip.metal);
+    expect(older.rows[0]?.gpuScore).toBe(listing?.hardware.metal);
   });
 
   it('AC-1: takes OpenCL figures and labels for an OpenCL snapshot', async () => {
@@ -369,7 +369,7 @@ describe('req-004-site-gpu-labels: GPU API on the site', () => {
       gpuBenchmark: 'opencl',
       listings: results.listings.map(listing => ({
         ...listing,
-        chip: {...listing.chip, openCl: 12345},
+        hardware: {...listing.hardware, openCl: 12345},
       })),
     });
     expect(opencl.gpuLabel).toBe('OpenCL');
