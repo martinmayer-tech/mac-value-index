@@ -154,9 +154,9 @@ Correction: `pnpm ci:local` failed. Branch coverage for `apps/backend/src/scorin
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T16:28:18Z` |
-| End | `2026-12-26T16:28:29Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `11` |
+| End | `2026-12-26T16:42:01Z` |
+| Wall clock | `13` |
+| Wall clock (s) | `823` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -166,6 +166,7 @@ Correction: `pnpm ci:local` failed. Branch coverage for `apps/backend/src/scorin
 - Self-corrections: 2 (lint on a test destructure, branch coverage below 95%) (2026-12-26T16:28:29Z)
 - Complete: P4 (2026-12-26T16:28:29Z)
 
+- P4 closed: 2026-12-26T16:42:01Z
 ---
 
 ## Summary
@@ -173,8 +174,8 @@ Correction: `pnpm ci:local` failed. Branch coverage for `apps/backend/src/scorin
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `27` |
-| Total wall clock (s) | `1664` |
+| Total wall clock | `41` |
+| Total wall clock (s) | `2476` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -184,3 +185,5 @@ Correction: `pnpm ci:local` failed. Branch coverage for `apps/backend/src/scorin
 | Phases skipped | `none` |
 
 Deviation: `build-log-check.mjs` read the P1 migration proposal under `packages/contracts/docs/` as P2 code. The agent widened its component globs in P4, against the ship rule on pack edits, with two pack tests (ADR-0014) (2026-12-26T16:30:41Z)
+- CI duration: 39s (run 51976019067, 2026-12-26T16:42:58Z)
+- Merged: PR #19 (2026-12-26T16:42:01Z)

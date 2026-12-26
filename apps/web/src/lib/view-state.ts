@@ -7,12 +7,28 @@
 // Filtering and sorting never change a rank: a rank is always among every
 // listing, filtered or not.
 
-import type {Condition, FormFactor} from '@mvi/contracts';
-import {CONDITIONS, FORM_FACTORS, METRIC_KEYS} from '@mvi/contracts/constants';
+import type {
+  Condition,
+  DeviceClass,
+  FormFactor,
+  OperatingSystem,
+} from '@mvi/contracts';
+import {
+  CONDITIONS,
+  DEVICE_CLASSES,
+  FORM_FACTORS,
+  METRIC_KEYS,
+  OPERATING_SYSTEMS,
+} from '@mvi/contracts/constants';
 import {compareScored, scoreListings} from '@mvi/scoring';
 import type {ScoreInput} from '@mvi/scoring';
 
-import {conditionLabel, formatStorage} from './format.js';
+import {
+  conditionLabel,
+  deviceClassLabel,
+  formatStorage,
+  osLabel,
+} from './format.js';
 import type {RankingData, RankingRow} from './ranking-data.js';
 
 export const SORT_KEYS = [
@@ -48,6 +64,8 @@ export interface ViewState {
   /** Empty means every seller. */
   readonly sellers: readonly string[];
   readonly formFactor: FormFactor | null;
+  readonly deviceClass: DeviceClass | null;
+  readonly os: OperatingSystem | null;
   readonly chipFamily: string | null;
   readonly minRamGb: number | null;
   readonly minSsdGb: number | null;
@@ -85,6 +103,8 @@ export function defaultViewState(data: RankingData): ViewState {
     conditions: [],
     sellers: [],
     formFactor: null,
+    deviceClass: null,
+    os: null,
     chipFamily: null,
     minRamGb: null,
     minSsdGb: null,
@@ -156,6 +176,8 @@ export function decodeViewState(query: string, data: RankingData): ViewState {
   const direction = params.get('dir');
   const formFactor = params.get('form') ?? '';
   const chipFamily = params.get('chip');
+  const deviceClass = params.get('class') ?? '';
+  const os = params.get('os') ?? '';
   const modelClass = params.get('cls');
   const families = new Set(data.rows.map(row => row.chipFamily));
   const sellers = new Set(data.rows.map(row => row.seller));
@@ -180,6 +202,8 @@ export function decodeViewState(query: string, data: RankingData): ViewState {
     ),
     sellers: list(params.get('seller')).filter(seller => sellers.has(seller)),
     formFactor: isOneOf(FORM_FACTORS, formFactor) ? formFactor : null,
+    deviceClass: isOneOf(DEVICE_CLASSES, deviceClass) ? deviceClass : null,
+    os: isOneOf(OPERATING_SYSTEMS, os) ? os : null,
     chipFamily:
       chipFamily !== null && families.has(chipFamily) ? chipFamily : null,
     minRamGb: positiveNumber(params.get('ram')),
@@ -223,6 +247,8 @@ export function encodeViewState(state: ViewState, data: RankingData): string {
   }
   const optional: readonly (readonly [string, string | number | null])[] = [
     ['form', state.formFactor],
+    ['class', state.deviceClass],
+    ['os', state.os],
     ['chip', state.chipFamily],
     ['ram', state.minRamGb],
     ['ssd', state.minSsdGb],
@@ -273,7 +299,8 @@ export function rankedFigures(
       row.multiCore !== null &&
       row.singleCore !== null &&
       row.gpuScore !== null &&
-      row.memoryBandwidthGbPerSec !== null
+      // A PC has no bandwidth figure and scores on its GPU alone (ADR-0012).
+      (row.memoryBandwidthGbPerSec !== null || row.deviceClass !== 'mac')
     ) {
       inputs.push({
         id: row.id,
@@ -328,6 +355,8 @@ export function searchText(row: RankingRow): string {
     `${row.ramGb}gb`,
     formatStorage(row.ssdGb),
     row.formFactor,
+    deviceClassLabel(row.deviceClass),
+    osLabel(row.os),
     conditionLabel(row.condition),
     row.condition === 'new' ? '' : 'refurbished',
     row.seller,
@@ -369,6 +398,8 @@ export function filterRows(
         state.conditions.includes(row.condition)) &&
       (state.sellers.length === 0 || state.sellers.includes(row.seller)) &&
       (state.formFactor === null || row.formFactor === state.formFactor) &&
+      (state.deviceClass === null || row.deviceClass === state.deviceClass) &&
+      (state.os === null || row.os === state.os) &&
       (state.chipFamily === null || row.chipFamily === state.chipFamily) &&
       (state.minRamGb === null || row.ramGb >= state.minRamGb) &&
       (state.minSsdGb === null || row.ssdGb >= state.minSsdGb) &&
@@ -460,6 +491,8 @@ export function filterOptions(data: RankingData): {
   readonly ram: readonly number[];
   readonly ssd: readonly number[];
   readonly chipFamilies: readonly string[];
+  readonly deviceClasses: readonly DeviceClass[];
+  readonly oses: readonly OperatingSystem[];
   readonly conditions: readonly Condition[];
   readonly sellers: readonly string[];
   readonly years: readonly number[];
@@ -472,6 +505,10 @@ export function filterOptions(data: RankingData): {
     chipFamilies: [...new Set(data.rows.map(row => row.chipFamily))].sort(
       (a, b) => a.localeCompare(b, 'en-GB', {numeric: true}),
     ),
+    deviceClasses: DEVICE_CLASSES.filter(deviceClass =>
+      data.rows.some(row => row.deviceClass === deviceClass),
+    ),
+    oses: OPERATING_SYSTEMS.filter(os => data.rows.some(row => row.os === os)),
     conditions: CONDITIONS.filter(condition =>
       data.rows.some(row => row.condition === condition),
     ),

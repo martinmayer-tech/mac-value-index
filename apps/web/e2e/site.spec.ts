@@ -156,6 +156,16 @@ test.describe('Find a Mac', () => {
     );
   });
 
+  test('req-003-class-os-filter AC-3: a Mac-only snapshot offers no class or OS select', async ({
+    page,
+  }) => {
+    await openFind(page);
+    await expect(page.locator('#find-form')).toHaveCount(1);
+    await expect(page.locator('#find-device')).toHaveCount(0);
+    await expect(page.locator('#find-os')).toHaveCount(0);
+    await expect(page.getByTestId('hidden-classes')).toHaveCount(0);
+  });
+
   test('switching profile shows that profile’s order from results.json', async ({
     page,
   }) => {

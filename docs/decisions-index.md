@@ -20,6 +20,7 @@
 | [ADR-0012](adr/0012-gpu-only-share-without-bandwidth.md)            | Score the GPU share on the GPU alone when bandwidth does not apply | accepted |
 | [ADR-0013](adr/0013-pc-hardware-in-the-listing-model.md)            | Name PC hardware by part ids in the listing model                  | accepted |
 | [ADR-0014](adr/0014-component-docs-outside-src-are-p1-artifacts.md) | Treat component docs outside src/ as P1 artifacts                  | accepted |
+| [ADR-0015](adr/0015-hide-a-class-below-20-listings.md)              | Hide a new device class below 20 ranked listings                   | accepted |
 
 ## Status key
 

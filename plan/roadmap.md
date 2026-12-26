@@ -15,8 +15,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 1 | 0000001-device-model-contract | Platform-neutral device model | Every listing uses one schema with class, OS, CPU, GPU, and form factor. Mac scores stay byte-identical. | shipped | [#16](https://github.com/martinmayer-tech/mac-value-index/pull/16) |
 | 2 | 0000002-cross-platform-benchmarks | Cross-platform benchmark data | A CPU and GPU benchmark table covers Mac and PC parts from one Geekbench 6 family, with an ADR for the GPU API. | shipped | [#17](https://github.com/martinmayer-tech/mac-value-index/pull/17) |
 | 3 | 0000010-opencl-gpu-metric | One GPU API for every class | Mac chips carry Geekbench 6 OpenCL scores, and the GPU metric uses OpenCL for every class. An ADR records the Mac score change. | shipped | [#18](https://github.com/martinmayer-tech/mac-value-index/pull/18) |
-| 4 | 0000011-pc-listing-model | PC listings in the device model | A listing can name a PC CPU and GPU from the parts table. Scoring ranks it beside Macs. The site build refuses PC rows until row 5. | active | - |
-| 5 | 0000004-site-class-filter | Device class and OS filter | The site filters rankings by device class and OS, and shows a class only once it has 20 scored listings. | planned | - |
+| 4 | 0000011-pc-listing-model | PC listings in the device model | A listing can name a PC CPU and GPU from the parts table. Scoring ranks it beside Macs. The site build refuses PC rows until row 5. | shipped | [#19](https://github.com/martinmayer-tech/mac-value-index/pull/19) |
+| 5 | 0000004-site-class-filter | Device class and OS filter | The site filters rankings by device class and OS, and shows a class only once it has 20 scored listings. | active | - |
 | 6 | 0000003-pc-laptop-first-source | PC laptops from a first source | One vetted UK source feeds Windows and Linux laptops end to end into scored results. | planned | - |
 | 7 | 0000005-pc-laptop-second-source | Second PC laptop source | A second vetted UK source covers laptops, so the class meets the two-source bar. | planned | - |
 | 8 | 0000006-desktop-mini-pc-class | Desktop and mini PCs | Two vetted UK sources feed desktop and mini PC listings into the index. | planned | - |
@@ -39,3 +39,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-26T16:00:30Z: 0000011-pc-listing-model added before 0000003-pc-laptop-first-source (the source needs a listing model and a scoring rule for PCs first, ADR-0011).
 - 2026-12-26T16:00:45Z: 0000011-pc-listing-model set to active (first planned row).
 - 2026-12-26T16:05:00Z: 0000004-site-class-filter moved before 0000003-pc-laptop-first-source, so the site can show or hide PC rows before a real snapshot holds them (ADR-0011).
+- 2026-12-26T16:42:58Z: 0000011-pc-listing-model set to shipped (PR 19 squashed into main).
+- 2026-12-26T16:44:20Z: 0000004-site-class-filter set to active (first planned row).

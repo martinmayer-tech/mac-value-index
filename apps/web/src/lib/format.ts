@@ -1,6 +1,6 @@
 // Display formatting only. No figure is calculated here.
 
-import type {Condition} from '@mvi/contracts';
+import type {Condition, DeviceClass, OperatingSystem} from '@mvi/contracts';
 
 const gbpWhole = new Intl.NumberFormat('en-GB', {
   style: 'currency',
@@ -45,6 +45,28 @@ const CONDITION_LABELS: Readonly<Record<Condition, string>> = {
 
 export function conditionLabel(condition: Condition): string {
   return CONDITION_LABELS[condition];
+}
+
+const DEVICE_CLASS_LABELS: Readonly<Record<DeviceClass, string>> = {
+  mac: 'Mac',
+  'laptop-pc': 'PC laptop',
+  'desktop-pc': 'Desktop or mini PC',
+  server: 'Server',
+};
+
+export function deviceClassLabel(deviceClass: DeviceClass): string {
+  return DEVICE_CLASS_LABELS[deviceClass];
+}
+
+const OS_LABELS: Readonly<Record<OperatingSystem, string>> = {
+  macos: 'macOS',
+  windows: 'Windows',
+  linux: 'Linux',
+  none: 'No OS',
+};
+
+export function osLabel(os: OperatingSystem): string {
+  return OS_LABELS[os];
 }
 
 /** Whole days from one YYYY-MM-DD date to another. */

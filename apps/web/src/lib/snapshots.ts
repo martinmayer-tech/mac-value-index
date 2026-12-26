@@ -47,5 +47,5 @@ export function listingName(listing: SiteListing): string {
     listing.ssdGb >= 1000 && listing.ssdGb % 1000 === 0
       ? `${listing.ssdGb / 1000}TB`
       : `${listing.ssdGb}GB`;
-  return `${listing.model} ${listing.chip.family} ${listing.ramGb}GB ${storage}`;
+  return `${listing.model} ${listing.hardware.family} ${listing.ramGb}GB ${storage}`;
 }

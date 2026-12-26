@@ -161,8 +161,11 @@ pnpm test:e2e
 - **PC listings** name a CPU and a GPU from `data/pc-parts.json` (ADR-0013).
   They rank beside Macs on one scale. A PC's GPU share uses OpenCL alone,
   because no vetted source states its memory bandwidth (ADR-0012). No
-  source collects PC listings yet, and the site refuses them until the class
-  filter ships.
+  source collects PC listings yet.
+- **The site shows a new device class** only once 20 of its listings rank
+  under the default profile (ADR-0015). Until then a note names the class,
+  and the downloadable report still lists it. The find page filters by
+  device class and OS when a snapshot holds more than one.
 
 ## Engineering standards
 

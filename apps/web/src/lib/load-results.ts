@@ -11,57 +11,19 @@ import {
   resultsIndexSchema,
   resultsSchema,
 } from '@mvi/contracts';
-import type {ListingChip, ResultListing, Results} from '@mvi/contracts';
+import type {Results} from '@mvi/contracts';
 
-/** A result listing with a Mac chip, the only kind the site shows yet. */
-export type SiteListing = ResultListing & {readonly chip: ListingChip};
+import {siteView} from './site-view.js';
+import type {SiteResults} from './site-view.js';
 
-/** Results whose every listing has a chip (ADR-0013). */
-export type SiteResults = Omit<Results, 'listings'> & {
-  readonly listings: SiteListing[];
-};
-
-function pcIssues(results: Results): string[] {
-  return results.listings.flatMap((listing, index) =>
-    listing.chip === null
-      ? [
-          `listings.${index}: listing ${listing.id} is a ${listing.deviceClass} listing, and the site shows PC rows only from 0000004-site-class-filter`,
-        ]
-      : [],
-  );
-}
-
-function narrow(results: Results): SiteResults {
-  const listings = results.listings.flatMap(listing => {
-    const {chip} = listing;
-    return chip === null ? [] : [{...listing, chip}];
-  });
-  return {...results, listings};
-}
-
-/**
- * Narrows results to Mac listings. A PC listing stops the build until
- * roadmap row 0000004-site-class-filter teaches the site to show it.
- */
-export function siteResults(results: Results, name: string): SiteResults {
-  const issues = pcIssues(results);
-  if (issues.length > 0) {
-    throw new ContractError(name, issues);
-  }
-  return narrow(results);
-}
-
-/** The results schema for the content collection, narrowed the same way. */
-export const siteResultsSchema = resultsSchema.transform((results, context) => {
-  for (const message of pcIssues(results)) {
-    context.addIssue({code: 'custom', message});
-  }
-  return narrow(results);
-});
+export type {SiteListing, SiteResults} from './site-view.js';
 
 export interface Snapshot {
   readonly date: string;
   readonly isLatest: boolean;
+  /** The results as the backend wrote them. */
+  readonly source: Results;
+  /** The site's view of them (ADR-0015). */
   readonly results: SiteResults;
   readonly reportMarkdown: string;
   readonly rankingCsv: string;
@@ -121,16 +83,17 @@ export async function loadSnapshots(
       name,
     );
     assertSupportedSchemaVersion(raw, name);
-    const results = siteResults(parseContract(resultsSchema, raw, name), name);
-    if (results.snapshotDate !== date) {
+    const source = parseContract(resultsSchema, raw, name);
+    if (source.snapshotDate !== date) {
       throw new ContractError(name, [
-        `snapshotDate: ${results.snapshotDate} does not match the directory`,
+        `snapshotDate: ${source.snapshotDate} does not match the directory`,
       ]);
     }
     snapshots.push({
       date,
       isLatest: date === index.latest,
-      results,
+      source,
+      results: siteView(source),
       reportMarkdown: await readRequired(
         path.join(directory, date, 'report.md'),
         `results/${date}/report.md`,

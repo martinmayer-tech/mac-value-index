@@ -11,9 +11,11 @@ import {useEffect, useMemo, useState} from 'preact/hooks';
 
 import {
   conditionLabel,
+  deviceClassLabel,
   formatGbp,
   formatNumber,
   formatStorage,
+  osLabel,
 } from '../lib/format.js';
 import {METRIC_LABELS} from '../lib/ranking-data.js';
 import type {RankingData, RankingRow} from '../lib/ranking-data.js';
@@ -380,6 +382,51 @@ export function FindMac({data}: Props): JSX.Element {
               </div>
             ))}
           </fieldset>
+        )}
+
+        {options.deviceClasses.length > 1 && (
+          <div class="field">
+            <label htmlFor="find-device">Device class</label>
+            <select
+              id="find-device"
+              value={state.deviceClass ?? ''}
+              onChange={event => {
+                const value = event.currentTarget.value;
+                update({
+                  deviceClass:
+                    options.deviceClasses.find(item => item === value) ?? null,
+                });
+              }}
+            >
+              <option value="">Any</option>
+              {options.deviceClasses.map(item => (
+                <option key={item} value={item}>
+                  {deviceClassLabel(item)}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {options.oses.length > 1 && (
+          <div class="field">
+            <label htmlFor="find-os">Operating system</label>
+            <select
+              id="find-os"
+              value={state.os ?? ''}
+              onChange={event => {
+                const value = event.currentTarget.value;
+                update({os: options.oses.find(item => item === value) ?? null});
+              }}
+            >
+              <option value="">Any</option>
+              {options.oses.map(item => (
+                <option key={item} value={item}>
+                  {osLabel(item)}
+                </option>
+              ))}
+            </select>
+          </div>
         )}
 
         <div class="field">

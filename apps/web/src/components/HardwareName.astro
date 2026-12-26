@@ -1,0 +1,19 @@
+---
+// A Mac's chip with its core counts, or a PC's CPU and GPU (ADR-0015).
+import type {SiteHardware} from '../lib/site-view.js';
+
+interface Props {
+  hardware: SiteHardware;
+}
+
+const {hardware} = Astro.props;
+const {cpuCores, gpuCores} = hardware;
+---
+
+{cpuCores !== null && gpuCores !== null ? (
+  <abbr title={`${cpuCores}-core CPU, ${gpuCores}-core GPU`}>
+    {hardware.family} {cpuCores}/{gpuCores}-core
+  </abbr>
+) : (
+  <span>{hardware.label}</span>
+)}

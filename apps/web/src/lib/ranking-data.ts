@@ -3,7 +3,13 @@
 // The raw metric inputs are included so that the island can re-rank with
 // a reader's own weights, using the shared @mvi/scoring code.
 
-import type {Condition, FormFactor, MetricKey} from '@mvi/contracts';
+import type {
+  Condition,
+  DeviceClass,
+  FormFactor,
+  MetricKey,
+  OperatingSystem,
+} from '@mvi/contracts';
 import {GPU_BENCHMARK_LABELS} from '@mvi/contracts';
 import {METRIC_KEYS} from '@mvi/contracts/constants';
 
@@ -31,6 +37,8 @@ export interface RankingRow {
   readonly chipLabel: string;
   readonly chipFamily: string;
   readonly formFactor: FormFactor;
+  readonly deviceClass: DeviceClass;
+  readonly os: OperatingSystem;
   readonly condition: Condition;
   readonly ramGb: number;
   readonly ssdGb: number;
@@ -40,6 +48,7 @@ export interface RankingRow {
   readonly singleCore: number | null;
   /** Geekbench 6 GPU score in the snapshot's GPU API (ADR-0010). */
   readonly gpuScore: number | null;
+  /** Null for a PC, whose GPU fills the share (ADR-0012). */
   readonly memoryBandwidthGbPerSec: number | null;
   readonly seller: string;
   /** Cosmetic grade stated by a third-party refurbisher. */
@@ -125,21 +134,23 @@ export function buildRankingData(results: SiteResults): RankingData {
     rows.push({
       id: listing.id,
       model: listing.model,
-      chipLabel: listing.chip.label,
-      chipFamily: listing.chip.family,
+      chipLabel: listing.hardware.label,
+      chipFamily: listing.hardware.family,
       formFactor: listing.formFactor,
+      deviceClass: listing.deviceClass,
+      os: listing.os,
       condition: listing.condition,
       ramGb: listing.ramGb,
       ssdGb: listing.ssdGb,
       priceGbp: listing.priceGbp,
       year: listing.year,
-      multiCore: listing.chip.multiCore,
-      singleCore: listing.chip.singleCore,
+      multiCore: listing.hardware.multiCore,
+      singleCore: listing.hardware.singleCore,
       gpuScore:
         results.gpuBenchmark === 'opencl'
-          ? listing.chip.openCl
-          : listing.chip.metal,
-      memoryBandwidthGbPerSec: listing.chip.memoryBandwidthGbPerSec,
+          ? listing.hardware.openCl
+          : listing.hardware.metal,
+      memoryBandwidthGbPerSec: listing.hardware.memoryBandwidthGbPerSec,
       seller: listing.seller,
       grade:
         listing.condition === 'third-party-refurbished' ? listing.grade : null,
