@@ -14,7 +14,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 |-------|-----------|-------|-------------------------------|--------|----|
 | 1 | 0000001-device-model-contract | Platform-neutral device model | Every listing uses one schema with class, OS, CPU, GPU, and form factor. Mac scores stay byte-identical. | shipped | [#16](https://github.com/martinmayer-tech/mac-value-index/pull/16) |
 | 2 | 0000002-cross-platform-benchmarks | Cross-platform benchmark data | A CPU and GPU benchmark table covers Mac and PC parts from one Geekbench 6 family, with an ADR for the GPU API. | shipped | [#17](https://github.com/martinmayer-tech/mac-value-index/pull/17) |
-| 3 | 0000010-opencl-gpu-metric | One GPU API for every class | Mac chips carry Geekbench 6 OpenCL scores, and the GPU metric uses OpenCL for every class. An ADR records the Mac score change. | planned | - |
+| 3 | 0000010-opencl-gpu-metric | One GPU API for every class | Mac chips carry Geekbench 6 OpenCL scores, and the GPU metric uses OpenCL for every class. An ADR records the Mac score change. | active | - |
 | 4 | 0000003-pc-laptop-first-source | PC laptops from a first source | One vetted UK source feeds Windows and Linux laptops end to end into scored results. | planned | - |
 | 5 | 0000004-site-class-filter | Device class and OS filter | The site filters rankings by device class and OS, and shows a class only once it has 20 scored listings. | planned | - |
 | 6 | 0000005-pc-laptop-second-source | Second PC laptop source | A second vetted UK source covers laptops, so the class meets the two-source bar. | planned | - |
@@ -33,3 +33,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-26T15:16:50Z: 0000002-cross-platform-benchmarks set to shipped (PR 17 squashed into main).
 - 2026-12-26T15:17:53Z: 0000003-pc-laptop-first-source set to active (first planned row).
 - 2026-12-26T15:22:30Z: 0000003-pc-laptop-first-source set back to planned, and 0000010-opencl-gpu-metric added before it (the PC run needs one GPU API for Macs and PCs first, ADR-0009).
+- 2026-12-26T15:22:53Z: 0000010-opencl-gpu-metric set to active (first planned row).
