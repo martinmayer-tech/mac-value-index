@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: 'scoring'
 name: 'Shared scoring'
-feature: '0000010-opencl-gpu-metric'
-version: '0.4.0'
+feature: '0000011-pc-listing-model'
+version: '0.5.0'
 status: 'active'
 type: 'component-pack'
 domain: 'value-index'
@@ -55,6 +55,7 @@ data:
 
 scope:
   inScope:
+    - 'GPU-only share for a null bandwidth (ADR-0012)'
     - 'GPU input named gpu (ADR-0010)'
   outOfScope:
     - 'PC listings'

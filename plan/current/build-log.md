@@ -112,7 +112,7 @@ Tests run: REQ-002: packages/scoring 20 passed (2026-12-26T16:13:04Z)
 - In progress: REQ-003 test-writer (2026-12-26T16:17:37Z)
 - RED: REQ-003 (2026-12-26T16:17:37Z): not run on its own. Tests and code landed in one step
 - GREEN: REQ-003 (2026-12-26T16:17:37Z)
-- Done: REQ-003 (code, primary, medium, 2026-12-26T16:17:37Z): neutral `Hardware` per listing, PC parts from `data/pc-parts.json`, PC names in summaries, the report, and the CSV, and part checks in `validate`. `results/2026-12-06/` has no diff
+- Done: REQ-003 (code, primary, medium, 2026-12-26T16:17:37Z): neutral `Hardware` per listing and PC parts from `data/pc-parts.json`. PC names reach summaries, the report, and the CSV. `validate` checks part ids. `results/2026-12-06/` has no diff
 
 Tests run: REQ-003: apps/backend and packages 277 passed (2026-12-26T16:17:37Z)
 
@@ -122,3 +122,10 @@ Tests run: REQ-003: apps/backend and packages 277 passed (2026-12-26T16:17:37Z)
 - Done: REQ-004 (code, primary, low, 2026-12-26T16:20:27Z): `SiteResults` narrows every listing to one with a chip. The loader and the content schema refuse PC rows and name 0000004. The real site build passes
 
 Tests run: REQ-004: apps/web 44 passed (2026-12-26T16:20:27Z)
+
+- In progress: U5 living docs (2026-12-26T16:21:36Z)
+- RED: U5 living docs (2026-12-26T16:21:36Z)
+- GREEN: U5 living docs (2026-12-26T16:21:36Z)
+- Done: U5 living docs (docs, primary, low, 2026-12-26T16:21:36Z): data contract M-005, backend spec, system overview, README, and four `component.yml` files at 0.5.0
+
+Deviation: run 0000010 wrote no migration proposal for M-004. This run adds `packages/contracts/docs/migrations/proposed-add-opencl-fields.md` after the fact (2026-12-26T16:21:36Z)

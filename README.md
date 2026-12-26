@@ -20,6 +20,7 @@ flowchart TD
     B --> C[data/listings/YYYY-MM-DD.json]
     C --> D[Backend: score and report]
     E[data/chips.json] --> D
+    J[data/pc-parts.json] --> D
     F[profiles/*.yaml] --> D
     D --> G[results/YYYY-MM-DD/]
     G --> H[Pull request with change summary]
@@ -89,15 +90,16 @@ A pre-push hook runs `pnpm ci:local --fast` before every push.
 pnpm backend run
 ```
 
-| Command                                  | Reads                               | Writes                                          |
-| ---------------------------------------- | ----------------------------------- | ----------------------------------------------- |
-| `pnpm backend collect [--source <id>]`   | live sources                        | `data/listings/YYYY-MM-DD.json`, `.cache/`      |
-| `pnpm backend validate`                  | `data/`, `profiles/`, `results/`    | nothing (exit code)                             |
-| `pnpm backend score [--snapshot <date>]` | snapshot, `chips.json`, `profiles/` | `results/<date>/results.json`, `index.json`     |
-| `pnpm backend report [--snapshot <d>]`   | `results.json`                      | `report.md`, `ranking.csv`                      |
-| `pnpm backend diff <from> <to>`          | two snapshots and results           | change summary on stdout (or `--output <file>`) |
-| `pnpm backend run`                       | everything                          | all of the above, in order                      |
-| `pnpm backend chips`                     | EveryMac, Notebookcheck             | `data/chips.json`, `data/metal-scores.yaml`     |
+| Command                                  | Reads                                                | Writes                                          |
+| ---------------------------------------- | ---------------------------------------------------- | ----------------------------------------------- |
+| `pnpm backend collect [--source <id>]`   | live sources                                         | `data/listings/YYYY-MM-DD.json`, `.cache/`      |
+| `pnpm backend validate`                  | `data/`, `profiles/`, `results/`                     | nothing (exit code)                             |
+| `pnpm backend score [--snapshot <date>]` | snapshot, `chips.json`, `pc-parts.json`, `profiles/` | `results/<date>/results.json`, `index.json`     |
+| `pnpm backend report [--snapshot <d>]`   | `results.json`                                       | `report.md`, `ranking.csv`                      |
+| `pnpm backend diff <from> <to>`          | two snapshots and results                            | change summary on stdout (or `--output <file>`) |
+| `pnpm backend run`                       | everything                                           | all of the above, in order                      |
+| `pnpm backend chips`                     | EveryMac, Notebookcheck                              | `data/chips.json`, `data/metal-scores.yaml`     |
+| `pnpm backend parts`                     | `data/pc-parts-wanted.yaml`, Notebookcheck           | `data/pc-parts.json`                            |
 
 Exit codes: 0 success, 1 error, 2 validation failure, 3 anomaly guard
 failure (outputs are still written). A listing whose chip is not in
@@ -156,6 +158,11 @@ pnpm test:e2e
 - **Some chips have no OpenCL score** because Notebookcheck has not published
   one (for example the M1, M2 and M3 Ultra). Listings with those chips are
   left out of rankings that weight the GPU, with the reason shown.
+- **PC listings** name a CPU and a GPU from `data/pc-parts.json` (ADR-0013).
+  They rank beside Macs on one scale. A PC's GPU share uses OpenCL alone,
+  because no vetted source states its memory bandwidth (ADR-0012). No
+  source collects PC listings yet, and the site refuses them until the class
+  filter ships.
 
 ## Engineering standards
 
