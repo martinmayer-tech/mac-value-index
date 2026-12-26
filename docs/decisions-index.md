@@ -16,6 +16,7 @@
 | [ADR-0008](adr/0008-pc-parts-data-ownership.md)           | Backend owns the PC parts table, humans own the wanted list | accepted |
 | [ADR-0009](adr/0009-split-the-pc-laptop-row.md)           | Ship the OpenCL GPU metric before the first PC source       | accepted |
 | [ADR-0010](adr/0010-opencl-gpu-metric-for-macs.md)        | Rank every class on Geekbench 6 OpenCL                      | accepted |
+| [ADR-0011](adr/0011-split-the-pc-listing-model.md)        | Ship the PC listing model before the first PC source        | accepted |
 
 ## Status key
 
