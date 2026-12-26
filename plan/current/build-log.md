@@ -35,3 +35,31 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Adoption mode: standard-iterative (signal: `plan/_archive/0000001-device-model-contract-2026-12-26/`).
+
+Version: `0.2.0`. This run bumps to `0.3.0`.
+
+Backlog pickup: 0000009 left. It serves no part of this row, and `cheerio` has no new release.
+
+Baseline: clean clone, 270 tests pass, `None.` recorded.
+
+P0 exchange (source): Q: Which source gives one benchmark family for Apple and PC parts? / A: Notebookcheck. Geekbench Browser blocks bots with a Cloudflare check, which the north star forbids bypassing. Source: discovery checks, north star Limits.
+
+P0 exchange (gpu-api): Q: Which GPU API compares Mac and PC GPUs? / A: Geekbench 6 OpenCL. Notebookcheck publishes it for Apple, NVIDIA, AMD, and Intel GPUs. Metal is Apple-only, and Vulkan is missing on Apple pages. Source: discovery, ADR-0007.
+
+P0 exchange (scope): Q: Does this row change Mac scores? / A: No. It builds the PC parts table and adds no scoring change. Row 3 switches the GPU metric to OpenCL when PCs enter the ranking. Source: north star Limit on Mac results, roadmap rows 2 and 3.
+
+P0 exchange (parts list): Q: Which parts go in the table? / A: A human-editable list of Notebookcheck page URLs in `data/pc-parts-wanted.yaml`. The agent seeds it with common UK laptop CPUs and GPUs. Source: thin-slice practice, existing `metal-scores.yaml` pattern.
+
+P0 exchange (acceptance): Q: What proves the table works? / A: `pnpm backend parts` writes `data/pc-parts.json`. Every wanted part has a Geekbench 6 score or a stated gap, and `pnpm backend validate` passes. Source: north star quality bar.
+
+Scope Lock (happy path): `pnpm backend parts` reads each wanted Notebookcheck page and writes CPU and GPU scores with source URLs. [source: agent]
+
+Scope Lock (first-run path): With no `data/pc-parts.json`, the command writes a new file from the wanted list. [source: agent]
+
+Scope Lock (error path): A page that fails or lacks a Geekbench 6 block gives a warning. The part stays in the file with null scores and a note. [source: agent]
+
+Scope Lock (cross-session continuity): The command writes the file once at the end. An interrupted run leaves the old file intact. [source: agent]
+
+Scope Lock complete. All four scenario paths captured.
