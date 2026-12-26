@@ -131,9 +131,9 @@ Tests run: REQ-004: apps/web 51 passed (2026-12-26T16:54:27Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T16:55:08Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-26T17:06:21Z` |
+| Wall clock | `11` |
+| Wall clock (s) | `673` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -146,3 +146,19 @@ Correction: the new device class select reused the id `find-class`, which the LL
 Tests run: ci:local passed: lint, typecheck, coverage, validate, determinism, build, site checks, 39 e2e, audit (2026-12-26T17:03:00Z)
 
 Tests run: verification on mixed roots with 22 and 19 ranked PCs passed (2026-12-26T17:06:14Z)
+- Complete: P3 (2026-12-26T17:06:21Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-26T17:06:21Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
