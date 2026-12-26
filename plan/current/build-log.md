@@ -96,3 +96,4 @@ Scope Lock complete. All four scenario paths captured.
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- In progress: REQ-001 test-writer (2026-12-26T14:49:43Z)
