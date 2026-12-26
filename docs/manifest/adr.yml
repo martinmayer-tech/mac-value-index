@@ -1,0 +1,11 @@
+doc: docs/adr/
+type: decision record
+scope: Each file records one decision.
+out_of_scope:
+  - "The current state of the system belongs in the other docs."
+sections: []
+limits:
+  words: 500
+  list_items: 10
+owner: ravintio-ship
+update_when: []

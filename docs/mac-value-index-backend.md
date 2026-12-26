@@ -132,14 +132,22 @@ for my approval before building them.
 
 ### Listing snapshot: `data/listings/YYYY-MM-DD.json`
 
-Per listing: stable `id`, model, year, form factor, chip variant id, RAM
-(GB), SSD (GB), condition (`new` | `apple-refurbished` |
-`third-party-refurbished`), grade, warranty months, price (GBP including
-VAT), RRP where applicable, seller, source URL, retrieved date,
-`collectedBy`, `note`.
+Each listing holds these fields:
+
+- Stable `id`, model, year, and form factor.
+- Device class: `mac`, `laptop-pc`, `desktop-pc`, or `server`.
+- OS: `macos`, `windows`, `linux`, or `none`.
+- Chip variant id, RAM (GB), and SSD (GB).
+- Condition: `new`, `apple-refurbished`, or `third-party-refurbished`.
+- Grade, warranty months, price (GBP including VAT), and RRP where it applies.
+- Seller, source URL, retrieved date, `collectedBy`, and `note`.
+
+A listing without a device class or OS reads as `mac` and `macos`. Snapshots
+written before 0.2.0 omit both fields and stay valid (ADR-0002). Every
+adapter must set both fields. The listing id does not include them.
 
 Per snapshot: `schemaVersion`, snapshot date, `sourceStatus` for every
-adapter (ok, failed, skipped; listing count; error).
+adapter, with its status (ok, failed, or skipped), listing count, and error.
 
 Normalisation:
 

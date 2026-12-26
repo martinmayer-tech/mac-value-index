@@ -12,6 +12,17 @@ export const CONDITIONS = [
 
 export const FORM_FACTORS = ['desktop', 'laptop'] as const;
 
+/** Kind of machine a listing describes (ADR-0002). */
+export const DEVICE_CLASSES = [
+  'mac',
+  'laptop-pc',
+  'desktop-pc',
+  'server',
+] as const;
+
+/** Operating system a listing runs (ADR-0002). */
+export const OPERATING_SYSTEMS = ['macos', 'windows', 'linux', 'none'] as const;
+
 export const COLLECTED_BY = ['structured', 'agent', 'manual'] as const;
 
 export const ADAPTER_KINDS = ['structured', 'agent'] as const;

@@ -1,0 +1,18 @@
+doc: docs/initiatives/find-a-mac.md
+type: reference
+scope: Write one sentence that says what this doc covers.
+out_of_scope:
+  - "History and plans belong in plan/."
+sections:
+  - "Goal"
+  - "Scope"
+  - "Decisions"
+  - "Deviations from the frontend specification"
+  - "Acceptance criteria"
+  - "Not in scope"
+limits:
+  words: 616
+  list_items: 10
+owner: ravintio-ship
+update_when: []
+mode: starter

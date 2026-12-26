@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "files": {
+    "README.md": {
+      "passive": 15,
+      "semicolon": 6,
+      "sentence-length": 4
+    },
+    "docs/initiatives/find-a-mac.md": {
+      "passive": 2,
+      "semicolon": 5,
+      "sentence-length": 1
+    },
+    "docs/mac-value-index-backend.md": {
+      "passive": 10,
+      "semicolon": 2,
+      "sentence-length": 4
+    },
+    "docs/mac-value-index-frontend.md": {
+      "passive": 3,
+      "semicolon": 5
+    },
+    "docs/mac-value-index-system-overview.md": {
+      "blocklist": 1,
+      "passive": 5,
+      "semicolon": 3,
+      "sentence-length": 2
+    },
+    "docs/source-proposal.md": {
+      "passive": 13,
+      "semicolon": 2,
+      "sentence-length": 4
+    }
+  }
+}

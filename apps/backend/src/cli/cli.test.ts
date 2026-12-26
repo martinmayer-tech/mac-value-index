@@ -33,6 +33,8 @@ function raw(index: number, overrides: Partial<RawListing> = {}): RawListing {
     model: 'Mac mini',
     year: 2024,
     formFactor: 'desktop',
+    deviceClass: 'mac',
+    os: 'macos',
     chipFamily: 'M4 Pro',
     cpuCores: 12,
     gpuCores: 16,

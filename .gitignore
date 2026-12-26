@@ -66,3 +66,7 @@ test-results/
 .lighthouseci/
 
 # NOTE: data/ and results/ are committed on purpose. Do not ignore them.
+plan/.initiative-ack
+plan/.prefix-misses.log
+plan/.run-speed
+plan/.orchestrator-loaded

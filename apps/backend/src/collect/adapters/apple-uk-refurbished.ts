@@ -121,6 +121,8 @@ export function parseRefurbishedPage(
       model: fullModel,
       year: Number.isInteger(year) && year >= 2020 ? year : null,
       formFactor: formFactorOf(fullModel),
+      deviceClass: 'mac',
+      os: 'macos',
       chipFamily: chip.chipFamily,
       cpuCores: chip.cpuCores,
       gpuCores: chip.gpuCores,

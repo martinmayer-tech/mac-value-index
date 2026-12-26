@@ -174,6 +174,8 @@ export function parseHoxtonProduct(
       model,
       year: title.year,
       formFactor: formFactorOf(model),
+      deviceClass: 'mac',
+      os: 'macos',
       chipFamily: title.chipFamily,
       cpuCores,
       gpuCores,

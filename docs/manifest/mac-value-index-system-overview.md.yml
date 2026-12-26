@@ -1,0 +1,30 @@
+doc: docs/mac-value-index-system-overview.md
+type: reference
+scope: Write one sentence that says what this doc covers.
+out_of_scope:
+  - "History and plans belong in plan/."
+sections:
+  - "Purpose"
+  - "Architecture principles"
+  - "How it fits together"
+  - "Repository structure"
+  - "The contract"
+  - "Shared engineering standards"
+  - "TypeScript"
+  - "Linting and formatting"
+  - ".gitignore"
+  - "Conventions"
+  - "CI/CD requirements"
+  - "Common rules for every workflow"
+  - "1. `ci.yml`: continuous integration"
+  - "2. `research.yml`: scheduled research and calculation"
+  - "3. `deploy.yml`: continuous deployment"
+  - "Repository settings (document in the README; set by a human)"
+  - "Delivery phases"
+  - "Working method"
+limits:
+  words: 1766
+  list_items: 10
+owner: ravintio-ship
+update_when: []
+mode: starter

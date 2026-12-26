@@ -18,6 +18,8 @@ function raw(overrides: Partial<RawListing> = {}): RawListing {
     model: 'Mac mini',
     year: 2024,
     formFactor: 'desktop',
+    deviceClass: 'mac',
+    os: 'macos',
     chipFamily: 'M4 Pro',
     cpuCores: 12,
     gpuCores: 16,
@@ -343,5 +345,31 @@ describe('anomaly guards', () => {
       'missing-provenance',
       'invalid-price',
     ]);
+  });
+});
+
+describe('req-002-adapters-set-device-fields: normalise', () => {
+  it('AC-2 listingId keeps the id computed before the device fields were added', () => {
+    expect(
+      listingId({
+        seller: 'Apple',
+        model: 'Mac mini',
+        chipId: 'm4-pro-12c-16g',
+        ramGb: 48,
+        ssdGb: 1000,
+        condition: 'new',
+      }),
+    ).toBe('074d47a17dea0a77');
+  });
+
+  it('copies deviceClass and os from a raw listing onto the output listing', () => {
+    const input = {...raw(), deviceClass: 'mac' as const, os: 'macos' as const};
+    const {listings} = normalise([input], chips);
+    expect(listings).toHaveLength(1);
+    expect(listings[0]).toMatchObject({deviceClass: 'mac', os: 'macos'});
+  });
+
+  it('AC-3 returns no listings and no unmapped chips for an empty source', () => {
+    expect(normalise([], chips)).toEqual({listings: [], unmapped: []});
   });
 });

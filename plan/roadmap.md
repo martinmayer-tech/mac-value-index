@@ -1,0 +1,29 @@
+---
+title: "Roadmap"
+north-star: "plan/north-star.md"
+---
+# Roadmap
+
+> The agent writes this file from `plan/north-star.md` and keeps it current. The human may read it, reorder rows, or drop rows at any time. The agent reads it again before each feature pick.
+
+## Features
+
+Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the first `planned` row in order.
+
+| Order | Feature id | Title | Outcome towards the north star | Status | PR |
+|-------|-----------|-------|-------------------------------|--------|----|
+| 1 | 0000001-device-model-contract | Platform-neutral device model | Every listing uses one schema with class, OS, CPU, GPU, and form factor. Mac scores stay byte-identical. | active | - |
+| 2 | 0000002-cross-platform-benchmarks | Cross-platform benchmark data | A CPU and GPU benchmark table covers Mac and PC parts from one Geekbench 6 family, with an ADR for the GPU API. | planned | - |
+| 3 | 0000003-pc-laptop-first-source | PC laptops from a first source | One vetted UK source feeds Windows and Linux laptops end to end into scored results. | planned | - |
+| 4 | 0000004-site-class-filter | Device class and OS filter | The site filters rankings by device class and OS, and shows a class only once it has 20 scored listings. | planned | - |
+| 5 | 0000005-pc-laptop-second-source | Second PC laptop source | A second vetted UK source covers laptops, so the class meets the two-source bar. | planned | - |
+| 6 | 0000006-desktop-mini-pc-class | Desktop and mini PCs | Two vetted UK sources feed desktop and mini PC listings into the index. | planned | - |
+| 7 | 0000007-server-class | Servers with server metrics | Server listings carry cores, threads, ECC, memory channels, and maximum RAM, from two vetted UK sources. | planned | - |
+| 8 | 0000008-profiles-and-methodology | New profiles and methodology page | Homelab and discrete-GPU LLM profiles ship. The site explains cross-platform comparison and drops "Mac only" copy. | planned | - |
+
+## Change log
+
+One line per change to the table after the first commit: `{ISO-8601 time}: {change} ({reason})`.
+
+- 2026-12-25T20:19:32Z: roadmap written from the north star.
+- 2026-12-25T20:20:05Z: 0000001-device-model-contract set to active (first planned row).

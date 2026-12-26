@@ -1,0 +1,93 @@
+# RAVINTIO Component Manifest
+id: 'contracts'
+name: 'Data contracts'
+feature: '0000001-device-model-contract'
+version: '0.2.0'
+status: 'active'
+type: 'component-pack'
+domain: 'value-index'
+summary: 'zod schemas and inferred types for every data file the index reads or writes.'
+systemContext: 'The only shared code between the backend and the web app. Both import it. Neither imports the other.'
+
+responsibilities:
+  - 'Define and validate the shape of listings, chips, profiles, results, and the results index'
+  - 'Export plain constants that browser code can import without zod'
+
+exceptions:
+  - 'Must not read or write files'
+  - 'Must not hold scoring logic'
+
+purpose:
+  notResponsibleFor:
+    - 'Collecting prices or benchmarks'
+    - 'Calculating scores'
+    - 'Rendering the site'
+
+stack:
+  language: 'typescript'
+  runtime: 'node'
+  framework: 'none'
+  frontend: 'none'
+  styling: 'none'
+  componentLibrary: 'none'
+  database: 'none'
+  orm: 'none'
+  testing: 'vitest'
+  iac: 'none'
+  cloud: 'none'
+  compute: 'none'
+  ci: 'github-actions'
+
+contract:
+  apiSpec: 'none'
+  inputs: []
+  outputs:
+    - name: '@mvi/contracts'
+      type: 'event'
+      description: 'TypeScript module of zod schemas and types'
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: 'requires-adr'
+
+data:
+  ownsData: false
+  dataContract: 'none'
+  tables: []
+  schemaVersion: '1'
+  migrationPath: 'packages/contracts/docs/migrations/'
+
+scope:
+  inScope:
+    - 'Device class and OS enums and listing fields'
+  outOfScope:
+    - 'CPU and GPU parts for PCs'
+  deferred:
+    - 'Form factors mini, tower, and rack'
+
+risk:
+  level: 'medium'
+  items:
+    - 'A schema change can break every committed data file'
+
+quality:
+  testCoverage:
+    unit: 90
+    integration: 0
+    e2e: 0
+  techDebt: []
+  quirks:
+    - 'Listing input defaults deviceClass to mac and os to macos (ADR-0002)'
+
+pipeline:
+  templateVersion: '1.0.0'
+  featureMode: 'retrofit'
+  domainKnowledgePath: 'plan/_archive/0000001-device-model-contract-2026-12-26'
+
+metadata:
+  createdAt: '2026-12-25T20:25:21Z'
+  updatedAt: '2026-12-25T20:25:21Z'
+  createdBy: 'agent'
+  lastModifiedBy: 'agent'
+  skill: 'ravintio-plan'
+  tool: 'claude-code'
+  model: 'primary tier'

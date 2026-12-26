@@ -4,6 +4,7 @@ import {
   adapterKindSchema,
   collectedBySchema,
   conditionSchema,
+  deviceClassSchema,
   findDuplicates,
   formFactorSchema,
   gbpSchema,
@@ -12,6 +13,7 @@ import {
   nonEmptyStringSchema,
   nonNegativeIntSchema,
   positiveIntSchema,
+  osSchema,
   schemaVersionSchema,
   slugSchema,
 } from './common.js';
@@ -29,6 +31,10 @@ export const listingSchema = z.strictObject({
   model: nonEmptyStringSchema,
   year: z.int().min(2020).max(2100).nullable(),
   formFactor: formFactorSchema,
+  /** Device kind, defaulting to mac for older listings (ADR-0002). */
+  deviceClass: deviceClassSchema.default('mac'),
+  /** Operating system, defaulting to macos for older listings (ADR-0002). */
+  os: osSchema.default('macos'),
   /** Id of a chip variant in chips.json. */
   chipId: slugSchema,
   ramGb: positiveIntSchema,

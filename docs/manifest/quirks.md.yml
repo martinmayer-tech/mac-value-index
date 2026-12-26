@@ -1,0 +1,11 @@
+doc: docs/quirks.md
+type: reference
+scope: Lists known deviations from the plan, the design, or the pack defaults, each with its ADR.
+out_of_scope:
+  - "History and plans belong in plan/."
+sections: []
+limits:
+  words: 400
+  list_items: 20
+owner: ravintio-ship
+update_when: []

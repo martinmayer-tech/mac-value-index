@@ -110,6 +110,9 @@ Ownership:
 - TypeScript types inferred from those schemas. No hand-written
   duplicate types.
 - A `schemaVersion` field on every file.
+- The device class and OS enums, `DEVICE_CLASSES` and `OPERATING_SYSTEMS`.
+  An additive field with a zod default keeps `schemaVersion` unchanged
+  (ADR-0002).
 
 Rules:
 

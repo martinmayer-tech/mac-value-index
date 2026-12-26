@@ -113,6 +113,8 @@ describe('apple-uk-refurbished', () => {
       model: 'Mac mini',
       year: 2024,
       formFactor: 'desktop',
+      deviceClass: 'mac',
+      os: 'macos',
       chipFamily: 'M4 Pro',
       cpuCores: 12,
       gpuCores: 16,
@@ -321,6 +323,8 @@ describe('apple-uk-new', () => {
       model: 'Mac mini',
       year: 2026,
       formFactor: 'desktop',
+      deviceClass: 'mac',
+      os: 'macos',
       chipFamily: 'M5 Pro',
       cpuCores: 15,
       gpuCores: 16,
@@ -449,5 +453,51 @@ describe('adapter registry', () => {
       'macfinder',
     ]);
     expect(ADAPTERS.every(adapter => adapter.kind === 'structured')).toBe(true);
+  });
+});
+
+describe('req-002-adapters-set-device-fields: Apple adapters', () => {
+  it('AC-1 apple-uk-refurbished sets deviceClass mac and os macos on every listing', async () => {
+    const listings = await appleUkRefurbished.collect(
+      context({
+        [`${STORE}/refurbished/mac`]: {
+          body: await fixture('apple/refurbished-mac.html'),
+        },
+      }),
+    );
+    expect(listings.length).toBeGreaterThan(0);
+    for (const listing of listings) {
+      expect(listing).toMatchObject({deviceClass: 'mac', os: 'macos'});
+    }
+  });
+
+  it('AC-1 apple-uk-new sets deviceClass mac and os macos on every listing', async () => {
+    const family = `${STORE}/buy-mac/mac-mini`;
+    const m5pro = 'm5-pro-chip-15-core-cpu-16-core-gpu';
+    const m6 = 'm6-chip-12-core-cpu-12-core-gpu';
+    const listings = await appleUkNew.collect(
+      context({
+        [family]: {body: await fixture('apple/buy-mac-mini.html')},
+        [`${STORE}/product/MHQN4B/A`]: {
+          redirectTo: `${family}/${m5pro}-24gb-memory-512gb-storage`,
+        },
+        [`${STORE}/product/MHQK4B/A`]: {
+          redirectTo: `${family}/${m6}-16gb-memory-256gb-storage`,
+        },
+        [`${family}/${m5pro}-24gb-memory-512gb-storage`]: {
+          body: await fixture('apple/mac-mini-m5-pro-15-16-24gb-512gb.html'),
+        },
+        [`${family}/${m5pro}-48gb-memory-1tb-storage`]: {
+          body: await fixture('apple/mac-mini-m5-pro-15-16-48gb-1tb.html'),
+        },
+        [`${family}/${m6}-16gb-memory-256gb-storage`]: {
+          body: await fixture('apple/mac-mini-m6-12-12-16gb-256gb.html'),
+        },
+      }),
+    );
+    expect(listings.length).toBeGreaterThan(0);
+    for (const listing of listings) {
+      expect(listing).toMatchObject({deviceClass: 'mac', os: 'macos'});
+    }
   });
 });
