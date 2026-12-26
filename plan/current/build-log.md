@@ -37,3 +37,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 
 Blocked: no allowed host gives PC laptop listings within the north star Limits. Laptops Direct answers automated reads with a JavaScript bot check (2026-12-26T17:40:41Z)
+
+Decision: the human chose the eBay Browse API as the first PC laptop source. The agent reads the eBay API licence before any code (2026-12-26T19:59:38Z)
