@@ -35,3 +35,31 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Adoption mode: standard-iterative (signal: `plan/_archive/0000002-cross-platform-benchmarks-2026-12-26/`).
+
+Version: `0.3.0`. This run bumps to `0.4.0`.
+
+Backlog pickup: 0000009 left. `cheerio` has no new release.
+
+Baseline: reused the 15:18 clean-clone run on the same application code, `None.` recorded.
+
+P0 exchange (api): Q: Which GPU score feeds the GPU metric? / A: Geekbench 6 OpenCL for every class. Source: ADR-0007, north star Goal.
+
+P0 exchange (coverage): Q: Does any Mac listing lose its GPU score? / A: No. OpenCL covers the same 22 chips as Metal. Source: discovery.
+
+P0 exchange (profile key): Q: Does the profile key `metal` change? / A: No. A key rename needs human approval. The key now means the GPU share, and ADR-0010 records it. Source: CLAUDE.md Hard Limit 4.
+
+P0 exchange (chips refresh): Q: Which date does the chips refresh carry? / A: 2026-12-26, the true retrieval date. Every Mac figure is re-read that day. Source: north star Limit on sources and dates.
+
+P0 exchange (acceptance): Q: What proves the switch? / A: Every Mac chip with Metal also has OpenCL, results name `opencl`, and the site labels read OpenCL. Source: north star quality bar.
+
+Scope Lock (happy path): `pnpm backend chips` writes OpenCL scores, and `pnpm backend score` ranks Macs on OpenCL. [source: agent]
+
+Scope Lock (first-run path): An older results file without OpenCL still parses and renders with Metal labels. [source: agent]
+
+Scope Lock (error path): A chip without an OpenCL score drops out of rankings that weight the GPU, with the reason shown. [source: agent]
+
+Scope Lock (cross-session continuity): The site shows the GPU API that each snapshot used. [source: agent]
+
+Scope Lock complete. All four scenario paths captured.
