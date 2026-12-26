@@ -2,7 +2,7 @@
 
 **Feature:** cross-platform-benchmarks
 **Version:** 0.3.0
-**PR:** pending
+**PR:** [#17](https://github.com/martinmayer-tech/mac-value-index/pull/17)
 
 ## What changed
 
