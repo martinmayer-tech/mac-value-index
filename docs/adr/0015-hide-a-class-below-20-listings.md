@@ -1,7 +1,7 @@
 ---
 title: "ADR 0015: Hide a new device class below 20 ranked listings"
 summary: "The site drops a non-Mac class with fewer than 20 listings ranked under the default profile, keeps published ranks, and says so."
-status: "proposed"
+status: "accepted"
 component: "web"
 version: "0.1.0"
 ---
