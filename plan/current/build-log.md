@@ -148,12 +148,31 @@ Live run: `pnpm backend parts --date 2026-12-26` wrote 15 CPUs and 12 GPUs, 0 wi
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T15:03:42Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-26T15:04:53Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `71` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-corrections: 2 (RED commit rejected by lint-staged, unused url parameter) (2026-12-26T15:04:53Z)
+- Complete: P4 (2026-12-26T15:04:53Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `20` |
+| Total wall clock (s) | `1227` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `2` |
+| Phases skipped | `none` |
