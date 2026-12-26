@@ -1,5 +1,6 @@
 // Renders report.md from results.json only.
 
+import {GPU_BENCHMARK_LABELS} from '@mvi/contracts';
 import type {
   ProfileResult,
   RankedListing,
@@ -216,8 +217,9 @@ function methodologySection(results: Results): string {
     String(profile.weights.usableStorage),
   ]);
   const [first] = results.profiles;
+  const gpu = GPU_BENCHMARK_LABELS[results.gpuBenchmark];
   const lines = [
-    `- **Benchmarks**: Geekbench ${results.geekbenchVersion} single-core, multi-core and Metal scores. One Geekbench version is used throughout.`,
+    `- **Benchmarks**: Geekbench ${results.geekbenchVersion} single-core, multi-core and ${gpu} scores. One Geekbench version is used throughout.`,
     `- **Normalisation**: ${results.normalisation.description}`,
     '- **Capability score** (zero to 100): the sum of each normalised metric multiplied by its weight.',
     '- **Value score**: capability score divided by price, multiplied by 1,000 (capability per £1,000). This is the ranking key. Ties break on higher capability score, then lower price, then listing id.',
@@ -227,7 +229,7 @@ function methodologySection(results: Results): string {
     const {profile} = first;
     lines.push(
       `- **Model memory headroom**: RAM minus ${profile.reservations.memoryGb} GB. **Usable storage**: SSD minus ${profile.reservations.storageGb} GB. ${profile.reservations.assumption}`,
-      `- **GPU and bandwidth**: ${profile.gpuAndBandwidthSplit.metal}% normalised Metal score and ${profile.gpuAndBandwidthSplit.memoryBandwidth}% normalised memory bandwidth.`,
+      `- **GPU and bandwidth**: ${profile.gpuAndBandwidthSplit.metal}% normalised ${gpu} score and ${profile.gpuAndBandwidthSplit.memoryBandwidth}% normalised memory bandwidth.`,
       `- **Floors**: at least ${profile.floors.minRamGb} GB RAM and ${formatStorage(profile.floors.minSsdGb)} SSD. Listings below a floor are excluded.`,
       '- **Model classes** (largest model that fits at 4-bit quantisation):',
       ...profile.modelClasses.map(

@@ -120,15 +120,16 @@ export function classify(
       `${formatStorage(listing.ssdGb)} SSD is below the ${formatStorage(floors.minSsdGb)} floor.`,
     );
   }
-  const {singleCore, multiCore, metal} = chip.geekbench;
-  const metalNeeded = weights.gpuAndBandwidth > 0 && split.metal > 0;
+  // The GPU share reads OpenCL for every class (ADR-0010).
+  const {singleCore, multiCore, openCl} = chip.geekbench;
+  const gpuNeeded = weights.gpuAndBandwidth > 0 && split.metal > 0;
   const bandwidthNeeded =
     weights.gpuAndBandwidth > 0 && split.memoryBandwidth > 0;
   const singleNeeded = weights.singleCore > 0;
   const missing = [
     multiCore === null ? 'multi-core' : null,
     singleCore === null && singleNeeded ? 'single-core' : null,
-    metal === null && metalNeeded ? 'Metal' : null,
+    openCl === null && gpuNeeded ? 'OpenCL' : null,
   ].filter(name => name !== null);
   if (multiCore === null || missing.length > 0) {
     return excluded(
@@ -155,7 +156,7 @@ export function classify(
         priceGbp: listing.priceGbp,
         multiCore,
         singleCore: singleCore ?? 0,
-        metal: metal ?? 0,
+        gpu: openCl ?? 0,
         memoryBandwidthGbPerSec: bandwidth ?? 0,
         memoryHeadroomGb: memoryHeadroomGb(listing.ramGb, profile),
         usableStorageGb: usableStorageGb(listing.ssdGb, profile),
@@ -522,7 +523,7 @@ export function buildResults(
     schemaVersion: 1,
     snapshotDate: snapshot.snapshotDate,
     geekbenchVersion: chipsFile.geekbenchVersion,
-    gpuBenchmark: 'metal',
+    gpuBenchmark: 'opencl',
     defaultProfileId: defaultProfile.id,
     normalisation: {
       method: 'divide-by-snapshot-best',

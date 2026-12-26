@@ -79,7 +79,7 @@ describe('buildResults', () => {
       {
         listingId: IDS.studioUltra,
         reason: 'missing-benchmark',
-        detail: 'No verified Geekbench Metal score for m5-ultra-30c-64g.',
+        detail: 'No verified Geekbench OpenCL score for m5-ultra-30c-64g.',
       },
       {
         listingId: IDS.imacNoBandwidth,
@@ -347,7 +347,7 @@ describe('classify', () => {
       exclusion: {
         reason: 'missing-benchmark',
         detail:
-          'No verified Geekbench multi-core, single-core, Metal score for m4-pro-12c-16g.',
+          'No verified Geekbench multi-core, single-core, OpenCL score for m4-pro-12c-16g.',
       },
     });
   });

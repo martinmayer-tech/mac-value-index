@@ -280,7 +280,7 @@ export function rankedFigures(
         priceGbp: row.priceGbp,
         multiCore: row.multiCore,
         singleCore: row.singleCore,
-        metal: row.metal,
+        gpu: row.metal,
         memoryBandwidthGbPerSec: row.memoryBandwidthGbPerSec,
         memoryHeadroomGb: base.memoryHeadroomGb,
         usableStorageGb: base.usableStorageGb,
