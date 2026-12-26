@@ -94,3 +94,10 @@ Scope Lock complete. All four scenario paths captured.
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- In progress: REQ-001 test-writer (2026-12-26T16:12:19Z)
+- RED: REQ-001 (2026-12-26T16:12:19Z): not run on its own. lint-staged needs tests and code in one commit
+- GREEN: REQ-001 (2026-12-26T16:12:19Z)
+- Done: REQ-001 (code, primary, low, 2026-12-26T16:12:19Z): nullable `chipId`, optional `cpuId` and `gpuId`, `hardwareIssues`, result `parts` and `pcParts`
+
+Tests run: REQ-001: pc-hardware-fields and contracts 65 passed (2026-12-26T16:12:19Z)

@@ -35,8 +35,12 @@ export const listingSchema = z.strictObject({
   deviceClass: deviceClassSchema.default('mac'),
   /** Operating system, defaulting to macos for older listings (ADR-0002). */
   os: osSchema.default('macos'),
-  /** Id of a chip variant in chips.json. */
-  chipId: slugSchema,
+  /** Id of a chip variant in chips.json. Null for a PC (ADR-0013). */
+  chipId: slugSchema.nullable(),
+  /** Id of a CPU in pc-parts.json. Absent for a Mac (ADR-0013). */
+  cpuId: slugSchema.optional(),
+  /** Id of a GPU in pc-parts.json. Absent for a Mac (ADR-0013). */
+  gpuId: slugSchema.optional(),
   ramGb: positiveIntSchema,
   ssdGb: positiveIntSchema,
   condition: conditionSchema,
@@ -54,6 +58,46 @@ export const listingSchema = z.strictObject({
   note: z.string().nullable(),
 });
 export type Listing = z.infer<typeof listingSchema>;
+
+type Hardware = Pick<Listing, 'deviceClass' | 'chipId' | 'cpuId' | 'gpuId'>;
+
+/**
+ * The hardware rule (ADR-0013): a Mac names a chip and no parts, and any
+ * other class names a CPU and a GPU and no chip. Returns one message per
+ * break, or none.
+ */
+export function hardwareIssues(listing: Hardware): readonly string[] {
+  const hasParts = listing.cpuId !== undefined || listing.gpuId !== undefined;
+  if (listing.deviceClass === 'mac') {
+    return [
+      listing.chipId === null ? 'a mac listing needs a chipId' : null,
+      hasParts ? 'a mac listing takes no cpuId or gpuId' : null,
+    ].filter(issue => issue !== null);
+  }
+  return [
+    listing.chipId === null
+      ? null
+      : `a ${listing.deviceClass} listing takes no chipId`,
+    listing.cpuId === undefined
+      ? `a ${listing.deviceClass} listing needs a cpuId`
+      : null,
+    listing.gpuId === undefined
+      ? `a ${listing.deviceClass} listing needs a gpuId`
+      : null,
+  ].filter(issue => issue !== null);
+}
+
+/** Adds one issue per hardware rule break, at the listing's path. */
+export function checkHardware(
+  listings: readonly Hardware[],
+  context: z.RefinementCtx,
+): void {
+  for (const [index, listing] of listings.entries()) {
+    for (const message of hardwareIssues(listing)) {
+      context.addIssue({code: 'custom', path: ['listings', index], message});
+    }
+  }
+}
 
 export const SOURCE_STATUSES = ['ok', 'failed', 'skipped'] as const;
 export const sourceStatusValueSchema = z.enum(SOURCE_STATUSES);
@@ -79,6 +123,7 @@ export const listingSnapshotSchema = z
     listings: z.array(listingSchema),
   })
   .superRefine((snapshot, context) => {
+    checkHardware(snapshot.listings, context);
     const ids = snapshot.listings.map(listing => listing.id);
     for (const id of findDuplicates(ids)) {
       context.addIssue({

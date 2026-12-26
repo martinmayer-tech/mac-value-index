@@ -71,6 +71,27 @@ export function sampleListing(overrides: Partial<Listing> = {}): Listing {
   };
 }
 
+/** A PC laptop that names parts in pc-parts.json (ADR-0013). */
+export function samplePcListing(overrides: Partial<Listing> = {}): Listing {
+  return sampleListing({
+    id: 'fedcba9876543210',
+    title: 'Example 14 laptop, Intel Core Ultra 7 155H, 32GB RAM, 1TB SSD',
+    model: 'Example 14',
+    formFactor: 'laptop',
+    deviceClass: 'laptop-pc',
+    os: 'windows',
+    chipId: null,
+    cpuId: 'intel-core-ultra-7-155h',
+    gpuId: 'intel-arc-8-cores-igpu',
+    ramGb: 32,
+    ssdGb: 1000,
+    priceGbp: 999,
+    rrpGbp: null,
+    seller: 'Example Store',
+    ...overrides,
+  });
+}
+
 export function sampleSourceStatus(
   overrides: Partial<SourceStatus> = {},
 ): SourceStatus {
