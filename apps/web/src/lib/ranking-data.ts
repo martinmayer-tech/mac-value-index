@@ -3,9 +3,11 @@
 // The raw metric inputs are included so that the island can re-rank with
 // a reader's own weights, using the shared @mvi/scoring code.
 
-import type {Condition, FormFactor, MetricKey, Results} from '@mvi/contracts';
+import type {Condition, FormFactor, MetricKey} from '@mvi/contracts';
 import {GPU_BENCHMARK_LABELS} from '@mvi/contracts';
 import {METRIC_KEYS} from '@mvi/contracts/constants';
+
+import type {SiteResults} from './load-results.js';
 
 /** One listing's pre-calculated figures under one profile. */
 export interface ProfileFigures {
@@ -88,7 +90,7 @@ function trim(value: number): number {
 }
 
 /** Builds the island payload: listings ranked under at least one profile. */
-export function buildRankingData(results: Results): RankingData {
+export function buildRankingData(results: SiteResults): RankingData {
   const figures = new Map<string, Record<string, ProfileFigures>>();
   for (const result of results.profiles) {
     for (const entry of result.ranking) {

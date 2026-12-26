@@ -1,13 +1,12 @@
 ---
 // A plain HTML form that opens Find a Mac with the chosen filters. It
 // works without JavaScript: the browser builds the query string.
-import type {Results} from '@mvi/contracts';
-
 import {formatStorage} from '../lib/format.js';
+import type {SiteResults} from '../lib/load-results.js';
 import {withBase} from '../lib/paths.js';
 
 interface Props {
-  results: Results;
+  results: SiteResults;
 }
 
 const {results} = Astro.props;

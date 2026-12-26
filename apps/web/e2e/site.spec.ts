@@ -304,7 +304,7 @@ test.describe('Find a Mac', () => {
       expect(
         classes.indexOf(entry?.derived.modelClass ?? ''),
       ).toBeGreaterThanOrEqual(classes.indexOf('32B'));
-      expect(listing(id).chip.multiCore ?? 0).toBeGreaterThanOrEqual(20000);
+      expect(listing(id).chip?.multiCore ?? 0).toBeGreaterThanOrEqual(20000);
     }
     await expect(page).toHaveURL(/cls=32B&mc=20000/);
   });

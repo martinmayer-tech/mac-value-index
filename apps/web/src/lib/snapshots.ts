@@ -1,8 +1,10 @@
 // Access to the validated snapshots from pages and components.
 
-import type {ProfileResult, ResultListing, Results} from '@mvi/contracts';
+import type {ProfileResult} from '@mvi/contracts';
 import {getCollection} from 'astro:content';
 import type {CollectionEntry} from 'astro:content';
+
+import type {SiteListing, SiteResults} from './load-results.js';
 
 export type SnapshotEntry = CollectionEntry<'snapshots'>;
 
@@ -22,7 +24,7 @@ export async function getLatestSnapshot(): Promise<SnapshotEntry> {
 }
 
 /** The default profile's results. */
-export function defaultProfileResult(results: Results): ProfileResult {
+export function defaultProfileResult(results: SiteResults): ProfileResult {
   const result = results.profiles.find(
     candidate => candidate.profile.id === results.defaultProfileId,
   );
@@ -34,13 +36,13 @@ export function defaultProfileResult(results: Results): ProfileResult {
 
 /** Listings by id. */
 export function listingLookup(
-  results: Results,
-): ReadonlyMap<string, ResultListing> {
+  results: SiteResults,
+): ReadonlyMap<string, SiteListing> {
   return new Map(results.listings.map(listing => [listing.id, listing]));
 }
 
 /** Short configuration name, for example "Mac mini M4 Pro 48GB 1TB". */
-export function listingName(listing: ResultListing): string {
+export function listingName(listing: SiteListing): string {
   const storage =
     listing.ssdGb >= 1000 && listing.ssdGb % 1000 === 0
       ? `${listing.ssdGb / 1000}TB`
