@@ -87,9 +87,9 @@ Scope Lock complete. All four scenario paths captured.
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T14:48:22Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-26T14:58:42Z` |
+| Wall clock | `10` |
+| Wall clock (s) | `620` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -121,3 +121,19 @@ Tests run: REQ-003: apps/backend/ 174 passed (2026-12-26T14:56:36Z)
 Live run: `pnpm backend parts --date 2026-12-26` wrote 15 CPUs and 12 GPUs, 0 without a Geekbench 6 score, in 28 requests. `pnpm backend validate` passed 18 files (2026-12-26T14:57:49Z).
 - In progress: U4 living docs (2026-12-26T14:57:59Z)
 - Done: U4 living docs (docs, primary, low, 2026-12-26T14:58:35Z): data contract, backend guide, source proposal, both manifests. M-002 status corrected to applied.
+- Complete: P2 (2026-12-26T14:58:42Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-26T14:58:42Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
