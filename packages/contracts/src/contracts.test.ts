@@ -55,7 +55,7 @@ describe('chips.json', () => {
 
   it('allows null benchmark scores', () => {
     const chip = sampleChip({
-      geekbench: {singleCore: null, multiCore: null, metal: null},
+      geekbench: {singleCore: null, multiCore: null, metal: null, openCl: null},
       memoryBandwidthGbPerSec: null,
     });
     expect(chipsFileSchema.safeParse(sampleChipsFile([chip])).success).toBe(

@@ -222,6 +222,7 @@ export function buildChips(
         singleCore: scored?.singleCore ?? null,
         multiCore: scored?.multiCore ?? null,
         metal,
+        openCl: null,
       },
       memoryBandwidthGbPerSec: bandwidth,
       maxMemoryGb: maxMemory > 0 ? maxMemory : null,

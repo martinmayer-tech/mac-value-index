@@ -24,6 +24,8 @@ export const geekbenchScoresSchema = z.strictObject({
   singleCore: positiveIntSchema.nullable(),
   multiCore: positiveIntSchema.nullable(),
   metal: positiveIntSchema.nullable(),
+  /** Geekbench 6 GPU OpenCL average. Older files have none (ADR-0010). */
+  openCl: positiveIntSchema.nullable().default(null),
 });
 export type GeekbenchScores = z.infer<typeof geekbenchScoresSchema>;
 

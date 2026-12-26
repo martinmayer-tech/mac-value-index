@@ -339,7 +339,7 @@ describe('classify', () => {
 
   it('names every missing benchmark', () => {
     const blank = sampleChip({
-      geekbench: {singleCore: null, multiCore: null, metal: null},
+      geekbench: {singleCore: null, multiCore: null, metal: null, openCl: null},
     });
     const outcome = classify(sampleListing(), blank, profile);
     expect(outcome).toMatchObject({
@@ -363,7 +363,12 @@ describe('classify', () => {
       },
     });
     const sparse = sampleChip({
-      geekbench: {singleCore: null, multiCore: 20000, metal: null},
+      geekbench: {
+        singleCore: null,
+        multiCore: 20000,
+        metal: null,
+        openCl: null,
+      },
       memoryBandwidthGbPerSec: null,
     });
     expect(classify(sampleListing(), sparse, noGpu).kind).toBe('eligible');

@@ -78,6 +78,7 @@ function toListingChip(chip: ChipVariant): ListingChip {
     singleCore: chip.geekbench.singleCore,
     multiCore: chip.geekbench.multiCore,
     metal: chip.geekbench.metal,
+    openCl: chip.geekbench.openCl,
     memoryBandwidthGbPerSec: chip.memoryBandwidthGbPerSec,
     maxMemoryGb: chip.maxMemoryGb,
   };
@@ -521,6 +522,7 @@ export function buildResults(
     schemaVersion: 1,
     snapshotDate: snapshot.snapshotDate,
     geekbenchVersion: chipsFile.geekbenchVersion,
+    gpuBenchmark: 'metal',
     defaultProfileId: defaultProfile.id,
     normalisation: {
       method: 'divide-by-snapshot-best',

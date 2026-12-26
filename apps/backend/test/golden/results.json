@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "snapshotDate": "2026-01-05",
   "geekbenchVersion": "6",
+  "gpuBenchmark": "metal",
   "defaultProfileId": "secondary-dev-llm",
   "normalisation": {
     "method": "divide-by-snapshot-best",
@@ -41,6 +42,7 @@
         "singleCore": 3800,
         "multiCore": 20000,
         "metal": 100000,
+        "openCl": 60000,
         "memoryBandwidthGbPerSec": 273,
         "maxMemoryGb": 64
       },
@@ -79,6 +81,7 @@
         "singleCore": 3800,
         "multiCore": 20000,
         "metal": 100000,
+        "openCl": 60000,
         "memoryBandwidthGbPerSec": 273,
         "maxMemoryGb": 64
       },
@@ -117,6 +120,7 @@
         "singleCore": 3747,
         "multiCore": 14978,
         "metal": 56075,
+        "openCl": null,
         "memoryBandwidthGbPerSec": 120,
         "maxMemoryGb": 32
       },
@@ -155,6 +159,7 @@
         "singleCore": 3747,
         "multiCore": 14978,
         "metal": 56075,
+        "openCl": null,
         "memoryBandwidthGbPerSec": 120,
         "maxMemoryGb": 32
       },
@@ -193,6 +198,7 @@
         "singleCore": 3747,
         "multiCore": 14978,
         "metal": 56075,
+        "openCl": null,
         "memoryBandwidthGbPerSec": 120,
         "maxMemoryGb": 32
       },
@@ -231,6 +237,7 @@
         "singleCore": 3880,
         "multiCore": 25760,
         "metal": 179746,
+        "openCl": null,
         "memoryBandwidthGbPerSec": 546,
         "maxMemoryGb": 128
       },
@@ -269,6 +276,7 @@
         "singleCore": 4318,
         "multiCore": 37777,
         "metal": null,
+        "openCl": null,
         "memoryBandwidthGbPerSec": 1200,
         "maxMemoryGb": null
       },
@@ -307,6 +315,7 @@
         "singleCore": 4561,
         "multiCore": 18758,
         "metal": 60000,
+        "openCl": null,
         "memoryBandwidthGbPerSec": null,
         "maxMemoryGb": 24
       },
@@ -345,6 +354,7 @@
         "singleCore": 3800,
         "multiCore": 20000,
         "metal": 100000,
+        "openCl": 60000,
         "memoryBandwidthGbPerSec": 273,
         "maxMemoryGb": 64
       },
@@ -1761,7 +1771,8 @@
       "geekbench": {
         "singleCore": 3747,
         "multiCore": 14978,
-        "metal": 56075
+        "metal": 56075,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 120,
       "maxMemoryGb": 32,
@@ -1789,7 +1800,8 @@
       "geekbench": {
         "singleCore": 3880,
         "multiCore": 25760,
-        "metal": 179746
+        "metal": 179746,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 546,
       "maxMemoryGb": 128,
@@ -1817,7 +1829,8 @@
       "geekbench": {
         "singleCore": 3800,
         "multiCore": 20000,
-        "metal": 100000
+        "metal": 100000,
+        "openCl": 60000
       },
       "memoryBandwidthGbPerSec": 273,
       "maxMemoryGb": 64,
@@ -1845,7 +1858,8 @@
       "geekbench": {
         "singleCore": 4318,
         "multiCore": 37777,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 1200,
       "maxMemoryGb": null,
@@ -1873,7 +1887,8 @@
       "geekbench": {
         "singleCore": 4561,
         "multiCore": 18758,
-        "metal": 60000
+        "metal": 60000,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": null,
       "maxMemoryGb": 24,

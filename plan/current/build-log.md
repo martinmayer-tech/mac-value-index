@@ -96,3 +96,10 @@ Scope Lock complete. All four scenario paths captured.
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- In progress: REQ-001 test-writer (2026-12-26T15:31:11Z)
+- RED: REQ-001 (2026-12-26T15:31:11Z): new tests failed on the missing fields and defaults
+- GREEN: REQ-001 (2026-12-26T15:31:11Z)
+- Done: REQ-001 (code, primary, low, 2026-12-26T15:31:11Z): fields, defaults, and `openCl: null` placeholders. Results gain additive fields only
+- Note: the file-reading test sits in `apps/backend/src/io/`, because the contracts package has no Node types (2026-12-26T15:31:11Z)
+Tests run: REQ-001: full suite 291 passed (2026-12-26T15:31:11Z)
