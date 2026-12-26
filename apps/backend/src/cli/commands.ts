@@ -19,6 +19,7 @@ import {
   listSnapshotDates,
   readChips,
   readMetalScores,
+  readPcParts,
   readPcPartsWanted,
   readProfiles,
   readResults,
@@ -310,6 +311,7 @@ async function scoreStage(
     await readSnapshot(repository, date),
     await readChips(repository),
     await readProfiles(repository),
+    await readPcParts(repository),
   );
   const file = await writeResults(repository, results);
   await writeIndex(repository);

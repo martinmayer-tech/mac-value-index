@@ -12,6 +12,7 @@ import {describe, expect, it} from 'vitest';
 import {
   buildResults,
   classify,
+  chipHardware,
   compareNewWithRefurbished,
   must,
   pickPriceBands,
@@ -334,14 +335,16 @@ describe('classify', () => {
   const profile = sampleProfile();
 
   it('accepts a listing with every metric', () => {
-    expect(classify(sampleListing(), chip, profile).kind).toBe('eligible');
+    expect(classify(sampleListing(), chipHardware(chip), profile).kind).toBe(
+      'eligible',
+    );
   });
 
   it('names every missing benchmark', () => {
     const blank = sampleChip({
       geekbench: {singleCore: null, multiCore: null, metal: null, openCl: null},
     });
-    const outcome = classify(sampleListing(), blank, profile);
+    const outcome = classify(sampleListing(), chipHardware(blank), profile);
     expect(outcome).toMatchObject({
       kind: 'excluded',
       exclusion: {
@@ -371,14 +374,16 @@ describe('classify', () => {
       },
       memoryBandwidthGbPerSec: null,
     });
-    expect(classify(sampleListing(), sparse, noGpu).kind).toBe('eligible');
+    expect(classify(sampleListing(), chipHardware(sparse), noGpu).kind).toBe(
+      'eligible',
+    );
     const metalOnly = sampleProfile({
       gpuAndBandwidthSplit: {metal: 100, memoryBandwidth: 0},
     });
     expect(
       classify(
         sampleListing(),
-        sampleChip({memoryBandwidthGbPerSec: null}),
+        chipHardware(sampleChip({memoryBandwidthGbPerSec: null})),
         metalOnly,
       ).kind,
     ).toBe('eligible');
@@ -429,7 +434,11 @@ describe('helpers', () => {
   });
 
   it('compares only configurations that are also sold new', () => {
-    const chips = new Map(CHIPS.map(chip => [chip.id, chip]));
+    const chips = {
+      chips: new Map(CHIPS.map(chip => [chip.id, chip])),
+      cpus: new Map(),
+      gpus: new Map(),
+    };
     expect(
       compareNewWithRefurbished(
         [

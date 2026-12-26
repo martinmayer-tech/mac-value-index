@@ -108,3 +108,10 @@ Tests run: REQ-001: pc-hardware-fields and contracts 65 passed (2026-12-26T16:12
 - Done: REQ-002 (code, primary, low, 2026-12-26T16:13:04Z): a null bandwidth gives the GPU-only share. A property test pins the split formula for inputs with bandwidth
 
 Tests run: REQ-002: packages/scoring 20 passed (2026-12-26T16:13:04Z)
+
+- In progress: REQ-003 test-writer (2026-12-26T16:17:37Z)
+- RED: REQ-003 (2026-12-26T16:17:37Z): not run on its own. Tests and code landed in one step
+- GREEN: REQ-003 (2026-12-26T16:17:37Z)
+- Done: REQ-003 (code, primary, medium, 2026-12-26T16:17:37Z): neutral `Hardware` per listing, PC parts from `data/pc-parts.json`, PC names in summaries, the report, and the CSV, and part checks in `validate`. `results/2026-12-06/` has no diff
+
+Tests run: REQ-003: apps/backend and packages 277 passed (2026-12-26T16:17:37Z)

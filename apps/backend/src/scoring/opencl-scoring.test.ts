@@ -12,7 +12,7 @@ import {describe, expect, it} from 'vitest';
 import {renderCsv} from '../report/csv.js';
 import {renderReport} from '../report/markdown.js';
 
-import {buildResults, classify} from './build-results.js';
+import {buildResults, chipHardware, classify} from './build-results.js';
 
 const LOW = sampleChip({
   id: 'm4-pro-12c-16g',
@@ -43,7 +43,7 @@ describe('req-003-opencl-scoring: GPU share on OpenCL', () => {
       gpuOf('aaaaaaaaaaaaaaaa') ?? Infinity,
     );
     expect(results.gpuBenchmark).toBe('opencl');
-    expect(results.listings.map(listing => listing.chip.openCl)).toEqual([
+    expect(results.listings.map(listing => listing.chip?.openCl)).toEqual([
       40000, 60000,
     ]);
   });
@@ -57,15 +57,15 @@ describe('req-003-opencl-scoring: GPU share on OpenCL', () => {
         openCl: null,
       },
     });
-    expect(classify(sampleListing(), metalOnly, sampleProfile())).toMatchObject(
-      {
-        kind: 'excluded',
-        exclusion: {
-          reason: 'missing-benchmark',
-          detail: 'No verified Geekbench OpenCL score for m4-pro-12c-16g.',
-        },
+    expect(
+      classify(sampleListing(), chipHardware(metalOnly), sampleProfile()),
+    ).toMatchObject({
+      kind: 'excluded',
+      exclusion: {
+        reason: 'missing-benchmark',
+        detail: 'No verified Geekbench OpenCL score for m4-pro-12c-16g.',
       },
-    );
+    });
   });
 
   it('AC-3: names OpenCL in report.md and adds the CSV column', () => {

@@ -58,9 +58,11 @@ export async function validateRepository(
   if (await exists(repository.pcPartsWantedFile)) {
     await attempt(() => readPcPartsWanted(repository));
   }
-  if (await exists(repository.pcPartsFile)) {
-    await attempt(() => readPcParts(repository));
-  }
+  const pcParts = (await exists(repository.pcPartsFile))
+    ? await attempt(() => readPcParts(repository))
+    : null;
+  const cpuIds = new Set(pcParts?.cpus.map(cpu => cpu.id) ?? []);
+  const gpuIds = new Set(pcParts?.gpus.map(gpu => gpu.id) ?? []);
 
   const profiles = await attempt(() => readProfiles(repository));
   if (profiles !== null) {
@@ -78,6 +80,22 @@ export async function validateRepository(
       continue;
     }
     for (const listing of snapshot.listings) {
+      if (listing.chipId === null) {
+        const unknown = [
+          cpuIds.has(listing.cpuId ?? '')
+            ? null
+            : `cpu "${listing.cpuId ?? ''}"`,
+          gpuIds.has(listing.gpuId ?? '')
+            ? null
+            : `gpu "${listing.gpuId ?? ''}"`,
+        ].filter(part => part !== null);
+        if (unknown.length > 0) {
+          errors.push(
+            `data/listings/${date}.json: listing ${listing.id} names a part that is not in pc-parts.json (${unknown.join(', ')}).`,
+          );
+        }
+        continue;
+      }
       if (!chipIds.has(listing.chipId)) {
         errors.push(
           `data/listings/${date}.json: listing ${listing.id} is not mapped to a chip in chips.json ("${listing.chipId}").`,
