@@ -1,7 +1,7 @@
 ---
 title: "ADR 0008: Backend owns the PC parts table, humans own the wanted list"
 summary: "The backend writes data/pc-parts.json. Humans and the agent edit data/pc-parts-wanted.yaml, which names the Notebookcheck pages to read."
-status: "proposed"
+status: "accepted"
 component: "backend"
 version: "0.1.0"
 ---

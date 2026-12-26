@@ -1,7 +1,7 @@
 ---
 title: "ADR 0007: Notebookcheck Geekbench 6 scores, with OpenCL for GPUs"
 summary: "PC CPU and GPU scores come from Notebookcheck's Geekbench 6 averages. GPU compute uses OpenCL, the one API that Notebookcheck publishes for Apple and PC GPUs."
-status: "proposed"
+status: "accepted"
 component: "backend"
 version: "0.1.0"
 ---
