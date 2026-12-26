@@ -79,11 +79,13 @@ function Detail({
   figures,
   weights,
   base,
+  gpuLabel,
 }: {
   readonly row: RankingRow;
   readonly figures: RankedFigures;
   readonly weights: readonly number[];
   readonly base: RankingRow['figures'][string] | undefined;
+  readonly gpuLabel: string;
 }): JSX.Element {
   const money = (value: number): string =>
     formatGbp(Math.round(value * 100) / 100);
@@ -114,9 +116,11 @@ function Detail({
               ? 'Not verified'
               : formatNumber(row.singleCore)}
           </dd>
-          <dt>Geekbench 6 Metal</dt>
+          <dt>Geekbench 6 {gpuLabel}</dt>
           <dd>
-            {row.metal === null ? 'Not verified' : formatNumber(row.metal)}
+            {row.gpuScore === null
+              ? 'Not verified'
+              : formatNumber(row.gpuScore)}
           </dd>
           <dt>Memory bandwidth</dt>
           <dd>
@@ -289,7 +293,7 @@ export function FindMac({data}: Props): JSX.Element {
       state.minSsdGb,
       state.chipFamily,
       state.minMultiCore,
-      state.minMetal,
+      state.minGpu,
       state.minYear,
     ].filter(value => value !== null).length +
     (state.conditions.length > 0 ? 1 : 0) +
@@ -505,16 +509,18 @@ export function FindMac({data}: Props): JSX.Element {
               />
             </div>
             <div class="field">
-              <label htmlFor="find-gpu">Minimum GPU (Metal) score</label>
+              <label htmlFor="find-gpu">
+                Minimum GPU ({data.gpuLabel}) score
+              </label>
               <input
                 id="find-gpu"
                 type="number"
                 min="0"
                 step="10000"
                 inputMode="numeric"
-                value={state.minMetal === null ? '' : String(state.minMetal)}
+                value={state.minGpu === null ? '' : String(state.minGpu)}
                 onInput={event => {
-                  update({minMetal: numberOrNull(event.currentTarget.value)});
+                  update({minGpu: numberOrNull(event.currentTarget.value)});
                 }}
               />
             </div>
@@ -785,6 +791,7 @@ export function FindMac({data}: Props): JSX.Element {
                         figures={figures}
                         weights={weights}
                         base={base}
+                        gpuLabel={data.gpuLabel}
                       />
                     </td>
                   </tr>

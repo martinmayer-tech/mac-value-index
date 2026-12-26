@@ -116,3 +116,9 @@ Tests run: REQ-002: full suite passed (2026-12-26T15:35:47Z)
 - GREEN: REQ-003 (2026-12-26T15:38:55Z)
 - Done: REQ-003 (code, primary, low, 2026-12-26T15:38:55Z): `gpu` input, OpenCL in classify, report, and CSV. Regenerated 2026-12-06 results and golden files. Each profile keeps 228 ranked, its winner, and its top-10 set. Rank changes: 71 secondary-dev-llm, 23 cpu-heavy, 116 memory-heavy
 Tests run: REQ-003: full suite 299 passed (2026-12-26T15:38:55Z)
+
+- In progress: REQ-004 test-writer (2026-12-26T15:40:54Z)
+- RED: REQ-004 (2026-12-26T15:40:54Z): not run on its own. Tests and code landed in one step
+- GREEN: REQ-004 (2026-12-26T15:40:54Z)
+- Done: REQ-004 (code, primary, low, 2026-12-26T15:40:54Z): `gpuScore` and `gpuLabel` follow `gpuBenchmark`. The real build says OpenCL on find, methodology, and sources. The 2026-11-14 report keeps Metal
+Tests run: REQ-004: apps/web/ 41 passed (2026-12-26T15:40:54Z)

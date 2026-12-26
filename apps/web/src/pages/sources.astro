@@ -1,4 +1,6 @@
 ---
+import {GPU_BENCHMARK_LABELS} from '@mvi/contracts';
+
 import Base from '../layouts/Base.astro';
 import {conditionLabel, formatNumber} from '../lib/format.js';
 import {withBase} from '../lib/paths.js';
@@ -12,6 +14,7 @@ import {
 const snapshot = await getLatestSnapshot();
 const {results, date} = snapshot.data;
 const result = defaultProfileResult(results);
+const gpuLabel = GPU_BENCHMARK_LABELS[results.gpuBenchmark];
 const listings = listingLookup(results);
 const statusLabels = {ok: 'OK', failed: 'Failed', skipped: 'Skipped'};
 const collectedLabels = {
@@ -96,7 +99,7 @@ const score = (value: number | null) =>
               Multi-core
             </th>
             <th scope="col" class="num">
-              Metal
+              {gpuLabel}
             </th>
             <th scope="col" class="num">
               Bandwidth (GB/s)
@@ -115,7 +118,13 @@ const score = (value: number | null) =>
               </th>
               <td class="num">{score(chip.geekbench.singleCore)}</td>
               <td class="num">{score(chip.geekbench.multiCore)}</td>
-              <td class="num">{score(chip.geekbench.metal)}</td>
+              <td class="num">
+                {score(
+                  results.gpuBenchmark === 'opencl'
+                    ? chip.geekbench.openCl
+                    : chip.geekbench.metal,
+                )}
+              </td>
               <td class="num">{score(chip.memoryBandwidthGbPerSec)}</td>
               <td>{collectedLabels[chip.collectedBy]}</td>
               <td>{chip.retrievedDate}</td>

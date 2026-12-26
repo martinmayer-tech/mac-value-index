@@ -55,7 +55,7 @@ export interface ViewState {
   /** Smallest acceptable local-LLM model class, for example "32B". */
   readonly minModelClass: string | null;
   readonly minMultiCore: number | null;
-  readonly minMetal: number | null;
+  readonly minGpu: number | null;
   readonly minYear: number | null;
   readonly sort: SortKey;
   readonly direction: SortDirection;
@@ -91,7 +91,7 @@ export function defaultViewState(data: RankingData): ViewState {
     maxPriceGbp: null,
     minModelClass: null,
     minMultiCore: null,
-    minMetal: null,
+    minGpu: null,
     minYear: null,
     sort: 'rank',
     direction: 'asc',
@@ -190,7 +190,7 @@ export function decodeViewState(query: string, data: RankingData): ViewState {
         ? modelClass
         : null,
     minMultiCore: positiveNumber(params.get('mc')),
-    minMetal: positiveNumber(params.get('gpu')),
+    minGpu: positiveNumber(params.get('gpu')),
     minYear: positiveNumber(params.get('year')),
     sort: sortKey,
     direction:
@@ -229,7 +229,7 @@ export function encodeViewState(state: ViewState, data: RankingData): string {
     ['price', state.maxPriceGbp],
     ['cls', state.minModelClass],
     ['mc', state.minMultiCore],
-    ['gpu', state.minMetal],
+    ['gpu', state.minGpu],
     ['year', state.minYear],
   ];
   for (const [key, value] of optional) {
@@ -272,7 +272,7 @@ export function rankedFigures(
       base !== undefined &&
       row.multiCore !== null &&
       row.singleCore !== null &&
-      row.metal !== null &&
+      row.gpuScore !== null &&
       row.memoryBandwidthGbPerSec !== null
     ) {
       inputs.push({
@@ -280,7 +280,7 @@ export function rankedFigures(
         priceGbp: row.priceGbp,
         multiCore: row.multiCore,
         singleCore: row.singleCore,
-        gpu: row.metal,
+        gpu: row.gpuScore,
         memoryBandwidthGbPerSec: row.memoryBandwidthGbPerSec,
         memoryHeadroomGb: base.memoryHeadroomGb,
         usableStorageGb: base.usableStorageGb,
@@ -378,7 +378,7 @@ export function filterRows(
           minClass) &&
       (state.minMultiCore === null ||
         (row.multiCore ?? 0) >= state.minMultiCore) &&
-      (state.minMetal === null || (row.metal ?? 0) >= state.minMetal) &&
+      (state.minGpu === null || (row.gpuScore ?? 0) >= state.minGpu) &&
       (state.minYear === null || (row.year ?? 0) >= state.minYear),
   );
 }

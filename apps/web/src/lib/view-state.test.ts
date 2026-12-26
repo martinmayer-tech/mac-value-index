@@ -56,7 +56,10 @@ describe('buildRankingData', () => {
     expect(top).toMatchObject({
       year: listing?.year,
       singleCore: listing?.chip.singleCore,
-      metal: listing?.chip.metal,
+      gpuScore:
+        results.gpuBenchmark === 'opencl'
+          ? listing?.chip.openCl
+          : listing?.chip.metal,
       memoryBandwidthGbPerSec: listing?.chip.memoryBandwidthGbPerSec,
     });
     expect(Object.keys(METRIC_LABELS)).toHaveLength(5);
@@ -192,13 +195,13 @@ describe('filters', () => {
   it('filters by benchmark scores and release year', () => {
     const fast = view({
       minMultiCore: 20000,
-      minMetal: 90000,
+      minGpu: 90000,
       minYear: 2024,
     }).rows;
     expect(fast.length).toBeGreaterThan(0);
     for (const match of fast) {
       expect(match.multiCore).toBeGreaterThanOrEqual(20000);
-      expect(match.metal).toBeGreaterThanOrEqual(90000);
+      expect(match.gpuScore).toBeGreaterThanOrEqual(90000);
       expect(match.year).toBeGreaterThanOrEqual(2024);
     }
     expect(view({minMultiCore: 999_999}).rows).toEqual([]);
@@ -309,7 +312,7 @@ describe('URL query string', () => {
       maxPriceGbp: 2500,
       minModelClass: '14B',
       minMultiCore: 15000,
-      minMetal: 80000,
+      minGpu: 80000,
       minYear: 2025,
       sort: 'price',
       direction: 'desc',
@@ -344,5 +347,32 @@ describe('URL query string', () => {
       sort: 'value',
       direction: 'desc',
     });
+  });
+});
+
+describe('req-004-site-gpu-labels: GPU API on the site', () => {
+  it('AC-2: keeps Metal figures and labels for an older snapshot', async () => {
+    const results = await fixtureResults();
+    expect(results.gpuBenchmark).toBe('metal');
+    const older = buildRankingData(results);
+    expect(older.gpuLabel).toBe('Metal');
+    const listing = results.listings.find(
+      item => item.id === older.rows[0]?.id,
+    );
+    expect(older.rows[0]?.gpuScore).toBe(listing?.chip.metal);
+  });
+
+  it('AC-1: takes OpenCL figures and labels for an OpenCL snapshot', async () => {
+    const results = await fixtureResults();
+    const opencl = buildRankingData({
+      ...results,
+      gpuBenchmark: 'opencl',
+      listings: results.listings.map(listing => ({
+        ...listing,
+        chip: {...listing.chip, openCl: 12345},
+      })),
+    });
+    expect(opencl.gpuLabel).toBe('OpenCL');
+    expect(opencl.rows.every(row => row.gpuScore === 12345)).toBe(true);
   });
 });
