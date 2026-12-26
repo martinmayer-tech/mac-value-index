@@ -16,7 +16,7 @@ The north star needs the site to compare device classes side by side. The site n
 
 | Feature | User Stories | Priority | Wave |
 |---------|-------------|----------|------|
-| Neutral rows | As a reader, I see a PC's CPU and GPU where a Mac shows its chip, so that I read both classes the same way | must-have | 1 |
+| Neutral rows | As a reader, I see a PC's CPU and GPU where a Mac shows its chip, so that both classes read alike.| must-have | 1 |
 | Class threshold | As a reader, I see a class only once it has 20 ranked listings, so that thin data does not mislead me | must-have | 1 |
 | Class and OS filter | As a reader, I filter the rankings by device class and OS, so that I compare only what I would buy | must-have | 1 |
 

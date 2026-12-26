@@ -1,6 +1,6 @@
 ---
 title: "Requirement: REQ-003 - class-os-filter"
-summary: "The find island filters by device class and OS and keeps both in the URL. PCs score under custom weights."
+summary: "The find island filters by device class and OS and keeps both in the URL."
 status: "active"
 version: "0.1.0"
 ---
@@ -18,7 +18,6 @@ As a reader, I filter the rankings by device class and OS, so that I compare onl
 - Rows carry `deviceClass` and `os`.
 - `ViewState` gains `deviceClass` and `os`, as URL keys `class` and `os`. Unknown values read as no filter.
 - The island offers each select only when the rows hold more than one value.
-- Custom scoring passes a null bandwidth for a PC row (ADR-0012).
 
 ## Acceptance Criteria
 - [ ] AC-1: Filter
@@ -29,11 +28,7 @@ As a reader, I filter the rankings by device class and OS, so that I compare onl
   - Given a view with both filters
   - When it encodes and decodes
   - Then both filters come back
-- [ ] AC-3: Custom weights
-  - Given a mixed fixture
-  - When custom weights equal each profile's weights
-  - Then every rank matches the published rank
-- [ ] AC-4: Mac-only
+- [ ] AC-3: Mac-only
   - Given a Mac-only snapshot
   - When the find page renders
   - Then it shows no class or OS select

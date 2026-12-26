@@ -22,7 +22,7 @@ The north star needs 20 scored listings in a real snapshot before the site shows
 - A class counts the listings it ranks under the default profile. A non-Mac class below 20 leaves every site page. Macs always show.
 - Hidden rows leave listings, rankings, top 10s, frontiers, price bands, exclusions, sensitivity entries, and stability lists. Shown rows keep their published ranks, so gaps can appear.
 - The home and find pages name each hidden class and its count.
-- If the default winner is hidden, the home page shows the best shown listing. A fixed note replaces the conclusion.
+- If the site hides the default winner, the home page shows the best shown listing. A fixed note replaces the conclusion.
 - `report.md` and `ranking.csv` stay as the backend wrote them, with every class.
 
 ## Alternatives Considered
@@ -45,7 +45,7 @@ The north star needs 20 scored listings in a real snapshot before the site shows
 - No thin class reaches the site pages.
 
 **Negative:**
-- Rank gaps appear while a class is hidden.
+- Rank gaps appear while the site hides a class.
 
 **Risks:**
 - The downloadable report shows rows that the site pages hide. The note says so.

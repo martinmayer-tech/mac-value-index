@@ -22,7 +22,8 @@
 |------|------------|
 | [req-001-neutral-hardware-view.md](requirements/req-001-neutral-hardware-view.md) | One hardware view per listing |
 | [req-002-class-threshold.md](requirements/req-002-class-threshold.md) | Hide a class below 20 ranked listings |
-| [req-003-class-os-filter.md](requirements/req-003-class-os-filter.md) | Class and OS filters and PC custom scoring |
+| [req-003-class-os-filter.md](requirements/req-003-class-os-filter.md) | Class and OS filters |
+| [req-004-pc-custom-scoring.md](requirements/req-004-pc-custom-scoring.md) | PC rows under custom weights |
 
 ## Non-Functional Requirements
 

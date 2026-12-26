@@ -12,7 +12,7 @@ version: "0.1.0"
 
 ## User Story
 
-As a reader, I see a PC's CPU and GPU where a Mac shows its chip, so that I read both classes the same way.
+As a reader, I see a PC's CPU and GPU where a Mac shows its chip, so that both classes read alike.
 
 ## Functional Requirements
 - `SiteListing.hardware` holds a label, a short name, core counts where known, and the CPU, GPU, and bandwidth figures.

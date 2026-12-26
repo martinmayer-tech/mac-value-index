@@ -9,7 +9,7 @@
 
 ## Product Layer
 - User stories:
-  - US-001: As a reader, I see a PC's CPU and GPU where a Mac shows its chip, so that I read both classes the same way.
+  - US-001: As a reader, I see a PC's CPU and GPU where a Mac shows its chip, so that both classes read alike.
   - US-002: As a reader, I see a class only once it has 20 ranked listings, so that thin data does not mislead me.
   - US-003: As a reader, I filter the rankings by device class and OS, so that I compare only what I would buy.
 - Acceptance criteria confirmed: 5
@@ -50,7 +50,7 @@
 - The default profile's ranked count is a fair measure of "scored listings". Impact if wrong: a class could show with fewer listings in another profile.
 
 ## Risks
-- Rank gaps confuse a reader when a class is hidden. Likelihood medium, impact low. The note explains it, and the island already keeps ranks under filters.
+- Rank gaps confuse a reader while the site hides a class. Likelihood medium, impact low. The note explains it, and the island already keeps ranks under filters.
 - A hidden winner leaves the home page without a backend conclusion. Likelihood low, impact medium. A fixed note says so.
 
 ## Dependencies
@@ -67,5 +67,6 @@ None
 | REQ-001 - neutral-hardware-view | ravintio-implement | Loader with fixture tests |
 | REQ-002 - class-threshold | ravintio-implement | Loader filtering with fixture tests |
 | REQ-003 - class-os-filter | ravintio-implement | View state, island, and e2e |
+| REQ-004 - pc-custom-scoring | ravintio-implement | Custom scoring with a mixed fixture |
 
 Agent confirmed against plan/north-star.md: yes // Date and Time confirmed: 26 Dec 2026 @ 04:45 PM UTC
