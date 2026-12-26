@@ -9,7 +9,7 @@
 - `@mvi/contracts` exports `DEVICE_CLASSES` and `OPERATING_SYSTEMS`, with zod enums.
 - Every listing holds `deviceClass` and `os`. Input defaults are `mac` and `macos` (ADR-0002).
 - The four Mac adapters set both fields. The backend raw listing schema requires them.
-- `results/2026-12-06/results.json` and the golden file carry the new fields. Rankings, `report.md`, and `ranking.csv` are unchanged.
+- `results/2026-12-06/results.json` and the golden file carry the new fields. Rankings, `report.md`, and `ranking.csv` stay the same.
 - A Mac regression test compares the latest snapshot's rankings with the committed results.
 - `component.yml` for `contracts` and `backend`, a backend data contract, and `product.yml`.
 - The repo carries the RAVINTIO pack, the north star, and the roadmap.
