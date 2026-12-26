@@ -85,9 +85,9 @@ Scope Lock complete. All four scenario paths captured.
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T16:09:55Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-26T16:21:52Z` |
+| Wall clock | `11` |
+| Wall clock (s) | `717` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -129,3 +129,19 @@ Tests run: REQ-004: apps/web 44 passed (2026-12-26T16:20:27Z)
 - Done: U5 living docs (docs, primary, low, 2026-12-26T16:21:36Z): data contract M-005, backend spec, system overview, README, and four `component.yml` files at 0.5.0
 
 Deviation: run 0000010 wrote no migration proposal for M-004. This run adds `packages/contracts/docs/migrations/proposed-add-opencl-fields.md` after the fact (2026-12-26T16:21:36Z)
+- Complete: P2 (2026-12-26T16:21:52Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-26T16:21:52Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
