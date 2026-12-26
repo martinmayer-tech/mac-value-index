@@ -17,6 +17,26 @@ export const FIXTURE_RESULTS_DIR = path.join(
   'results',
 );
 
+/** A backend-scored snapshot with 40 Macs and 22 PC laptops. */
+export const MIXED_RESULTS_DIR = path.join(
+  import.meta.dirname,
+  '..',
+  '..',
+  'test',
+  'fixtures',
+  'site-mixed',
+  'results',
+);
+
+/** The mixed fixture's results in the site's view. */
+export async function mixedResults(): Promise<SiteResults> {
+  const [latest] = await loadSnapshots(MIXED_RESULTS_DIR);
+  if (latest === undefined) {
+    throw new Error('The mixed fixture has no snapshots.');
+  }
+  return latest.results;
+}
+
 /** The latest snapshot's results from the fixture. */
 export async function fixtureResults(): Promise<SiteResults> {
   const [latest] = await loadSnapshots(FIXTURE_RESULTS_DIR);

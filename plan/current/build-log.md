@@ -108,3 +108,17 @@ Tests run: REQ-001: apps/web 47 passed (2026-12-26T16:50:58Z)
 - Done: REQ-002 (code, primary, medium, 2026-12-26T16:50:58Z): a non-Mac class below 20 ranked listings leaves every list. Band picks and hidden winners fall back by the backend rules. `HiddenClasses` notes it on the home and find pages
 
 Tests run: REQ-002: apps/web 47 passed (2026-12-26T16:50:58Z)
+
+- In progress: REQ-003 test-writer (2026-12-26T16:54:27Z)
+- RED: REQ-003 (2026-12-26T16:54:27Z): not run on its own. Tests and code landed in one step
+- GREEN: REQ-003 (2026-12-26T16:54:27Z)
+- Done: REQ-003 (code, primary, medium, 2026-12-26T16:54:27Z): rows carry device class and OS. View state reads and writes `class` and `os`. The island shows each select only when the rows hold more than one value
+
+Tests run: REQ-003: apps/web 51 passed (2026-12-26T16:54:27Z)
+
+- In progress: REQ-004 test-writer (2026-12-26T16:54:27Z)
+- RED: REQ-004 (2026-12-26T16:54:27Z): not run on its own. Tests and code landed in one step
+- GREEN: REQ-004 (2026-12-26T16:54:27Z)
+- Done: REQ-004 (code, primary, low, 2026-12-26T16:54:27Z): custom scoring keeps PC rows with a null bandwidth. A backend-scored mixed fixture with 22 PC laptops reproduces every published rank
+
+Tests run: REQ-004: apps/web 51 passed (2026-12-26T16:54:27Z)
