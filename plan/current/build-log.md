@@ -145,3 +145,5 @@ Deviation: run 0000010 wrote no migration proposal for M-004. This run adds `pac
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Correction: `pnpm ci:local` failed. Branch coverage for `apps/backend/src/scoring/**` fell to 93.33%, below 95%. The fix narrows Mac listings with `isMac` and tests a PC listing with no part ids. Coverage is now 97.26% (2026-12-26T16:23:42Z)

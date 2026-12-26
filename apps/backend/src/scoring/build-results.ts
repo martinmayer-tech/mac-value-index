@@ -314,12 +314,18 @@ export interface HardwareTables {
   readonly gpus: ReadonlyMap<string, PcGpu>;
 }
 
-function chipFor(listing: Listing, tables: HardwareTables): ChipVariant {
-  const chip =
-    listing.chipId === null ? undefined : tables.chips.get(listing.chipId);
+/** A Mac listing: one that names a chip. */
+type MacListing = Listing & {readonly chipId: string};
+
+function isMac(listing: Listing): listing is MacListing {
+  return listing.chipId !== null;
+}
+
+function chipFor(listing: MacListing, tables: HardwareTables): ChipVariant {
+  const chip = tables.chips.get(listing.chipId);
   if (chip === undefined) {
     throw new ScoringError(
-      `Listing ${listing.id} refers to unknown chip "${listing.chipId ?? ''}".`,
+      `Listing ${listing.id} refers to unknown chip "${listing.chipId}".`,
     );
   }
   return chip;
@@ -342,7 +348,7 @@ function partsFor(
 }
 
 function hardwareFor(listing: Listing, tables: HardwareTables): Hardware {
-  if (listing.chipId !== null) {
+  if (isMac(listing)) {
     return chipHardware(chipFor(listing, tables));
   }
   const {cpu, gpu} = partsFor(listing, tables);
@@ -517,9 +523,9 @@ export function compareNewWithRefurbished(
   listings: readonly Listing[],
   tables: HardwareTables,
 ): readonly NewVersusRefurbished[] {
-  const groups = new Map<string, Listing[]>();
-  // Macs only for now: a PC comparison is backlog work (0000011 scope).
-  for (const listing of listings.filter(item => item.chipId !== null)) {
+  const groups = new Map<string, MacListing[]>();
+  // Macs only for now: a PC comparison is backlog entry 0000012.
+  for (const listing of listings.filter(isMac)) {
     const key = [
       listing.model,
       listing.chipId,
@@ -528,7 +534,7 @@ export function compareNewWithRefurbished(
     ].join('|');
     groups.set(key, [...(groups.get(key) ?? []), listing]);
   }
-  const byPrice = (a: Listing, b: Listing): number =>
+  const byPrice = (a: MacListing, b: MacListing): number =>
     a.priceGbp !== b.priceGbp ? a.priceGbp - b.priceGbp : byId(a, b);
   const comparisons: NewVersusRefurbished[] = [];
   const sortedGroups = [...groups.entries()].sort(([a], [b]) =>
@@ -607,13 +613,13 @@ export function buildResults(
   const stableIds = stableListingIds(outcomes.map(outcome => outcome.result));
   const stable = new Set(stableIds);
   const usedChipIds = new Set(listings.map(listing => listing.chipId));
-  const pcListings = listings.filter(listing => listing.chipId === null);
+  const pcListings = listings.filter(listing => !isMac(listing));
   const usedCpuIds = new Set(pcListings.map(listing => listing.cpuId));
   const usedGpuIds = new Set(pcListings.map(listing => listing.gpuId));
 
   // A Mac result listing gains no new key, so Mac results keep their bytes.
   const resultListings: ResultListing[] = listings.map(listing => {
-    if (listing.chipId !== null) {
+    if (isMac(listing)) {
       return {
         ...listing,
         chip: toListingChip(chipFor(listing, tables)),

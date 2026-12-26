@@ -154,6 +154,14 @@ describe('req-003-pc-scoring: PC listings beside Macs', () => {
       ),
     ).toThrow(ScoringError);
     expect(() => build(null)).toThrow(/unknown part.*pc-parts\.json/);
+    expect(() =>
+      buildResults(
+        sampleSnapshot([samplePcListing({cpuId: undefined, gpuId: undefined})]),
+        sampleChipsFile([CHIP]),
+        [sampleProfile()],
+        PARTS,
+      ),
+    ).toThrow('unknown part: cpu "", gpu ""');
   });
 
   it('AC-3: leaves Mac-only results without PC keys', () => {
