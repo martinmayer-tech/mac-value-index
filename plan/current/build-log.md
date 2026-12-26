@@ -111,3 +111,4 @@ Tests run: REQ-001: packages/contracts/ 57 passed (2026-12-26T14:50:59Z)
 - Done: REQ-002 refactor (code, primary, low, 2026-12-26T14:53:35Z): dropped the unused url parameter from both parsers, the tests, and REQ-002
 - Improve: REQ-002: no further change worth making (2026-12-26T14:53:35Z)
 Tests run: REQ-002: apps/backend/src/parts/, apps/backend/src/chips/ 22 passed (2026-12-26T14:53:35Z)
+- In progress: REQ-003 test-writer (2026-12-26T14:53:56Z)
