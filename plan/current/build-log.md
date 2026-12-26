@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T15:22:53Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-26T15:27:00Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `247` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -64,3 +64,19 @@ Scope Lock (cross-session continuity): The site shows the GPU API that each snap
 
 Scope Lock complete. All four scenario paths captured.
 - Design confirmed: agent (2026-12-26T15:26:59Z)
+- Complete: P0 (2026-12-26T15:27:00Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-26T15:27:00Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
