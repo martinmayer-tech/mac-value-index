@@ -152,9 +152,9 @@ Deviation: `apps/web` and `packages/scoring` had no `component.yml`, against Har
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T15:47:29Z` |
-| End | `2026-12-26T15:47:49Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `20` |
+| End | `2026-12-26T15:58:07Z` |
+| Wall clock | `10` |
+| Wall clock (s) | `638` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -164,6 +164,7 @@ Deviation: `apps/web` and `packages/scoring` had no `component.yml`, against Har
 - Self-corrections: 3 (contracts test moved for Node types, wrong REQ-002 test record, M-002 status) (2026-12-26T15:47:49Z)
 - Complete: P4 (2026-12-26T15:47:49Z)
 
+- P4 closed: 2026-12-26T15:58:07Z
 ---
 
 ## Summary
@@ -171,8 +172,8 @@ Deviation: `apps/web` and `packages/scoring` had no `component.yml`, against Har
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `24` |
-| Total wall clock (s) | `1496` |
+| Total wall clock | `35` |
+| Total wall clock (s) | `2114` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -180,3 +181,5 @@ Deviation: `apps/web` and `packages/scoring` had no `component.yml`, against Har
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `3` |
 | Phases skipped | `none` |
+- CI duration: 30s (run 51970674795, 2026-12-26T15:59:06Z)
+- Merged: PR #18 (2026-12-26T15:58:07Z)
