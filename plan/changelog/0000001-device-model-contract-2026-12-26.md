@@ -2,7 +2,7 @@
 
 **Feature:** Platform-neutral device model
 **Version:** 0.2.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit.
+**PR:** [#16](https://github.com/martinmayer-tech/mac-value-index/pull/16). The north-star skill sets the link in its post-merge commit.
 
 ## What changed
 
