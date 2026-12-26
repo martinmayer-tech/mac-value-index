@@ -19,6 +19,7 @@ import {
   listSnapshotDates,
   readChips,
   readMetalScores,
+  readPcPartsWanted,
   readProfiles,
   readResults,
   readSnapshot,
@@ -26,10 +27,12 @@ import {
   writeChips,
   writeIndex,
   writeMetalScores,
+  writePcParts,
   writeResults,
   writeSnapshot,
   writeText,
 } from '../io/files.js';
+import {collectParts} from '../parts/collect-parts.js';
 import {renderCsv} from '../report/csv.js';
 import {renderReport} from '../report/markdown.js';
 import {buildResults} from '../scoring/build-results.js';
@@ -63,6 +66,7 @@ Commands:
   report [--snapshot <date>]
   diff <from> <to> [--output <file>]
   chips [--date <YYYY-MM-DD>]   rebuild data/chips.json from EveryMac and Notebookcheck
+  parts [--date <YYYY-MM-DD>]   rebuild data/pc-parts.json from Notebookcheck
   run [--source <id>]... [--date <date>] [--diff-output <file>] [--guard-report <file>]
 
 Exit codes: 0 success, 1 error, 2 validation failure, 3 anomaly guard failure
@@ -240,6 +244,35 @@ async function chipsStage(
   return EXIT_OK;
 }
 
+async function partsStage(
+  deps: CliDeps,
+  repository: Repository,
+  dateFlag: string | undefined,
+): Promise<number> {
+  const date = requireDate(dateFlag, '--date') ?? deps.today();
+  const wanted = await readPcPartsWanted(repository);
+  if (wanted === null) {
+    throw new Error('data/pc-parts-wanted.yaml not found.');
+  }
+  const http = new HttpClient({
+    cacheDir: repository.cacheDir,
+    date,
+    ...(deps.fetch === undefined ? {} : {fetch: deps.fetch}),
+    ...(deps.sleep === undefined ? {} : {sleep: deps.sleep}),
+  });
+  const parts = await collectParts(wanted, http, date, line => {
+    deps.err(`warning: ${line}`);
+  });
+  await writePcParts(repository, parts);
+  const unscored =
+    parts.cpus.filter(cpu => cpu.benchmark === null).length +
+    parts.gpus.filter(gpu => gpu.benchmark === null).length;
+  deps.out(
+    `Wrote data/pc-parts.json: ${parts.cpus.length} CPUs and ${parts.gpus.length} GPUs, ${unscored} without a Geekbench 6 score (${http.networkRequests} requests).`,
+  );
+  return EXIT_OK;
+}
+
 async function validateStage(
   deps: CliDeps,
   repository: Repository,
@@ -355,6 +388,8 @@ export async function runCli(
         return EXIT_OK;
       case 'chips':
         return await chipsStage(deps, repository, values.date);
+      case 'parts':
+        return await partsStage(deps, repository, values.date);
       case 'diff': {
         const from = requireDate(positionals[0], '<from>');
         const to = requireDate(positionals[1], '<to>');

@@ -289,6 +289,12 @@ describe('validate', () => {
     expect(report.errors).toEqual([]);
   });
 
+  it('rejects an invalid PC parts file', async () => {
+    await writeFile(h.repository.pcPartsFile, '{"schemaVersion": 1}');
+    const report = await validateRepository(h.repository);
+    expect(report.errors.join('\n')).toContain('data/pc-parts.json');
+  });
+
   it('collects every problem instead of stopping at the first', async () => {
     await h.run(['run']);
     const summary = path.join(h.root, 'summary.md');
