@@ -63,3 +63,4 @@ Scope Lock (error path): A page that fails or lacks a Geekbench 6 block gives a 
 Scope Lock (cross-session continuity): The command writes the file once at the end. An interrupted run leaves the old file intact. [source: agent]
 
 Scope Lock complete. All four scenario paths captured.
+- Design confirmed: agent (2026-12-26T14:46:36Z)
