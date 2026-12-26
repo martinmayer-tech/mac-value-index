@@ -138,9 +138,9 @@ Tests run: full suite: 270 passed, 0 failed (2026-12-25T20:35:28Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T20:39:34Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-26T14:19:23Z` |
+| Wall clock | `1059` |
+| Wall clock (s) | `63589` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -149,3 +149,19 @@ Tests run: full suite: 270 passed, 0 failed (2026-12-25T20:35:28Z)
 | Notes | `none` |
 - Version: parse5 8.1.1 latest at registry.npmjs.org (2026-12-25T20:39:56Z) (2026-12-25T20:39:56Z)
 - Security decision: the human accepted GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr. Audit ignore added (ADR-0006). Backlog 0000009 tracks removal (2026-12-26T14:18:19Z) (2026-12-26T14:18:19Z)
+- Complete: P3 (2026-12-26T14:19:23Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-26T14:19:23Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
