@@ -122,3 +122,5 @@ Tests run: REQ-003: apps/web 51 passed (2026-12-26T16:54:27Z)
 - Done: REQ-004 (code, primary, low, 2026-12-26T16:54:27Z): custom scoring keeps PC rows with a null bandwidth. A backend-scored mixed fixture with 22 PC laptops reproduces every published rank
 
 Tests run: REQ-004: apps/web 51 passed (2026-12-26T16:54:27Z)
+
+- Done: U4 living docs (docs, primary, low, 2026-12-26T16:55:03Z): frontend spec data loading and filters, README note on the class threshold, and web component.yml at 0.6.0

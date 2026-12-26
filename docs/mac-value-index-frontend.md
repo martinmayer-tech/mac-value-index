@@ -46,6 +46,16 @@ formatting numbers.
 - Validate every file with the contract schemas. A failed validation
   fails the build with the file name and the failing field.
 - Check `schemaVersion`. An unsupported version fails the build.
+- Build the site's view of each results file (ADR-0015):
+  - Every listing gets one hardware view, from its Mac chip or its PC parts.
+    A PC view has no core counts and no bandwidth.
+  - A non-Mac class with fewer than 20 listings ranked under the default
+    profile leaves every page. Published ranks stay, so gaps can appear.
+  - A note on the home and find pages names each hidden class and its count.
+  - A hidden band pick gives way to the best-ranked shown listing in the band.
+  - A hidden default winner gives a fixed conclusion. The home page then
+    shows the best shown listing.
+  - `report.md` and `ranking.csv` keep every class.
 - The ranking island receives its data as serialised props for the
   latest snapshot only. Keep the payload small: send only the fields the
   table displays.
@@ -85,7 +95,10 @@ formatting numbers.
   Switching shows that profile's pre-calculated ranking. It does not
   recalculate anything.
 - Filters: condition, form factor, minimum RAM, minimum SSD, maximum
-  price, chip family.
+  price, chip family. Device class (`class`) and OS (`os`) show only when
+  the rows hold more than one value.
+- Custom weights score a PC row with a null bandwidth, so its GPU fills
+  the share (ADR-0012).
 - Sort by any column. Default is rank for the selected profile.
 - Rank shown is always the backend's rank for that profile, even when
   filtered, so filtering never implies a new ranking.
