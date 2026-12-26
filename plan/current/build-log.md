@@ -63,3 +63,4 @@ Scope Lock (error path): A chip without an OpenCL score drops out of rankings th
 Scope Lock (cross-session continuity): The site shows the GPU API that each snapshot used. [source: agent]
 
 Scope Lock complete. All four scenario paths captured.
+- Design confirmed: agent (2026-12-26T15:26:59Z)
