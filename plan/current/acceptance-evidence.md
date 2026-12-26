@@ -32,7 +32,7 @@ See `plan/current/verification-report.md`. 8 criteria verified by a live run or 
 
 ## Search evidence
 
-No program was reported missing.
+No report named a missing program.
 
 ## Docs edit pass
 

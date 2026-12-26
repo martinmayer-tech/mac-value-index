@@ -19,7 +19,7 @@
 - Latency target: not applicable (batch CLI)
 - Availability target: not applicable
 - Scalability target: up to 200 parts per run at the client's rate limit
-- Security: no auth. Public benchmark data. Page HTML is untrusted input, parsed with `cheerio` and validated with zod.
+- Security: no auth. Public benchmark data. The backend treats page HTML as untrusted input. `cheerio` parses it and zod validates it.
 - Data privacy: no regulated data, no PII
 - Observability: standard defaults (warnings and a summary line on stderr)
 - Cost boundary: zero new cost

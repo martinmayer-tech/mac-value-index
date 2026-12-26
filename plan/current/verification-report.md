@@ -24,4 +24,4 @@
 
 ## Teardown
 
-The scratch root was deleted. No server was left running.
+The agent deleted the scratch root. No server is running.

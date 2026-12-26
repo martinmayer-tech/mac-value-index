@@ -10,7 +10,7 @@ version: "0.1.0"
 
 ## Summary
 
-The feature adds a parser for public Notebookcheck pages and a CLI command. It adds no dependency, no network host, no secret, and no user input path. Page HTML is untrusted. `cheerio` parses it, `JSON.parse` sits in a `try` block, and zod validates every value.
+The feature adds a parser for public Notebookcheck pages and a CLI command. It adds no dependency, no network host, no secret, and no user input path. The parser treats page HTML as untrusted. `cheerio` parses it, `JSON.parse` sits in a `try` block, and zod validates every value.
 
 Overall risk rating: **low**. The two `domutils` advisories from ADR-0006 still apply, and this feature adds one more caller of `cheerio`.
 
