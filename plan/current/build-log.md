@@ -61,3 +61,4 @@ Scope Lock (error path): A class with fewer than 20 ranked listings stays off th
 Scope Lock (cross-session continuity): A shared URL with a class or OS filter restores the view. Older snapshots still build. [source: agent]
 
 Scope Lock complete. All four scenario paths captured.
+- Design confirmed: agent (2026-12-26T16:45:34Z)
