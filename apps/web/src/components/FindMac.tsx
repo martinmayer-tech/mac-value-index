@@ -386,9 +386,9 @@ export function FindMac({data}: Props): JSX.Element {
 
         {options.deviceClasses.length > 1 && (
           <div class="field">
-            <label htmlFor="find-class">Device class</label>
+            <label htmlFor="find-device">Device class</label>
             <select
-              id="find-class"
+              id="find-device"
               value={state.deviceClass ?? ''}
               onChange={event => {
                 const value = event.currentTarget.value;

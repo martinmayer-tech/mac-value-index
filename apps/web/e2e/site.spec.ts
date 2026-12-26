@@ -161,7 +161,7 @@ test.describe('Find a Mac', () => {
   }) => {
     await openFind(page);
     await expect(page.locator('#find-form')).toHaveCount(1);
-    await expect(page.locator('#find-class')).toHaveCount(0);
+    await expect(page.locator('#find-device')).toHaveCount(0);
     await expect(page.locator('#find-os')).toHaveCount(0);
     await expect(page.getByTestId('hidden-classes')).toHaveCount(0);
   });
