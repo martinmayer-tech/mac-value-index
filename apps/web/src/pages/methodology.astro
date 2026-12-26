@@ -1,4 +1,6 @@
 ---
+import {GPU_BENCHMARK_LABELS} from '@mvi/contracts';
+
 import Base from '../layouts/Base.astro';
 import {formatGbp, formatStorage} from '../lib/format.js';
 import {withBase} from '../lib/paths.js';
@@ -7,6 +9,7 @@ import {defaultProfileResult, getLatestSnapshot} from '../lib/snapshots.js';
 const snapshot = await getLatestSnapshot();
 const {results, date} = snapshot.data;
 const {profile} = defaultProfileResult(results);
+const gpuLabel = GPU_BENCHMARK_LABELS[results.gpuBenchmark];
 const external = profile.externalStorage;
 ---
 
@@ -40,7 +43,7 @@ const external = profile.externalStorage;
       </li>
       <li>
         <strong>GPU and bandwidth</strong>: {profile.gpuAndBandwidthSplit.metal}
-        % normalised Geekbench Metal score and{' '}
+        % normalised Geekbench {gpuLabel} score and{' '}
         {profile.gpuAndBandwidthSplit.memoryBandwidth}% normalised memory
         bandwidth.
       </li>
@@ -150,9 +153,9 @@ const external = profile.externalStorage;
     <h2 id="benchmarks">Benchmarks</h2>
     <p>
       Processing figures are Geekbench {results.geekbenchVersion} single-core,
-      multi-core and Metal scores. One Geekbench version is used throughout;
-      versions are never mixed. Chip notation such as "12/16-core" means a
-      12-core CPU and a 16-core GPU.
+      multi-core and {gpuLabel} scores. One Geekbench version is used
+      throughout; versions are never mixed. Chip notation such as "12/16-core"
+      means a 12-core CPU and a 16-core GPU.
     </p>
   </section>
 

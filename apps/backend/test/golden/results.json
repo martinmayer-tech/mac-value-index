@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "snapshotDate": "2026-01-05",
   "geekbenchVersion": "6",
+  "gpuBenchmark": "opencl",
   "defaultProfileId": "secondary-dev-llm",
   "normalisation": {
     "method": "divide-by-snapshot-best",
@@ -41,6 +42,7 @@
         "singleCore": 3800,
         "multiCore": 20000,
         "metal": 100000,
+        "openCl": 60000,
         "memoryBandwidthGbPerSec": 273,
         "maxMemoryGb": 64
       },
@@ -79,6 +81,7 @@
         "singleCore": 3800,
         "multiCore": 20000,
         "metal": 100000,
+        "openCl": 60000,
         "memoryBandwidthGbPerSec": 273,
         "maxMemoryGb": 64
       },
@@ -117,6 +120,7 @@
         "singleCore": 3747,
         "multiCore": 14978,
         "metal": 56075,
+        "openCl": 56075,
         "memoryBandwidthGbPerSec": 120,
         "maxMemoryGb": 32
       },
@@ -155,6 +159,7 @@
         "singleCore": 3747,
         "multiCore": 14978,
         "metal": 56075,
+        "openCl": 56075,
         "memoryBandwidthGbPerSec": 120,
         "maxMemoryGb": 32
       },
@@ -193,6 +198,7 @@
         "singleCore": 3747,
         "multiCore": 14978,
         "metal": 56075,
+        "openCl": 56075,
         "memoryBandwidthGbPerSec": 120,
         "maxMemoryGb": 32
       },
@@ -231,6 +237,7 @@
         "singleCore": 3880,
         "multiCore": 25760,
         "metal": 179746,
+        "openCl": 179746,
         "memoryBandwidthGbPerSec": 546,
         "maxMemoryGb": 128
       },
@@ -269,6 +276,7 @@
         "singleCore": 4318,
         "multiCore": 37777,
         "metal": null,
+        "openCl": null,
         "memoryBandwidthGbPerSec": 1200,
         "maxMemoryGb": null
       },
@@ -307,6 +315,7 @@
         "singleCore": 4561,
         "multiCore": 18758,
         "metal": 60000,
+        "openCl": 60000,
         "memoryBandwidthGbPerSec": null,
         "maxMemoryGb": 24
       },
@@ -345,6 +354,7 @@
         "singleCore": 3800,
         "multiCore": 20000,
         "metal": 100000,
+        "openCl": 60000,
         "memoryBandwidthGbPerSec": 273,
         "maxMemoryGb": 64
       },
@@ -489,8 +499,8 @@
         {
           "listingId": "00000000000000a2",
           "rank": 2,
-          "capabilityScore": 56.464958063771306,
-          "valueScore": 33.23423076148988,
+          "capabilityScore": 54.7959362218388,
+          "valueScore": 32.25187535128829,
           "components": {
             "multiCore": {
               "raw": 20000,
@@ -503,9 +513,9 @@
               "weighted": 10.862068965517242
             },
             "gpuAndBandwidth": {
-              "raw": 0.5281703069887508,
-              "normalised": 0.5281703069887508,
-              "weighted": 7.922554604831261
+              "raw": 0.4169021841932505,
+              "normalised": 0.4169021841932505,
+              "weighted": 6.253532762898757
             },
             "singleCore": {
               "raw": 3800,
@@ -533,8 +543,8 @@
         {
           "listingId": "00000000000000a1",
           "rank": 3,
-          "capabilityScore": 56.464958063771306,
-          "valueScore": 28.246602333052177,
+          "capabilityScore": 54.7959362218388,
+          "valueScore": 27.411673947893348,
           "components": {
             "multiCore": {
               "raw": 20000,
@@ -547,9 +557,9 @@
               "weighted": 10.862068965517242
             },
             "gpuAndBandwidth": {
-              "raw": 0.5281703069887508,
-              "normalised": 0.5281703069887508,
-              "weighted": 7.922554604831261
+              "raw": 0.4169021841932505,
+              "normalised": 0.4169021841932505,
+              "weighted": 6.253532762898757
             },
             "singleCore": {
               "raw": 3800,
@@ -577,8 +587,8 @@
         {
           "listingId": "00000000000000a9",
           "rank": 4,
-          "capabilityScore": 56.464958063771306,
-          "valueScore": 26.900885213802432,
+          "capabilityScore": 54.7959362218388,
+          "valueScore": 26.105734264811243,
           "components": {
             "multiCore": {
               "raw": 20000,
@@ -591,9 +601,9 @@
               "weighted": 10.862068965517242
             },
             "gpuAndBandwidth": {
-              "raw": 0.5281703069887508,
-              "normalised": 0.5281703069887508,
-              "weighted": 7.922554604831261
+              "raw": 0.4169021841932505,
+              "normalised": 0.4169021841932505,
+              "weighted": 6.253532762898757
             },
             "singleCore": {
               "raw": 3800,
@@ -719,7 +729,7 @@
         {
           "listingId": "00000000000000a7",
           "reason": "missing-benchmark",
-          "detail": "No verified Geekbench Metal score for m5-ultra-30c-64g."
+          "detail": "No verified Geekbench OpenCL score for m5-ultra-30c-64g."
         },
         {
           "listingId": "00000000000000a8",
@@ -753,8 +763,8 @@
             "adjusted": true,
             "priceGbp": 1999,
             "usableStorageGb": 2850,
-            "capabilityScore": 61.87036346917671,
-            "valueScore": 30.950657063119916
+            "capabilityScore": 60.201341627244204,
+            "valueScore": 30.115728677961084
           },
           {
             "listingId": "00000000000000a1",
@@ -763,8 +773,8 @@
             "adjusted": true,
             "priceGbp": 2299,
             "usableStorageGb": 2850,
-            "capabilityScore": 61.87036346917671,
-            "valueScore": 26.911858838267378
+            "capabilityScore": 60.201341627244204,
+            "valueScore": 26.18588152555207
           },
           {
             "listingId": "00000000000000a9",
@@ -773,8 +783,8 @@
             "adjusted": true,
             "priceGbp": 2399,
             "usableStorageGb": 2850,
-            "capabilityScore": 61.87036346917671,
-            "valueScore": 25.790063972145354
+            "capabilityScore": 60.201341627244204,
+            "valueScore": 25.094348323153067
           },
           {
             "listingId": "00000000000000a6",
@@ -939,8 +949,8 @@
         {
           "listingId": "00000000000000a2",
           "rank": 2,
-          "capabilityScore": 70.29812318570835,
-          "valueScore": 41.37617609517854,
+          "capabilityScore": 69.74178257173085,
+          "valueScore": 41.04872429177802,
           "components": {
             "multiCore": {
               "raw": 20000,
@@ -953,9 +963,9 @@
               "weighted": 4.655172413793103
             },
             "gpuAndBandwidth": {
-              "raw": 0.5281703069887508,
-              "normalised": 0.5281703069887508,
-              "weighted": 2.640851534943754
+              "raw": 0.4169021841932505,
+              "normalised": 0.4169021841932505,
+              "weighted": 2.0845109209662525
             },
             "singleCore": {
               "raw": 3800,
@@ -983,8 +993,8 @@
         {
           "listingId": "00000000000000a1",
           "rank": 3,
-          "capabilityScore": 70.29812318570835,
-          "valueScore": 35.16664491531183,
+          "capabilityScore": 69.74178257173085,
+          "valueScore": 34.88833545359222,
           "components": {
             "multiCore": {
               "raw": 20000,
@@ -997,9 +1007,9 @@
               "weighted": 4.655172413793103
             },
             "gpuAndBandwidth": {
-              "raw": 0.5281703069887508,
-              "normalised": 0.5281703069887508,
-              "weighted": 2.640851534943754
+              "raw": 0.4169021841932505,
+              "normalised": 0.4169021841932505,
+              "weighted": 2.0845109209662525
             },
             "singleCore": {
               "raw": 3800,
@@ -1027,8 +1037,8 @@
         {
           "listingId": "00000000000000a9",
           "rank": 4,
-          "capabilityScore": 70.29812318570835,
-          "valueScore": 33.491244966988255,
+          "capabilityScore": 69.74178257173085,
+          "valueScore": 33.22619465065786,
           "components": {
             "multiCore": {
               "raw": 20000,
@@ -1041,9 +1051,9 @@
               "weighted": 4.655172413793103
             },
             "gpuAndBandwidth": {
-              "raw": 0.5281703069887508,
-              "normalised": 0.5281703069887508,
-              "weighted": 2.640851534943754
+              "raw": 0.4169021841932505,
+              "normalised": 0.4169021841932505,
+              "weighted": 2.0845109209662525
             },
             "singleCore": {
               "raw": 3800,
@@ -1169,7 +1179,7 @@
         {
           "listingId": "00000000000000a7",
           "reason": "missing-benchmark",
-          "detail": "No verified Geekbench Metal score for m5-ultra-30c-64g."
+          "detail": "No verified Geekbench OpenCL score for m5-ultra-30c-64g."
         },
         {
           "listingId": "00000000000000a8",
@@ -1203,8 +1213,8 @@
             "adjusted": true,
             "priceGbp": 1999,
             "usableStorageGb": 2850,
-            "capabilityScore": 75.70352859111375,
-            "valueScore": 37.87069964537956
+            "capabilityScore": 75.14718797713626,
+            "valueScore": 37.59239018365996
           },
           {
             "listingId": "00000000000000a1",
@@ -1213,8 +1223,8 @@
             "adjusted": true,
             "priceGbp": 2299,
             "usableStorageGb": 2850,
-            "capabilityScore": 75.70352859111375,
-            "valueScore": 32.92889455898815
+            "capabilityScore": 75.14718797713626,
+            "valueScore": 32.68690212141638
           },
           {
             "listingId": "00000000000000a9",
@@ -1223,8 +1233,8 @@
             "adjusted": true,
             "priceGbp": 2399,
             "usableStorageGb": 2850,
-            "capabilityScore": 75.70352859111375,
-            "valueScore": 31.55628536519956
+            "capabilityScore": 75.14718797713626,
+            "valueScore": 31.324380148868805
           },
           {
             "listingId": "00000000000000a6",
@@ -1343,52 +1353,8 @@
       },
       "ranking": [
         {
-          "listingId": "00000000000000a2",
-          "rank": 1,
-          "capabilityScore": 46.12898466608134,
-          "valueScore": 27.150667843485188,
-          "components": {
-            "multiCore": {
-              "raw": 20000,
-              "normalised": 0.7763975155279503,
-              "weighted": 11.645962732919255
-            },
-            "memoryHeadroom": {
-              "raw": 36,
-              "normalised": 0.3103448275862069,
-              "weighted": 17.06896551724138
-            },
-            "gpuAndBandwidth": {
-              "raw": 0.5281703069887508,
-              "normalised": 0.5281703069887508,
-              "weighted": 7.922554604831261
-            },
-            "singleCore": {
-              "raw": 3800,
-              "normalised": 0.979381443298969,
-              "weighted": 4.896907216494845
-            },
-            "usableStorage": {
-              "raw": 850,
-              "normalised": 0.4594594594594595,
-              "weighted": 4.594594594594595
-            }
-          },
-          "derived": {
-            "memoryHeadroomGb": 36,
-            "modelClass": "32B",
-            "usableStorageGb": 850,
-            "gbpPer1000MultiCore": 84.95,
-            "gbpPerGbRam": 35.395833333333336,
-            "gbpPerGbUsableStorage": 1.9988235294117647
-          },
-          "isParetoOptimal": true,
-          "isTop10": true,
-          "summary": "Mac mini M4 Pro 12/16-core 48GB 1TB (Apple refurbished) is £1,699, scores 20,000 multi-core, runs models up to 32B, and stores 850 GB usable."
-        },
-        {
           "listingId": "00000000000000a3",
-          "rank": 2,
+          "rank": 1,
           "capabilityScore": 21.39168986201138,
           "valueScore": 26.773078675859047,
           "components": {
@@ -1431,10 +1397,10 @@
           "summary": "Mac mini M4 10/10-core 16GB 512GB (new) is £799, scores 14,978 multi-core, runs only models below 7B, and stores 362 GB usable."
         },
         {
-          "listingId": "00000000000000a1",
-          "rank": 3,
-          "capabilityScore": 46.12898466608134,
-          "valueScore": 23.07603034821478,
+          "listingId": "00000000000000a2",
+          "rank": 2,
+          "capabilityScore": 44.45996282414884,
+          "valueScore": 26.168312433283603,
           "components": {
             "multiCore": {
               "raw": 20000,
@@ -1447,9 +1413,53 @@
               "weighted": 17.06896551724138
             },
             "gpuAndBandwidth": {
-              "raw": 0.5281703069887508,
-              "normalised": 0.5281703069887508,
-              "weighted": 7.922554604831261
+              "raw": 0.4169021841932505,
+              "normalised": 0.4169021841932505,
+              "weighted": 6.253532762898757
+            },
+            "singleCore": {
+              "raw": 3800,
+              "normalised": 0.979381443298969,
+              "weighted": 4.896907216494845
+            },
+            "usableStorage": {
+              "raw": 850,
+              "normalised": 0.4594594594594595,
+              "weighted": 4.594594594594595
+            }
+          },
+          "derived": {
+            "memoryHeadroomGb": 36,
+            "modelClass": "32B",
+            "usableStorageGb": 850,
+            "gbpPer1000MultiCore": 84.95,
+            "gbpPerGbRam": 35.395833333333336,
+            "gbpPerGbUsableStorage": 1.9988235294117647
+          },
+          "isParetoOptimal": true,
+          "isTop10": true,
+          "summary": "Mac mini M4 Pro 12/16-core 48GB 1TB (Apple refurbished) is £1,699, scores 20,000 multi-core, runs models up to 32B, and stores 850 GB usable."
+        },
+        {
+          "listingId": "00000000000000a1",
+          "rank": 3,
+          "capabilityScore": 44.45996282414884,
+          "valueScore": 22.241101963055947,
+          "components": {
+            "multiCore": {
+              "raw": 20000,
+              "normalised": 0.7763975155279503,
+              "weighted": 11.645962732919255
+            },
+            "memoryHeadroom": {
+              "raw": 36,
+              "normalised": 0.3103448275862069,
+              "weighted": 17.06896551724138
+            },
+            "gpuAndBandwidth": {
+              "raw": 0.4169021841932505,
+              "normalised": 0.4169021841932505,
+              "weighted": 6.253532762898757
             },
             "singleCore": {
               "raw": 3800,
@@ -1477,8 +1487,8 @@
         {
           "listingId": "00000000000000a9",
           "rank": 4,
-          "capabilityScore": 46.12898466608134,
-          "valueScore": 21.976648244917264,
+          "capabilityScore": 44.45996282414884,
+          "valueScore": 21.18149729592608,
           "components": {
             "multiCore": {
               "raw": 20000,
@@ -1491,9 +1501,9 @@
               "weighted": 17.06896551724138
             },
             "gpuAndBandwidth": {
-              "raw": 0.5281703069887508,
-              "normalised": 0.5281703069887508,
-              "weighted": 7.922554604831261
+              "raw": 0.4169021841932505,
+              "normalised": 0.4169021841932505,
+              "weighted": 6.253532762898757
             },
             "singleCore": {
               "raw": 3800,
@@ -1564,15 +1574,15 @@
         }
       ],
       "top10": [
-        "00000000000000a2",
         "00000000000000a3",
+        "00000000000000a2",
         "00000000000000a1",
         "00000000000000a9",
         "00000000000000a6"
       ],
       "paretoFrontier": [
-        "00000000000000a2",
         "00000000000000a3",
+        "00000000000000a2",
         "00000000000000a6"
       ],
       "priceBandPicks": [
@@ -1619,7 +1629,7 @@
         {
           "listingId": "00000000000000a7",
           "reason": "missing-benchmark",
-          "detail": "No verified Geekbench Metal score for m5-ultra-30c-64g."
+          "detail": "No verified Geekbench OpenCL score for m5-ultra-30c-64g."
         },
         {
           "listingId": "00000000000000a8",
@@ -1637,24 +1647,24 @@
         },
         "entries": [
           {
-            "listingId": "00000000000000a2",
+            "listingId": "00000000000000a3",
             "baselineRank": 1,
             "rank": 1,
-            "adjusted": true,
-            "priceGbp": 1999,
-            "usableStorageGb": 2850,
-            "capabilityScore": 51.53439007148674,
-            "valueScore": 25.78008507828251
-          },
-          {
-            "listingId": "00000000000000a3",
-            "baselineRank": 2,
-            "rank": 2,
             "adjusted": true,
             "priceGbp": 1099,
             "usableStorageGb": 2362,
             "capabilityScore": 27.722652403500234,
             "valueScore": 25.225343406278647
+          },
+          {
+            "listingId": "00000000000000a2",
+            "baselineRank": 2,
+            "rank": 2,
+            "adjusted": true,
+            "priceGbp": 1999,
+            "usableStorageGb": 2850,
+            "capabilityScore": 49.86536822955424,
+            "valueScore": 24.945156693123682
           },
           {
             "listingId": "00000000000000a1",
@@ -1663,8 +1673,8 @@
             "adjusted": true,
             "priceGbp": 2299,
             "usableStorageGb": 2850,
-            "capabilityScore": 51.53439007148674,
-            "valueScore": 22.416002640925072
+            "capabilityScore": 49.86536822955424,
+            "valueScore": 21.690025328209764
           },
           {
             "listingId": "00000000000000a9",
@@ -1673,8 +1683,8 @@
             "adjusted": true,
             "priceGbp": 2399,
             "usableStorageGb": 2850,
-            "capabilityScore": 51.53439007148674,
-            "valueScore": 21.481613201953625
+            "capabilityScore": 49.86536822955424,
+            "valueScore": 20.785897552961334
           },
           {
             "listingId": "00000000000000a6",
@@ -1688,18 +1698,18 @@
           }
         ],
         "top10": [
-          "00000000000000a2",
           "00000000000000a3",
+          "00000000000000a2",
           "00000000000000a1",
           "00000000000000a9",
           "00000000000000a6"
         ],
         "winnerChanged": false,
-        "summary": "Adding a 2TB external SSD (£300) to every desktop does not change the best option, Mac mini M4 Pro 12/16-core 48GB 1TB."
+        "summary": "Adding a 2TB external SSD (£300) to every desktop does not change the best option, Mac mini M4 10/10-core 16GB 512GB."
       },
       "conclusion": {
-        "winnerListingId": "00000000000000a2",
-        "text": "Mac mini M4 Pro 12/16-core 48GB 1TB (Apple refurbished) at £1,699 from Apple UK is the best value for the \"Memory-heavy\" profile, with a value score of 27.15 and a capability score of 46.1 out of 100. It scores 20,000 multi-core, runs models up to 32B and keeps 850 GB of usable storage. It is in the top 10 under all 3 profiles."
+        "winnerListingId": "00000000000000a3",
+        "text": "Mac mini M4 10/10-core 16GB 512GB (new) at £799 from Apple UK is the best value for the \"Memory-heavy\" profile, with a value score of 26.77 and a capability score of 21.4 out of 100. It scores 14,978 multi-core, runs only models below 7B and keeps 362 GB of usable storage. It is in the top 10 under all 3 profiles."
       }
     }
   ],
@@ -1761,7 +1771,8 @@
       "geekbench": {
         "singleCore": 3747,
         "multiCore": 14978,
-        "metal": 56075
+        "metal": 56075,
+        "openCl": 56075
       },
       "memoryBandwidthGbPerSec": 120,
       "maxMemoryGb": 32,
@@ -1789,7 +1800,8 @@
       "geekbench": {
         "singleCore": 3880,
         "multiCore": 25760,
-        "metal": 179746
+        "metal": 179746,
+        "openCl": 179746
       },
       "memoryBandwidthGbPerSec": 546,
       "maxMemoryGb": 128,
@@ -1817,7 +1829,8 @@
       "geekbench": {
         "singleCore": 3800,
         "multiCore": 20000,
-        "metal": 100000
+        "metal": 100000,
+        "openCl": 60000
       },
       "memoryBandwidthGbPerSec": 273,
       "maxMemoryGb": 64,
@@ -1845,7 +1858,8 @@
       "geekbench": {
         "singleCore": 4318,
         "multiCore": 37777,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 1200,
       "maxMemoryGb": null,
@@ -1873,7 +1887,8 @@
       "geekbench": {
         "singleCore": 4561,
         "multiCore": 18758,
-        "metal": 60000
+        "metal": 60000,
+        "openCl": 60000
       },
       "memoryBandwidthGbPerSec": null,
       "maxMemoryGb": 24,

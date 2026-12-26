@@ -60,7 +60,7 @@ describe('renderReport', () => {
       'Sources that failed or were skipped: Example Refurb.',
     );
     expect(report).toContain('8 GB RAM is below the 16 GB floor.');
-    expect(report).toContain('Geekbench 6 single-core, multi-core and Metal');
+    expect(report).toContain('Geekbench 6 single-core, multi-core and OpenCL');
     expect(report).toContain(
       '| `secondary-dev-llm` (default) | 30 | 35 | 15 | 10 | 10 |',
     );
@@ -102,7 +102,7 @@ describe('renderCsv', () => {
   it('has a header and one unformatted row per ranked listing', () => {
     const lines = renderCsv(results).trimEnd().split('\n');
     expect(lines).toHaveLength(6);
-    expect(lines[0]?.split(',')).toHaveLength(31);
+    expect(lines[0]?.split(',')).toHaveLength(32);
     expect(lines[1]).toMatch(
       new RegExp(
         `^1,${IDS.miniBase},Mac mini,2024,desktop,M4,10,10,16,512,new,Apple UK,799,14978,`,

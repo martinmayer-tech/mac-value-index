@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "geekbenchVersion": "6",
-  "retrievedDate": "2026-12-06",
+  "retrievedDate": "2026-12-26",
   "chips": [
     {
       "id": "m1-8c-7g",
@@ -16,25 +16,26 @@
       "geekbench": {
         "singleCore": 2349,
         "multiCore": 8374,
-        "metal": 30112
+        "metal": 30112,
+        "openCl": 18341
       },
       "memoryBandwidthGbPerSec": null,
       "maxMemoryGb": 16,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/imac/specs/imac-m1-8-core-7-core-gpu-24-inch-retina-display-2021-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, iMac (2021): single-core 2349, multi-core 8374. Cores: \"(4 performance cores, 4 efficiency cores)\". Maximum RAM 16 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M1-7-Core-GPU-Benchmarks-and-Specs.504540.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 30112 is Notebookcheck's average for the Apple M1 7-Core GPU (range 30112 to 30112, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 30112 is Notebookcheck's average for the Apple M1 7-Core GPU (range 30112 to 30112, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 18341 is Notebookcheck's average for the Apple M1 7-Core GPU (range 18341 to 18341, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). Geekbench 6 Metal 30112 is Notebookcheck's average for the Apple M1 7-Core GPU (range 30112 to 30112, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). Geekbench 6 Metal 30112 is Notebookcheck's average for the Apple M1 7-Core GPU (range 30112 to 30112, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 18341 is Notebookcheck's average for the Apple M1 7-Core GPU (range 18341 to 18341, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m1-8c-8g",
@@ -49,20 +50,21 @@
       "geekbench": {
         "singleCore": 2367,
         "multiCore": 8441,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": null,
       "maxMemoryGb": 16,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m1-8-core-2020-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac mini (2020): single-core 2367, multi-core 8441. Cores: \"(4 performance cores, 4 efficiency cores)\". Maximum RAM 16 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (4 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (4 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m1-max-10c-24g",
@@ -77,20 +79,21 @@
       "geekbench": {
         "singleCore": 2419,
         "multiCore": 12655,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 400,
       "maxMemoryGb": 64,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m1-max-10-core-cpu-24-core-gpu-2022-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2022): single-core 2419, multi-core 12655. Memory bandwidth: \"400 GB/s of memory bandwidth\". Cores: \"(8 performance cores, 2 efficiency cores)\". Maximum RAM 64 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m1-max-10c-32g",
@@ -105,25 +108,26 @@
       "geekbench": {
         "singleCore": 2419,
         "multiCore": 12655,
-        "metal": 105522
+        "metal": 105522,
+        "openCl": 61325
       },
       "memoryBandwidthGbPerSec": 400,
       "maxMemoryGb": 64,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m1-max-10-core-cpu-32-core-gpu-2022-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2022): single-core 2419, multi-core 12655. Memory bandwidth: \"400 GB/s of memory bandwidth\". Cores: \"(8 performance cores, 2 efficiency cores)\". Maximum RAM 64 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M1-Max-32-Core-GPU-Benchmarks-and-Specs.579797.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 105522 is Notebookcheck's average for the Apple M1 Max 32-Core GPU (range 105522 to 105522, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 105522 is Notebookcheck's average for the Apple M1 Max 32-Core GPU (range 105522 to 105522, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 61325 is Notebookcheck's average for the Apple M1 Max 32-Core GPU (range 61325 to 61325, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 105522 is Notebookcheck's average for the Apple M1 Max 32-Core GPU (range 105522 to 105522, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 105522 is Notebookcheck's average for the Apple M1 Max 32-Core GPU (range 105522 to 105522, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 61325 is Notebookcheck's average for the Apple M1 Max 32-Core GPU (range 61325 to 61325, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m1-pro-10c-14g",
@@ -138,20 +142,21 @@
       "geekbench": {
         "singleCore": 2385,
         "multiCore": 12338,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 200,
       "maxMemoryGb": 32,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m1-pro-10-core-cpu-14-core-gpu-14-2021-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, MacBook Pro (2021): single-core 2385, multi-core 12338. Memory bandwidth: \"200 GB/s of memory bandwidth\". Cores: \"(8 performance cores, 2 efficiency cores)\". Maximum RAM 32 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m1-pro-10c-16g",
@@ -166,25 +171,26 @@
       "geekbench": {
         "singleCore": 2385,
         "multiCore": 12338,
-        "metal": 69083
+        "metal": 69083,
+        "openCl": 42189
       },
       "memoryBandwidthGbPerSec": 200,
       "maxMemoryGb": 32,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m1-pro-10-core-cpu-16-core-gpu-14-2021-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, MacBook Pro (2021): single-core 2385, multi-core 12338. Memory bandwidth: \"200 GB/s of memory bandwidth\". Cores: \"(8 performance cores, 2 efficiency cores)\". Maximum RAM 32 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M1-Pro-16-Core-GPU-Benchmarks-and-Specs.581797.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 69083 is Notebookcheck's average for the Apple M1 Pro 16-Core GPU (range 69083 to 69083, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 69083 is Notebookcheck's average for the Apple M1 Pro 16-Core GPU (range 69083 to 69083, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 42189 is Notebookcheck's average for the Apple M1 Pro 16-Core GPU (range 42189 to 42189, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). Geekbench 6 Metal 69083 is Notebookcheck's average for the Apple M1 Pro 16-Core GPU (range 69083 to 69083, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). Geekbench 6 Metal 69083 is Notebookcheck's average for the Apple M1 Pro 16-Core GPU (range 69083 to 69083, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 42189 is Notebookcheck's average for the Apple M1 Pro 16-Core GPU (range 42189 to 42189, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m1-pro-8c-14g",
@@ -199,20 +205,21 @@
       "geekbench": {
         "singleCore": 2360,
         "multiCore": 10312,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 200,
       "maxMemoryGb": 32,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m1-pro-8-core-cpu-14-core-gpu-14-2021-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, MacBook Pro (2021): single-core 2360, multi-core 10312. Memory bandwidth: \"200 GB/s of memory bandwidth\". Cores: \"(6 performance cores, 2 efficiency cores)\". Maximum RAM 32 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m1-ultra-20c-48g",
@@ -227,20 +234,21 @@
       "geekbench": {
         "singleCore": 2402,
         "multiCore": 18463,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 800,
       "maxMemoryGb": 128,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m1-ultra-20-core-cpu-48-core-gpu-2022-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2022): single-core 2402, multi-core 18463. Memory bandwidth: \"800 GB/s of memory bandwidth\". Cores: \"(16 performance cores, 4 efficiency cores)\". Maximum RAM 128 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m1-ultra-20c-64g",
@@ -255,20 +263,21 @@
       "geekbench": {
         "singleCore": 2402,
         "multiCore": 18463,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 800,
       "maxMemoryGb": 128,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m1-ultra-20-core-cpu-64-core-gpu-2022-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2022): single-core 2402, multi-core 18463. Memory bandwidth: \"800 GB/s of memory bandwidth\". Cores: \"(16 performance cores, 4 efficiency cores)\". Maximum RAM 128 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m2-8c-10g",
@@ -283,14 +292,15 @@
       "geekbench": {
         "singleCore": 2643,
         "multiCore": 9792,
-        "metal": 44473
+        "metal": 44473,
+        "openCl": 27900
       },
       "memoryBandwidthGbPerSec": 100,
       "maxMemoryGb": 24,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m2-8-core-cpu-10-core-gpu-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac mini (2023): single-core 2643, multi-core 9792. Cores: \"(4 performance cores, 4 efficiency cores)\". Maximum RAM 24 GB."
         },
         {
@@ -300,13 +310,13 @@
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M2-10-Core-GPU-Benchmarks-and-Specs.632306.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 44473 is Notebookcheck's average for the Apple M2 10-Core GPU (range 42013 to 45946, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 44473 is Notebookcheck's average for the Apple M2 10-Core GPU (range 42013 to 45946, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 27900 is Notebookcheck's average for the Apple M2 10-Core GPU (range 27880 to 27920, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "agent",
-      "note": "CPU figures and specifications from EveryMac (4 model pages for this chip). Geekbench 6 Metal 44473 is Notebookcheck's average for the Apple M2 10-Core GPU (range 42013 to 45946, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (4 model pages for this chip). Geekbench 6 Metal 44473 is Notebookcheck's average for the Apple M2 10-Core GPU (range 42013 to 45946, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 27900 is Notebookcheck's average for the Apple M2 10-Core GPU (range 27880 to 27920, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m2-8c-8g",
@@ -321,20 +331,21 @@
       "geekbench": {
         "singleCore": 2560,
         "multiCore": 9580,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": null,
       "maxMemoryGb": 24,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m2-8-core-cpu-8-core-gpu-13-2022-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, MacBook Air (2022): single-core 2560, multi-core 9580. Cores: \"(4 performance cores, 4 efficiency cores)\". Maximum RAM 24 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m2-max-12c-30g",
@@ -349,25 +360,26 @@
       "geekbench": {
         "singleCore": 2719,
         "multiCore": 14777,
-        "metal": 126173
+        "metal": 126173,
+        "openCl": 74601
       },
       "memoryBandwidthGbPerSec": 400,
       "maxMemoryGb": 64,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m2-max-12-core-cpu-30-core-gpu-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2023): single-core 2719, multi-core 14777. Memory bandwidth: \"400 GB/s of memory bandwidth\". Cores: \"(8 performance cores, 4 efficiency cores)\". Maximum RAM 64 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M2-Max-30-Core-GPU-Benchmarks-and-Specs.682901.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 126173 is Notebookcheck's average for the Apple M2 Max 30-Core GPU (range 126173 to 126173, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 126173 is Notebookcheck's average for the Apple M2 Max 30-Core GPU (range 126173 to 126173, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 74601 is Notebookcheck's average for the Apple M2 Max 30-Core GPU (range 74601 to 74601, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 126173 is Notebookcheck's average for the Apple M2 Max 30-Core GPU (range 126173 to 126173, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 126173 is Notebookcheck's average for the Apple M2 Max 30-Core GPU (range 126173 to 126173, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 74601 is Notebookcheck's average for the Apple M2 Max 30-Core GPU (range 74601 to 74601, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m2-max-12c-38g",
@@ -382,20 +394,21 @@
       "geekbench": {
         "singleCore": 2719,
         "multiCore": 14777,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 400,
       "maxMemoryGb": 96,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m2-max-12-core-cpu-38-core-gpu-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2023): single-core 2719, multi-core 14777. Memory bandwidth: \"400 GB/s of memory bandwidth\". Cores: \"(8 performance cores, 4 efficiency cores)\". Maximum RAM 96 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m2-pro-10c-16g",
@@ -410,25 +423,26 @@
       "geekbench": {
         "singleCore": 2654,
         "multiCore": 12437,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 200,
       "maxMemoryGb": 32,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m2-pro-10-core-cpu-16-core-gpu-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac mini (2023): single-core 2654, multi-core 12437. Cores: \"(6 performance cores, 4 efficiency cores)\". Maximum RAM 32 GB."
         },
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m2-pro-10-core-cpu-16-core-gpu-14-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Memory bandwidth: \"200 GB/s of memory bandwidth\"."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m2-pro-12c-19g",
@@ -443,30 +457,31 @@
       "geekbench": {
         "singleCore": 2661,
         "multiCore": 14544,
-        "metal": 82134
+        "metal": 82134,
+        "openCl": 50447
       },
       "memoryBandwidthGbPerSec": 200,
       "maxMemoryGb": 32,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m2-pro-12-core-cpu-19-core-gpu-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac mini (2023): single-core 2661, multi-core 14544. Cores: \"(8 performance cores, 4 efficiency cores)\". Maximum RAM 32 GB."
         },
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m2-pro-12-core-cpu-19-core-gpu-14-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Memory bandwidth: \"200 GB/s of memory bandwidth\"."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M2-Pro-19-Core-GPU-Benchmarks-and-Specs.682670.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 82134 is Notebookcheck's average for the Apple M2 Pro 19-Core GPU (range 82134 to 82134, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 82134 is Notebookcheck's average for the Apple M2 Pro 19-Core GPU (range 82134 to 82134, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 50447 is Notebookcheck's average for the Apple M2 Pro 19-Core GPU (range 50447 to 50447, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 82134 is Notebookcheck's average for the Apple M2 Pro 19-Core GPU (range 82134 to 82134, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 82134 is Notebookcheck's average for the Apple M2 Pro 19-Core GPU (range 82134 to 82134, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 50447 is Notebookcheck's average for the Apple M2 Pro 19-Core GPU (range 50447 to 50447, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m2-ultra-24c-60g",
@@ -481,20 +496,21 @@
       "geekbench": {
         "singleCore": 2675,
         "multiCore": 21196,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 800,
       "maxMemoryGb": 192,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m2-ultra-24-core-cpu-60-core-gpu-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2023): single-core 2675, multi-core 21196. Memory bandwidth: \"800 GB/s of memory bandwidth\". Cores: \"(sixteen performance cores, eight efficiency cores)\". Maximum RAM 192 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m2-ultra-24c-76g",
@@ -509,20 +525,21 @@
       "geekbench": {
         "singleCore": 2675,
         "multiCore": 21196,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 800,
       "maxMemoryGb": 192,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m2-ultra-24-core-cpu-76-core-gpu-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2023): single-core 2675, multi-core 21196. Memory bandwidth: \"800 GB/s of memory bandwidth\". Cores: \"(sixteen performance cores, eight efficiency cores)\". Maximum RAM 192 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m3-8c-10g",
@@ -537,25 +554,26 @@
       "geekbench": {
         "singleCore": 3092,
         "multiCore": 11624,
-        "metal": 47626
+        "metal": 47626,
+        "openCl": 30463
       },
       "memoryBandwidthGbPerSec": 100,
       "maxMemoryGb": 24,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m3-8-core-cpu-10-core-gpu-14-late-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, MacBook Pro (2023): single-core 3092, multi-core 11624. Memory bandwidth: \"100 GB/s of memory bandwidth\". Cores: \"(4 performance cores, 4 efficiency cores)\". Maximum RAM 24 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M3-10-Core-GPU-Benchmarks-and-Specs.765636.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 47626 is Notebookcheck's average for the Apple M3 10-Core GPU (range 47494 to 47699, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 47626 is Notebookcheck's average for the Apple M3 10-Core GPU (range 47494 to 47699, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 30463 is Notebookcheck's average for the Apple M3 10-Core GPU (range 30414 to 30506, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (4 model pages for this chip). Geekbench 6 Metal 47626 is Notebookcheck's average for the Apple M3 10-Core GPU (range 47494 to 47699, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (4 model pages for this chip). Geekbench 6 Metal 47626 is Notebookcheck's average for the Apple M3 10-Core GPU (range 47494 to 47699, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 30463 is Notebookcheck's average for the Apple M3 10-Core GPU (range 30414 to 30506, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m3-8c-8g",
@@ -570,20 +588,26 @@
       "geekbench": {
         "singleCore": 2997,
         "multiCore": 11560,
-        "metal": null
+        "metal": null,
+        "openCl": 25825
       },
       "memoryBandwidthGbPerSec": 100,
       "maxMemoryGb": 24,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/imac/specs/imac-m3-8-core-cpu-8-core-gpu-two-ports-24-inch-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, iMac (2023): single-core 2997, multi-core 11560. Memory bandwidth: \"100GB/s of memory bandwidth\". Cores: \"(4 performance cores, 4 efficiency cores)\". Maximum RAM 24 GB."
+        },
+        {
+          "url": "https://www.notebookcheck.net/Apple-M3-8-Core-GPU-Benchmarks-and-Specs.775456.0.html",
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 OpenCL 25825 is Notebookcheck's average for the Apple M3 8-Core GPU (range 25825 to 25825, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. Geekbench 6 OpenCL 25825 is Notebookcheck's average for the Apple M3 8-Core GPU (range 25825 to 25825, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m3-max-14c-30g",
@@ -598,20 +622,21 @@
       "geekbench": {
         "singleCore": 3104,
         "multiCore": 19145,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 300,
       "maxMemoryGb": 96,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m3-max-14-core-cpu-30-core-gpu-14-late-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, MacBook Pro (2023): single-core 3104, multi-core 19145. Memory bandwidth: \"300 GB/s of memory bandwidth\". Cores: \"(10 performance cores, 4 efficiency cores)\". Maximum RAM 96 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m3-max-16c-40g",
@@ -626,25 +651,26 @@
       "geekbench": {
         "singleCore": 3101,
         "multiCore": 21104,
-        "metal": 155214
+        "metal": 155214,
+        "openCl": 91416
       },
       "memoryBandwidthGbPerSec": 400,
       "maxMemoryGb": 128,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m3-max-16-core-cpu-40-core-gpu-14-late-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, MacBook Pro (2023): single-core 3101, multi-core 21104. Memory bandwidth: \"400 GB/s of memory bandwidth\". Cores: \"(12 performance cores, 4 efficiency cores)\". Maximum RAM 128 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M3-Max-40-Core-GPU-Benchmarks-and-Specs.782452.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 155214 is Notebookcheck's average for the Apple M3 Max 40-Core GPU (range 154675 to 155752, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 155214 is Notebookcheck's average for the Apple M3 Max 40-Core GPU (range 154675 to 155752, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 91416 is Notebookcheck's average for the Apple M3 Max 40-Core GPU (range 91413 to 91418, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). Geekbench 6 Metal 155214 is Notebookcheck's average for the Apple M3 Max 40-Core GPU (range 154675 to 155752, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). Geekbench 6 Metal 155214 is Notebookcheck's average for the Apple M3 Max 40-Core GPU (range 154675 to 155752, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 91416 is Notebookcheck's average for the Apple M3 Max 40-Core GPU (range 91413 to 91418, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m3-pro-11c-14g",
@@ -659,25 +685,26 @@
       "geekbench": {
         "singleCore": 3088,
         "multiCore": 13968,
-        "metal": 68043
+        "metal": 68043,
+        "openCl": 42798
       },
       "memoryBandwidthGbPerSec": 150,
       "maxMemoryGb": 36,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m3-pro-11-core-cpu-14-core-gpu-14-late-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, MacBook Pro (2023): single-core 3088, multi-core 13968. Memory bandwidth: \"150 GB/s of memory bandwidth\". Cores: \"(5 performance cores, 6 efficiency cores)\". Maximum RAM 36 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M3-Pro-14-Core-GPU-Benchmarks-and-Specs.782454.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 68043 is Notebookcheck's average for the Apple M3 Pro 14-Core GPU (range 68043 to 68043, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 68043 is Notebookcheck's average for the Apple M3 Pro 14-Core GPU (range 68043 to 68043, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 42798 is Notebookcheck's average for the Apple M3 Pro 14-Core GPU (range 42798 to 42798, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). Geekbench 6 Metal 68043 is Notebookcheck's average for the Apple M3 Pro 14-Core GPU (range 68043 to 68043, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). Geekbench 6 Metal 68043 is Notebookcheck's average for the Apple M3 Pro 14-Core GPU (range 68043 to 68043, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 42798 is Notebookcheck's average for the Apple M3 Pro 14-Core GPU (range 42798 to 42798, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m3-pro-12c-18g",
@@ -692,25 +719,26 @@
       "geekbench": {
         "singleCore": 3099,
         "multiCore": 15244,
-        "metal": 78324
+        "metal": 78324,
+        "openCl": 50373
       },
       "memoryBandwidthGbPerSec": 150,
       "maxMemoryGb": 36,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m3-pro-12-core-cpu-18-core-gpu-14-late-2023-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, MacBook Pro (2023): single-core 3099, multi-core 15244. Memory bandwidth: \"150 GB/s of memory bandwidth\". Cores: \"(6 performance cores, 6 efficiency cores)\". Maximum RAM 36 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M3-Pro-18-Core-GPU-Benchmarks-and-Specs.782445.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 78324 is Notebookcheck's average for the Apple M3 Pro 18-Core GPU (range 78324 to 78324, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 78324 is Notebookcheck's average for the Apple M3 Pro 18-Core GPU (range 78324 to 78324, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 50373 is Notebookcheck's average for the Apple M3 Pro 18-Core GPU (range 50373 to 50373, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). Geekbench 6 Metal 78324 is Notebookcheck's average for the Apple M3 Pro 18-Core GPU (range 78324 to 78324, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). Geekbench 6 Metal 78324 is Notebookcheck's average for the Apple M3 Pro 18-Core GPU (range 78324 to 78324, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 50373 is Notebookcheck's average for the Apple M3 Pro 18-Core GPU (range 50373 to 50373, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m3-ultra-28c-60g",
@@ -725,20 +753,21 @@
       "geekbench": {
         "singleCore": 3214,
         "multiCore": 26530,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 819,
       "maxMemoryGb": 256,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m3-ultra-28-core-cpu-60-core-gpu-2025-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2025): single-core 3214, multi-core 26530. Memory bandwidth: \"819 GB/s of memory bandwidth\". Cores: \"(20 performance cores, eight efficiency cores)\". Maximum RAM 256 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m3-ultra-32c-80g",
@@ -753,20 +782,21 @@
       "geekbench": {
         "singleCore": 3201,
         "multiCore": 27661,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 819,
       "maxMemoryGb": 512,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m3-ultra-32-core-cpu-80-core-gpu-2025-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2025): single-core 3201, multi-core 27661. Memory bandwidth: \"819 GB/s of memory bandwidth\". Cores: \"(24 performance cores, eight efficiency cores)\". Maximum RAM 512 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m4-10c-10g",
@@ -781,30 +811,31 @@
       "geekbench": {
         "singleCore": 3791,
         "multiCore": 14605,
-        "metal": 56075
+        "metal": 56075,
+        "openCl": 37441
       },
       "memoryBandwidthGbPerSec": 120,
       "maxMemoryGb": 32,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m4-10-core-cpu-10-core-gpu-2024-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac mini (2024): single-core 3791, multi-core 14605. Cores: \"(4 performance cores, 6 efficiency cores)\". Maximum RAM 32 GB."
         },
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m4-10-core-cpu-10-core-gpu-14-2024-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Memory bandwidth: \"120 GB/s of memory bandwidth\"."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M4-10-core-GPU-Benchmarks-and-Specs.835807.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 56075 is Notebookcheck's average for the Apple M4 10-core GPU (range 53465 to 57998, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 56075 is Notebookcheck's average for the Apple M4 10-core GPU (range 53465 to 57998, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 37441 is Notebookcheck's average for the Apple M4 10-core GPU (range 36135 to 38291, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (5 model pages for this chip). Geekbench 6 Metal 56075 is Notebookcheck's average for the Apple M4 10-core GPU (range 53465 to 57998, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (5 model pages for this chip). Geekbench 6 Metal 56075 is Notebookcheck's average for the Apple M4 10-core GPU (range 53465 to 57998, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 37441 is Notebookcheck's average for the Apple M4 10-core GPU (range 36135 to 38291, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m4-10c-8g",
@@ -819,25 +850,26 @@
       "geekbench": {
         "singleCore": 3721,
         "multiCore": 14684,
-        "metal": 48032
+        "metal": 48032,
+        "openCl": 30872
       },
       "memoryBandwidthGbPerSec": 120,
       "maxMemoryGb": 32,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m4-10-core-cpu-8-core-gpu-13-2025-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, MacBook Air (2025): single-core 3721, multi-core 14684. Memory bandwidth: \"120 GB/s of memory bandwidth\". Cores: \"(4 performance cores, 6 efficiency cores)\". Maximum RAM 32 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M4-8-core-GPU-Benchmarks-and-Specs.910076.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 48032 is Notebookcheck's average for the Apple M4 8-Core GPU (range 48032 to 48032, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 48032 is Notebookcheck's average for the Apple M4 8-Core GPU (range 48032 to 48032, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 30872 is Notebookcheck's average for the Apple M4 8-Core GPU (range 30872 to 30872, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). Geekbench 6 Metal 48032 is Notebookcheck's average for the Apple M4 8-Core GPU (range 48032 to 48032, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). Geekbench 6 Metal 48032 is Notebookcheck's average for the Apple M4 8-Core GPU (range 48032 to 48032, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 30872 is Notebookcheck's average for the Apple M4 8-Core GPU (range 30872 to 30872, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m4-8c-8g",
@@ -852,25 +884,26 @@
       "geekbench": {
         "singleCore": 3693,
         "multiCore": 13638,
-        "metal": 48032
+        "metal": 48032,
+        "openCl": 30872
       },
       "memoryBandwidthGbPerSec": 120,
       "maxMemoryGb": 24,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/imac/specs/imac-m4-8-core-cpu-8-core-gpu-two-ports-24-inch-2024-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, iMac (2024): single-core 3693, multi-core 13638. Memory bandwidth: \"120 GB/s of memory bandwidth\". Cores: \"(4 performance cores, 4 efficiency cores)\". Maximum RAM 24 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M4-8-core-GPU-Benchmarks-and-Specs.910076.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 48032 is Notebookcheck's average for the Apple M4 8-Core GPU (range 48032 to 48032, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 48032 is Notebookcheck's average for the Apple M4 8-Core GPU (range 48032 to 48032, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 30872 is Notebookcheck's average for the Apple M4 8-Core GPU (range 30872 to 30872, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). Geekbench 6 Metal 48032 is Notebookcheck's average for the Apple M4 8-Core GPU (range 48032 to 48032, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). Geekbench 6 Metal 48032 is Notebookcheck's average for the Apple M4 8-Core GPU (range 48032 to 48032, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 30872 is Notebookcheck's average for the Apple M4 8-Core GPU (range 30872 to 30872, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m4-max-14c-32g",
@@ -885,25 +918,26 @@
       "geekbench": {
         "singleCore": 4011,
         "multiCore": 23428,
-        "metal": 149499
+        "metal": 149499,
+        "openCl": 99444
       },
       "memoryBandwidthGbPerSec": 410,
       "maxMemoryGb": 36,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m4-max-14-core-cpu-32-core-gpu-2025-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2025): single-core 4011, multi-core 23428. Memory bandwidth: \"410 GB/s of memory bandwidth\". Cores: \"(10 performance cores, 4 efficiency cores)\". Maximum RAM 36 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M4-Max-32-core-GPU-Benchmarks-and-Specs.920364.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 149499 is Notebookcheck's average for the Apple M4 Max 32-Core GPU (range 149499 to 149499, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 149499 is Notebookcheck's average for the Apple M4 Max 32-Core GPU (range 149499 to 149499, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 99444 is Notebookcheck's average for the Apple M4 Max 32-Core GPU (range 99444 to 99444, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 149499 is Notebookcheck's average for the Apple M4 Max 32-Core GPU (range 149499 to 149499, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 149499 is Notebookcheck's average for the Apple M4 Max 32-Core GPU (range 149499 to 149499, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 99444 is Notebookcheck's average for the Apple M4 Max 32-Core GPU (range 99444 to 99444, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m4-max-16c-40g",
@@ -918,25 +952,26 @@
       "geekbench": {
         "singleCore": 4016,
         "multiCore": 25979,
-        "metal": 179746
+        "metal": 179746,
+        "openCl": 116455
       },
       "memoryBandwidthGbPerSec": 546,
       "maxMemoryGb": 128,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m4-max-16-core-cpu-40-core-gpu-2025-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2025): single-core 4016, multi-core 25979. Memory bandwidth: \"546 GB/s of memory bandwidth\". Cores: \"(12 performance cores, 4 efficiency cores)\". Maximum RAM 128 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M4-Max-40-core-GPU-Benchmarks-and-Specs.920457.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 179746 is Notebookcheck's average for the Apple M4 Max 40-Core GPU (range 179746 to 179746, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 179746 is Notebookcheck's average for the Apple M4 Max 40-Core GPU (range 179746 to 179746, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 116455 is Notebookcheck's average for the Apple M4 Max 40-Core GPU (range 116455 to 116455, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 179746 is Notebookcheck's average for the Apple M4 Max 40-Core GPU (range 179746 to 179746, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 179746 is Notebookcheck's average for the Apple M4 Max 40-Core GPU (range 179746 to 179746, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 116455 is Notebookcheck's average for the Apple M4 Max 40-Core GPU (range 116455 to 116455, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m4-pro-12c-16g",
@@ -951,30 +986,31 @@
       "geekbench": {
         "singleCore": 3811,
         "multiCore": 20160,
-        "metal": 98333
+        "metal": 98333,
+        "openCl": 60370
       },
       "memoryBandwidthGbPerSec": 273,
       "maxMemoryGb": 64,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m4-pro-12-core-cpu-16-core-gpu-2024-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac mini (2024): single-core 3811, multi-core 20160. Cores: \"(8 performance cores, 4 efficiency cores)\". Maximum RAM 64 GB."
         },
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m4-pro-12-core-cpu-16-core-gpu-14-2024-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Memory bandwidth: \"273 GB/s of memory bandwidth\"."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M4-Pro-16-Core-GPU-Benchmarks-and-Specs.937474.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 98333 is Notebookcheck's average for the Apple M4 Pro 16-Core GPU (range 97610 to 99055, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 98333 is Notebookcheck's average for the Apple M4 Pro 16-Core GPU (range 97610 to 99055, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 60370 is Notebookcheck's average for the Apple M4 Pro 16-Core GPU (range 60234 to 60506, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). Geekbench 6 Metal 98333 is Notebookcheck's average for the Apple M4 Pro 16-Core GPU (range 97610 to 99055, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (2 model pages for this chip). Geekbench 6 Metal 98333 is Notebookcheck's average for the Apple M4 Pro 16-Core GPU (range 97610 to 99055, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 60370 is Notebookcheck's average for the Apple M4 Pro 16-Core GPU (range 60234 to 60506, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m4-pro-14c-20g",
@@ -989,30 +1025,31 @@
       "geekbench": {
         "singleCore": 3806,
         "multiCore": 22312,
-        "metal": 113768
+        "metal": 113768,
+        "openCl": 69666
       },
       "memoryBandwidthGbPerSec": 273,
       "maxMemoryGb": 64,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m4-pro-14-core-cpu-20-core-gpu-2024-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac mini (2024): single-core 3806, multi-core 22312. Cores: \"(10 performance cores, 4 efficiency cores)\". Maximum RAM 64 GB."
         },
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m4-pro-14-core-cpu-20-core-gpu-14-2024-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Memory bandwidth: \"273 GB/s of memory bandwidth\"."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M4-Pro-20-core-GPU-Benchmarks-and-Specs.915517.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 113768 is Notebookcheck's average for the Apple M4 Pro 20-Core GPU (range 113258 to 114278, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 113768 is Notebookcheck's average for the Apple M4 Pro 20-Core GPU (range 113258 to 114278, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 69666 is Notebookcheck's average for the Apple M4 Pro 20-Core GPU (range 69553 to 69778, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 113768 is Notebookcheck's average for the Apple M4 Pro 20-Core GPU (range 113258 to 114278, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 113768 is Notebookcheck's average for the Apple M4 Pro 20-Core GPU (range 113258 to 114278, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 69666 is Notebookcheck's average for the Apple M4 Pro 20-Core GPU (range 69553 to 69778, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m5-10c-10g",
@@ -1027,25 +1064,26 @@
       "geekbench": {
         "singleCore": 4252,
         "multiCore": 17606,
-        "metal": 75932
+        "metal": 75932,
+        "openCl": 48256
       },
       "memoryBandwidthGbPerSec": 153,
       "maxMemoryGb": 32,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m5-10-core-cpu-10-core-gpu-14-2025-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, MacBook Pro (2025): single-core 4252, multi-core 17606. Memory bandwidth: \"153 GB/s of memory bandwidth\". Cores: \"(4 performance cores, 6 efficiency cores)\". Maximum RAM 32 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M5-GPU-Benchmarks-and-Specs.1139076.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 75932 is Notebookcheck's average for the Apple M5 10-Core GPU (range 74568 to 77007, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 75932 is Notebookcheck's average for the Apple M5 10-Core GPU (range 74568 to 77007, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 48256 is Notebookcheck's average for the Apple M5 10-Core GPU (range 47755 to 48756, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 75932 is Notebookcheck's average for the Apple M5 10-Core GPU (range 74568 to 77007, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 75932 is Notebookcheck's average for the Apple M5 10-Core GPU (range 74568 to 77007, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 48256 is Notebookcheck's average for the Apple M5 10-Core GPU (range 47755 to 48756, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m5-10c-8g",
@@ -1060,25 +1098,26 @@
       "geekbench": {
         "singleCore": 4168,
         "multiCore": 16934,
-        "metal": 66910
+        "metal": 66910,
+        "openCl": 40780
       },
       "memoryBandwidthGbPerSec": 153,
       "maxMemoryGb": 32,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m5-10-core-cpu-8-core-gpu-13-2026-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, MacBook Air (2026): single-core 4168, multi-core 16934. Memory bandwidth: \"153 GB/s of memory bandwidth\". Cores: \"(4 \"super\" cores, 6 efficiency cores)\". Maximum RAM 32 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M5-8-Core-GPU-Benchmarks-and-Specs.1244908.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 66910 is Notebookcheck's average for the Apple M5 8-Core GPU (range 66910 to 66910, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 66910 is Notebookcheck's average for the Apple M5 8-Core GPU (range 66910 to 66910, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 40780 is Notebookcheck's average for the Apple M5 8-Core GPU (range 40780 to 40780, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). Geekbench 6 Metal 66910 is Notebookcheck's average for the Apple M5 8-Core GPU (range 66910 to 66910, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). Geekbench 6 Metal 66910 is Notebookcheck's average for the Apple M5 8-Core GPU (range 66910 to 66910, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 40780 is Notebookcheck's average for the Apple M5 8-Core GPU (range 40780 to 40780, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m5-max-18c-32g",
@@ -1093,20 +1132,21 @@
       "geekbench": {
         "singleCore": 4311,
         "multiCore": 29651,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 460,
       "maxMemoryGb": 36,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m5-max-18-core-cpu-32-core-gpu-2026-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2026): single-core 4311, multi-core 29651. Memory bandwidth: \"460 GB/s of memory bandwidth\". Cores: \"(6 \"super cores\", 12 performance cores)\". Maximum RAM 36 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (5 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (5 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m5-max-18c-40g",
@@ -1121,25 +1161,26 @@
       "geekbench": {
         "singleCore": 4311,
         "multiCore": 29651,
-        "metal": 223119
+        "metal": 223119,
+        "openCl": 146634
       },
       "memoryBandwidthGbPerSec": 614,
       "maxMemoryGb": 128,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m5-max-18-core-cpu-40-core-gpu-2026-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2026): single-core 4311, multi-core 29651. Memory bandwidth: \"614 GB/s of memory bandwidth\". Cores: \"(6 \"super cores\", 12 performance cores)\". Maximum RAM 128 GB."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M5-Max-40-Core-GPU-Benchmarks-and-Specs.1245824.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 223119 is Notebookcheck's average for the Apple M5 Max 40-Core GPU (range 222096 to 224987, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 223119 is Notebookcheck's average for the Apple M5 Max 40-Core GPU (range 222096 to 224987, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 146634 is Notebookcheck's average for the Apple M5 Max 40-Core GPU (range 145476 to 148149, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (5 model pages for this chip). Geekbench 6 Metal 223119 is Notebookcheck's average for the Apple M5 Max 40-Core GPU (range 222096 to 224987, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (5 model pages for this chip). Geekbench 6 Metal 223119 is Notebookcheck's average for the Apple M5 Max 40-Core GPU (range 222096 to 224987, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 146634 is Notebookcheck's average for the Apple M5 Max 40-Core GPU (range 145476 to 148149, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m5-pro-15c-16g",
@@ -1154,25 +1195,26 @@
       "geekbench": {
         "singleCore": 4234,
         "multiCore": 25664,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 307,
       "maxMemoryGb": 64,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m5-pro-15-core-cpu-16-core-gpu-2026-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac mini (2026): single-core 4234, multi-core 25664. Cores: \"(5 \"super\" cores, 10 \"performance\" cores)\". Maximum RAM 64 GB."
         },
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m5-pro-15-core-cpu-16-core-gpu-14-2026-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Memory bandwidth: \"307 GB/s of memory bandwidth\"."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m5-pro-18c-20g",
@@ -1187,30 +1229,31 @@
       "geekbench": {
         "singleCore": 4243,
         "multiCore": 28699,
-        "metal": 137187
+        "metal": 137187,
+        "openCl": 88779
       },
       "memoryBandwidthGbPerSec": 307,
       "maxMemoryGb": 64,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m5-pro-18-core-cpu-20-core-gpu-2026-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac mini (2026): single-core 4243, multi-core 28699. Cores: \"(6 \"super\" cores, 12 \"performance\" cores)\". Maximum RAM 64 GB."
         },
         {
           "url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m5-pro-18-core-cpu-20-core-gpu-14-2026-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Memory bandwidth: \"307 GB/s of memory bandwidth\"."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M5-Pro-20-Core-GPU-Benchmarks-and-Specs.1244913.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 137187 is Notebookcheck's average for the Apple M5 Pro 20-Core GPU (range 137187 to 137187, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 137187 is Notebookcheck's average for the Apple M5 Pro 20-Core GPU (range 137187 to 137187, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 88779 is Notebookcheck's average for the Apple M5 Pro 20-Core GPU (range 88251 to 89307, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (5 model pages for this chip). Geekbench 6 Metal 137187 is Notebookcheck's average for the Apple M5 Pro 20-Core GPU (range 137187 to 137187, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (5 model pages for this chip). Geekbench 6 Metal 137187 is Notebookcheck's average for the Apple M5 Pro 20-Core GPU (range 137187 to 137187, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 88779 is Notebookcheck's average for the Apple M5 Pro 20-Core GPU (range 88251 to 89307, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     },
     {
       "id": "m5-ultra-30c-64g",
@@ -1225,20 +1268,21 @@
       "geekbench": {
         "singleCore": 4294,
         "multiCore": 36433,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 1200,
       "maxMemoryGb": 256,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m5-ultra-30-core-cpu-64-core-gpu-2026-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2026): single-core 4294, multi-core 36433. Memory bandwidth: \"1.2 TB/s of memory bandwidth\". Cores: \"(10 \"super cores\", 20 performance cores)\". Maximum RAM 256 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m5-ultra-36c-80g",
@@ -1253,20 +1297,21 @@
       "geekbench": {
         "singleCore": 4325,
         "multiCore": 38370,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 1200,
       "maxMemoryGb": 512,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m5-ultra-36-core-cpu-80-core-gpu-2026-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac Studio (2026): single-core 4325, multi-core 38370. Memory bandwidth: \"1.2 TB/s of memory bandwidth\". Cores: \"(12 \"super cores\", 24 performance cores)\". Maximum RAM 512 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m6-10c-10g",
@@ -1281,20 +1326,21 @@
       "geekbench": {
         "singleCore": 4561,
         "multiCore": 18758,
-        "metal": null
+        "metal": null,
+        "openCl": null
       },
       "memoryBandwidthGbPerSec": 170,
       "maxMemoryGb": 24,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/imac/specs/imac-m6-10-core-cpu-10-core-gpu-two-ports-24-inch-2026-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, iMac (2026): single-core 4561, multi-core 18758. Memory bandwidth: \"170 GB/s of memory bandwidth\". Cores: \"(2 super cores, 3 performance cores, 5 efficiency cores)\". Maximum RAM 24 GB."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml."
+      "note": "CPU figures and specifications from EveryMac (1 model page for this chip). No Geekbench 6 Metal score from Notebookcheck; it can be entered by hand in data/metal-scores.yaml. No Geekbench 6 OpenCL score from Notebookcheck."
     },
     {
       "id": "m6-12c-12g",
@@ -1309,30 +1355,31 @@
       "geekbench": {
         "singleCore": 4617,
         "multiCore": 20891,
-        "metal": 101209
+        "metal": 98364,
+        "openCl": 63879
       },
       "memoryBandwidthGbPerSec": 170,
       "maxMemoryGb": 32,
       "sources": [
         {
           "url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m6-12-core-cpu-12-core-gpu-2026-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Geekbench 6 averages of user-submitted results, Mac mini (2026): single-core 4617, multi-core 20891. Cores: \"(2 \"super\" cores, 4 \"performance\" cores, and 6 \"efficiency\" cores)\". Maximum RAM 32 GB."
         },
         {
           "url": "https://everymac.com/systems/apple/imac/specs/imac-m6-12-core-cpu-12-core-gpu-four-ports-24-inch-2026-specs.html",
-          "retrievedDate": "2026-12-06",
+          "retrievedDate": "2026-12-26",
           "note": "Memory bandwidth: \"170 GB/s of memory bandwidth\"."
         },
         {
           "url": "https://www.notebookcheck.net/Apple-M6-12-Core-GPU-Benchmarks-and-Specs.1401995.0.html",
-          "retrievedDate": "2026-12-06",
-          "note": "Geekbench 6 Metal 101209 is Notebookcheck's average for the Apple M6 12-Core GPU (range 100436 to 101981, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+          "retrievedDate": "2026-12-26",
+          "note": "Geekbench 6 Metal 98364 is Notebookcheck's average for the Apple M6 12-Core GPU (range 92676 to 101981, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 63879 is Notebookcheck's average for the Apple M6 12-Core GPU (range 62185 to 64906, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
         }
       ],
-      "retrievedDate": "2026-12-06",
+      "retrievedDate": "2026-12-26",
       "collectedBy": "structured",
-      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 101209 is Notebookcheck's average for the Apple M6 12-Core GPU (range 100436 to 101981, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\")."
+      "note": "CPU figures and specifications from EveryMac (3 model pages for this chip). Geekbench 6 Metal 98364 is Notebookcheck's average for the Apple M6 12-Core GPU (range 92676 to 101981, \"Geekbench 6.7 - Geekbench 6.7.1 GPU Metal\"). Geekbench 6 OpenCL 63879 is Notebookcheck's average for the Apple M6 12-Core GPU (range 62185 to 64906, \"Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL\")."
     }
   ]
 }

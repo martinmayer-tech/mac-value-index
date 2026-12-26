@@ -14,6 +14,8 @@
 | [ADR-0006](adr/0006-accept-domutils-advisories.md)        | Accept two domutils advisories until cheerio updates        | accepted |
 | [ADR-0007](adr/0007-notebookcheck-opencl-for-pc-parts.md) | Notebookcheck Geekbench 6 scores, with OpenCL for GPUs      | accepted |
 | [ADR-0008](adr/0008-pc-parts-data-ownership.md)           | Backend owns the PC parts table, humans own the wanted list | accepted |
+| [ADR-0009](adr/0009-split-the-pc-laptop-row.md)           | Ship the OpenCL GPU metric before the first PC source       | accepted |
+| [ADR-0010](adr/0010-opencl-gpu-metric-for-macs.md)        | Rank every class on Geekbench 6 OpenCL                      | accepted |
 
 ## Status key
 

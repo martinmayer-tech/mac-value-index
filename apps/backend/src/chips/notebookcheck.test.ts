@@ -41,6 +41,10 @@ describe('Notebookcheck parsing', () => {
       metalMin: 113258,
       metalMax: 114278,
       benchmark: 'Geekbench 6.7 - Geekbench 6.7.1 GPU Metal',
+      openCl: 69666,
+      openClMin: 69553,
+      openClMax: 69778,
+      openClBenchmark: 'Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL',
     });
   });
 
@@ -113,6 +117,10 @@ describe('Metal score priority', () => {
     metalMin: 113258,
     metalMax: 114278,
     benchmark: 'Geekbench 6.7 - Geekbench 6.7.1 GPU Metal',
+    openCl: 69666,
+    openClMin: 69553,
+    openClMax: 69778,
+    openClBenchmark: 'Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL',
   };
 
   it('uses Notebookcheck as structured data', () => {
@@ -163,5 +171,86 @@ describe('Metal score priority', () => {
     ]);
     expect(none.chips.chips[0]?.geekbench.metal).toBeNull();
     expect(none.metalNotEntered).toEqual(['m4-pro-14c-20g']);
+  });
+
+  describe('req-002-chips-opencl: OpenCL from Notebookcheck', () => {
+    it('AC-1: reads OpenCL and Metal from their own blocks', async () => {
+      expect(
+        parseNotebookcheckGpu(
+          await fixture('notebookcheck/m4-pro-20-core.html'),
+          M4_PRO,
+        ),
+      ).toMatchObject({metal: 113768, openCl: 69666});
+    });
+
+    it('AC-2: sets openCl and notes both scores on one source', () => {
+      const built = buildChips(
+        [page],
+        sampleChipsFile([]),
+        null,
+        '2026-12-01',
+        [gpu],
+      );
+      const chip = built.chips.chips[0];
+      expect(chip?.geekbench.openCl).toBe(69666);
+      const notebookcheck = chip?.sources.filter(
+        source => source.url === M4_PRO,
+      );
+      expect(notebookcheck).toHaveLength(1);
+      expect(notebookcheck?.[0]?.note).toContain('Metal 113768');
+      expect(notebookcheck?.[0]?.note).toContain('OpenCL 69666');
+      expect(chip?.note).toContain('OpenCL 69666');
+      expect(built.openClMissing).toEqual([]);
+    });
+
+    it('AC-2: keeps OpenCL when Metal comes from a hand entry', () => {
+      const built = buildChips(
+        [page],
+        sampleChipsFile([]),
+        {
+          schemaVersion: 1,
+          geekbenchVersion: '6',
+          chartUrl: 'https://browser.geekbench.com/metal-benchmarks',
+          instructions: 'Optional.',
+          scores: [
+            {
+              chipId: 'm4-pro-14c-20g',
+              chartName: null,
+              metal: 120000,
+              sourceUrl: 'https://browser.geekbench.com/metal-benchmarks',
+              retrievedDate: '2026-12-01',
+              note: null,
+            },
+          ],
+        },
+        '2026-12-01',
+        [gpu],
+      );
+      const chip = built.chips.chips[0];
+      expect(chip?.geekbench).toMatchObject({metal: 120000, openCl: 69666});
+      expect(
+        chip?.sources.find(source => source.url === M4_PRO)?.note,
+      ).toContain('OpenCL 69666');
+    });
+
+    it('lists a chip whose page has no OpenCL result', () => {
+      const built = buildChips(
+        [page],
+        sampleChipsFile([]),
+        null,
+        '2026-12-01',
+        [
+          {
+            ...gpu,
+            openCl: null,
+            openClMin: null,
+            openClMax: null,
+            openClBenchmark: null,
+          },
+        ],
+      );
+      expect(built.chips.chips[0]?.geekbench.openCl).toBeNull();
+      expect(built.openClMissing).toEqual(['m4-pro-14c-20g']);
+    });
   });
 });

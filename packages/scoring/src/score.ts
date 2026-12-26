@@ -22,7 +22,8 @@ export interface ScoreInput {
   readonly priceGbp: number;
   readonly multiCore: number;
   readonly singleCore: number;
-  readonly metal: number;
+  /** GPU compute score: Geekbench 6 OpenCL from 0.4.0 (ADR-0010). */
+  readonly gpu: number;
   readonly memoryBandwidthGbPerSec: number;
   readonly memoryHeadroomGb: number;
   readonly usableStorageGb: number;
@@ -72,7 +73,7 @@ export function scoreListings(
   const bestOf = {
     multiCore: best(inputs.map(input => input.multiCore)),
     singleCore: best(inputs.map(input => input.singleCore)),
-    metal: best(inputs.map(input => input.metal)),
+    gpu: best(inputs.map(input => input.gpu)),
     bandwidth: best(inputs.map(input => input.memoryBandwidthGbPerSec)),
     headroom: best(inputs.map(input => input.memoryHeadroomGb)),
     storage: best(inputs.map(input => input.usableStorageGb)),
@@ -81,7 +82,7 @@ export function scoreListings(
 
   return inputs.map(input => {
     const gpuAndBandwidth =
-      (split.metal * normalise(input.metal, bestOf.metal) +
+      (split.metal * normalise(input.gpu, bestOf.gpu) +
         split.memoryBandwidth *
           normalise(input.memoryBandwidthGbPerSec, bestOf.bandwidth)) /
       100;

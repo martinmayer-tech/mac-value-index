@@ -11,7 +11,12 @@ export function sampleChip(overrides: Partial<ChipVariant> = {}): ChipVariant {
     generation: 4,
     cpuCores: {total: 12, performance: 8, efficiency: 4},
     gpuCores: 16,
-    geekbench: {singleCore: 3800, multiCore: 20000, metal: 100000},
+    geekbench: {
+      singleCore: 3800,
+      multiCore: 20000,
+      metal: 100000,
+      openCl: 60000,
+    },
     memoryBandwidthGbPerSec: 273,
     maxMemoryGb: 64,
     sources: [

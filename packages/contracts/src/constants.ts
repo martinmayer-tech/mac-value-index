@@ -23,6 +23,9 @@ export const DEVICE_CLASSES = [
 /** Operating system a listing runs (ADR-0002). */
 export const OPERATING_SYSTEMS = ['macos', 'windows', 'linux', 'none'] as const;
 
+/** Geekbench 6 GPU test that feeds the GPU share of a profile (ADR-0010). */
+export const GPU_BENCHMARKS = ['metal', 'opencl'] as const;
+
 export const COLLECTED_BY = ['structured', 'agent', 'manual'] as const;
 
 export const ADAPTER_KINDS = ['structured', 'agent'] as const;

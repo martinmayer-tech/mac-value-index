@@ -4,6 +4,7 @@
 // a reader's own weights, using the shared @mvi/scoring code.
 
 import type {Condition, FormFactor, MetricKey, Results} from '@mvi/contracts';
+import {GPU_BENCHMARK_LABELS} from '@mvi/contracts';
 import {METRIC_KEYS} from '@mvi/contracts/constants';
 
 /** One listing's pre-calculated figures under one profile. */
@@ -35,7 +36,8 @@ export interface RankingRow {
   readonly year: number | null;
   readonly multiCore: number | null;
   readonly singleCore: number | null;
-  readonly metal: number | null;
+  /** Geekbench 6 GPU score in the snapshot's GPU API (ADR-0010). */
+  readonly gpuScore: number | null;
   readonly memoryBandwidthGbPerSec: number | null;
   readonly seller: string;
   /** Cosmetic grade stated by a third-party refurbisher. */
@@ -62,6 +64,8 @@ export interface RankingData {
   readonly profiles: readonly ProfileOption[];
   /** Model class labels, smallest first, starting with the "below" label. */
   readonly modelClasses: readonly string[];
+  /** The GPU API behind `gpuScore`, as readers see it: "OpenCL" or "Metal". */
+  readonly gpuLabel: string;
   /** How the default profile splits "GPU and bandwidth" (percentages). */
   readonly gpuSplit: {readonly metal: number; readonly memoryBandwidth: number};
   readonly rows: readonly RankingRow[];
@@ -129,7 +133,10 @@ export function buildRankingData(results: Results): RankingData {
       year: listing.year,
       multiCore: listing.chip.multiCore,
       singleCore: listing.chip.singleCore,
-      metal: listing.chip.metal,
+      gpuScore:
+        results.gpuBenchmark === 'opencl'
+          ? listing.chip.openCl
+          : listing.chip.metal,
       memoryBandwidthGbPerSec: listing.chip.memoryBandwidthGbPerSec,
       seller: listing.seller,
       grade:
@@ -155,6 +162,7 @@ export function buildRankingData(results: Results): RankingData {
             defaultProfile.belowSmallestClassLabel,
             ...defaultProfile.modelClasses.map(modelClass => modelClass.label),
           ],
+    gpuLabel: GPU_BENCHMARK_LABELS[results.gpuBenchmark],
     gpuSplit: {
       metal: defaultProfile?.gpuAndBandwidthSplit.metal ?? 50,
       memoryBandwidth:

@@ -20,7 +20,7 @@ function input(overrides: Partial<ScoreInput> = {}): ScoreInput {
     priceGbp: 1000,
     multiCore: 10000,
     singleCore: 3000,
-    metal: 50000,
+    gpu: 50000,
     memoryBandwidthGbPerSec: 100,
     memoryHeadroomGb: 20,
     usableStorageGb: 400,
@@ -72,7 +72,7 @@ describe('scoreListings', () => {
           id: 'half',
           multiCore: 5000,
           singleCore: 1500,
-          metal: 25000,
+          gpu: 25000,
           memoryBandwidthGbPerSec: 50,
           memoryHeadroomGb: 10,
           usableStorageGb: 200,
@@ -89,8 +89,8 @@ describe('scoreListings', () => {
   it('splits GPU and bandwidth as the profile says', () => {
     const [entry] = scoreListings(
       [
-        input({id: 'x', metal: 50000, memoryBandwidthGbPerSec: 50}),
-        input({id: 'y', metal: 25000, memoryBandwidthGbPerSec: 100}),
+        input({id: 'x', gpu: 50000, memoryBandwidthGbPerSec: 50}),
+        input({id: 'y', gpu: 25000, memoryBandwidthGbPerSec: 100}),
       ],
       sampleProfile({gpuAndBandwidthSplit: {metal: 100, memoryBandwidth: 0}}),
     );
@@ -164,7 +164,7 @@ const inputArbitrary = fc.record({
   priceGbp: fc.integer({min: 300, max: 12000}),
   multiCore: fc.integer({min: 5000, max: 40000}),
   singleCore: fc.integer({min: 2000, max: 5000}),
-  metal: fc.integer({min: 20000, max: 300000}),
+  gpu: fc.integer({min: 20000, max: 300000}),
   memoryBandwidthGbPerSec: fc.integer({min: 60, max: 1200}),
   memoryHeadroomGb: fc.integer({min: 0, max: 500}),
   usableStorageGb: fc.integer({min: 0, max: 8000}),

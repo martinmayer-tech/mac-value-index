@@ -1,8 +1,8 @@
 # product.yml: product-level version manifest.
 id: 'mac-value-index'
 name: 'Mac Value Index'
-version: '0.3.0'
-feature: '0000002-cross-platform-benchmarks'
+version: '0.4.0'
+feature: '0000010-opencl-gpu-metric'
 versionPolicy: 'max-component-version'
 releaseSize: 'medium'
 baselineCommand: 'pnpm install --frozen-lockfile && pnpm test'
@@ -11,3 +11,7 @@ components:
     path: 'packages/contracts/component.yml'
   - id: 'backend'
     path: 'apps/backend/component.yml'
+  - id: 'scoring'
+    path: 'packages/scoring/component.yml'
+  - id: 'web'
+    path: 'apps/web/component.yml'

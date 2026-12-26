@@ -5,6 +5,7 @@ import {
   COLLECTED_BY,
   CONDITIONS,
   DEVICE_CLASSES,
+  GPU_BENCHMARKS,
   FORM_FACTORS,
   OPERATING_SYSTEMS,
   SCHEMA_VERSION,
@@ -44,6 +45,15 @@ export type DeviceClass = z.infer<typeof deviceClassSchema>;
 
 export const osSchema = z.enum(OPERATING_SYSTEMS);
 export type OperatingSystem = z.infer<typeof osSchema>;
+
+export const gpuBenchmarkSchema = z.enum(GPU_BENCHMARKS);
+export type GpuBenchmark = z.infer<typeof gpuBenchmarkSchema>;
+
+/** How reports and the site name each GPU API. */
+export const GPU_BENCHMARK_LABELS: Readonly<Record<GpuBenchmark, string>> = {
+  metal: 'Metal',
+  opencl: 'OpenCL',
+};
 
 export const collectedBySchema = z.enum(COLLECTED_BY);
 export type CollectedBy = z.infer<typeof collectedBySchema>;

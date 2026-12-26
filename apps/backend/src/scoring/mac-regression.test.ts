@@ -1,4 +1,5 @@
-// req-003: the Mac rankings and reports must not change after the device model change.
+// req-003 (0000001): committed results must match a rebuild from committed inputs.
+// ADR-0010 moved the GPU share to OpenCL, so the 2026-12-06 baseline changed once.
 // Inputs go through the same loaders the `score` and `report` commands use.
 
 import {readFile} from 'node:fs/promises';

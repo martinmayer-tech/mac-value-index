@@ -1,4 +1,4 @@
-// Parses Notebookcheck GPU pages for Geekbench 6 Metal scores.
+// Parses Notebookcheck GPU pages for Geekbench 6 Metal and OpenCL scores.
 //
 // Geekbench does not allow automated collection, and EveryMac does not
 // publish GPU scores. Notebookcheck publishes, for every Apple GPU variant,
@@ -54,6 +54,11 @@ export interface NotebookcheckGpu {
   readonly metalMax: number | null;
   /** The benchmark heading the figure was read from. */
   readonly benchmark: string | null;
+  /** Geekbench 6 OpenCL average; null when the page has no such result (ADR-0010). */
+  readonly openCl: number | null;
+  readonly openClMin: number | null;
+  readonly openClMax: number | null;
+  readonly openClBenchmark: string | null;
 }
 
 const NAME = /^Apple\s+(M\d+(?:\s+(?:Pro|Max|Ultra))?)\s+(\d+)-Core\s+GPU$/i;
@@ -122,6 +127,24 @@ export function parseNotebookcheckGpu(
           benchmark: metalBlock.heading,
         };
 
+  const openClBlock = blocks.find(
+    block =>
+      /\bGeekbench 6[\d.]*\b.*\bGPU OpenCL\b/i.test(block.heading) &&
+      !/Geekbench 7/i.test(block.heading),
+  );
+  const openCl: Pick<
+    NotebookcheckGpu,
+    'openCl' | 'openClMin' | 'openClMax' | 'openClBenchmark'
+  > =
+    openClBlock === undefined
+      ? {openCl: null, openClMin: null, openClMax: null, openClBenchmark: null}
+      : {
+          openCl: whole(openClBlock.data.avg_value),
+          openClMin: whole(openClBlock.data.min_value),
+          openClMax: whole(openClBlock.data.max_value),
+          openClBenchmark: openClBlock.heading,
+        };
+
   const match = NAME.exec(name ?? '');
   const chipFamily = canonicalChipFamily(match?.[1] ?? '');
   if (name === null || match?.[2] === undefined || chipFamily === null) {
@@ -141,5 +164,5 @@ export function parseNotebookcheckGpu(
   if (pipelines !== undefined && Number(pipelines) !== gpuCores) {
     return null;
   }
-  return {url, name, chipFamily, gpuCores, ...metal};
+  return {url, name, chipFamily, gpuCores, ...metal, ...openCl};
 }

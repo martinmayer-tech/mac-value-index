@@ -26,7 +26,9 @@ Validated by `resultsFileSchema`. Each result listing extends the listing, so it
 
 ### data/chips.json and data/metal-scores.yaml
 
-Unchanged in 0.3.0.
+In 0.4.0 `geekbench` gains `openCl`, a positive integer or null. Older files default it to null (ADR-0010).
+
+Results gain `gpuBenchmark` (`metal` or `opencl`, default `metal`) and `openCl` on each listing chip (default null).
 
 ### data/pc-parts.json and data/pc-parts-wanted.yaml
 
@@ -44,8 +46,9 @@ Added in 0.3.0 (ADR-0007, ADR-0008). Both start at `schemaVersion: 1`.
 
 ## Migration History
 
-| ID    | Version | Description                                        | Status   | Destructive |
-| ----- | ------- | -------------------------------------------------- | -------- | ----------- |
-| M-001 | 0.1.0   | Initial schema                                     | applied  | no          |
-| M-003 | 0.3.0   | Add the PC parts table and wanted list (new files) | applied  | no          |
-| M-002 | 0.2.0   | Add `deviceClass` and `os` with input defaults     | proposed | no          |
+| ID    | Version | Description                                                                      | Status  | Destructive |
+| ----- | ------- | -------------------------------------------------------------------------------- | ------- | ----------- |
+| M-001 | 0.1.0   | Initial schema                                                                   | applied | no          |
+| M-002 | 0.2.0   | Add `deviceClass` and `os` with input defaults                                   | applied | no          |
+| M-003 | 0.3.0   | Add the PC parts table and wanted list (new files)                               | applied | no          |
+| M-004 | 0.4.0   | Add `openCl` on chips and result chips, `gpuBenchmark` on results, with defaults | applied | no          |

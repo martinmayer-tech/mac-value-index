@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: 'contracts'
 name: 'Data contracts'
-feature: '0000002-cross-platform-benchmarks'
-version: '0.3.0'
+feature: '0000010-opencl-gpu-metric'
+version: '0.4.0'
 status: 'active'
 type: 'component-pack'
 domain: 'value-index'

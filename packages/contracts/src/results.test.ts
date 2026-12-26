@@ -55,6 +55,7 @@ function sampleResults(): Results {
     singleCore: 3800,
     multiCore: 20000,
     metal: 100000,
+    openCl: 60000,
     memoryBandwidthGbPerSec: 273,
     maxMemoryGb: 64,
   };
@@ -62,6 +63,7 @@ function sampleResults(): Results {
     schemaVersion: 1,
     snapshotDate: '2026-01-05',
     geekbenchVersion: '6',
+    gpuBenchmark: 'opencl',
     defaultProfileId: profile.id,
     normalisation: {
       method: 'divide-by-snapshot-best',

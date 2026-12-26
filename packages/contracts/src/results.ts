@@ -5,6 +5,7 @@ import {
   conditionSchema,
   findDuplicates,
   gbpSchema,
+  gpuBenchmarkSchema,
   isoDateSchema,
   nonEmptyStringSchema,
   nonNegativeIntSchema,
@@ -32,6 +33,7 @@ export const listingChipSchema = z.strictObject({
   singleCore: positiveIntSchema.nullable(),
   multiCore: positiveIntSchema.nullable(),
   metal: positiveIntSchema.nullable(),
+  openCl: positiveIntSchema.nullable().default(null),
   memoryBandwidthGbPerSec: z.number().positive().nullable(),
   maxMemoryGb: positiveIntSchema.nullable(),
 });
@@ -189,6 +191,8 @@ export const resultsSchema = z
     schemaVersion: schemaVersionSchema,
     snapshotDate: isoDateSchema,
     geekbenchVersion: nonEmptyStringSchema,
+    /** The GPU test behind the GPU share. Older results used Metal. */
+    gpuBenchmark: gpuBenchmarkSchema.default('metal'),
     defaultProfileId: slugSchema,
     normalisation: z.strictObject({
       method: z.literal('divide-by-snapshot-best'),

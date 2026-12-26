@@ -12,8 +12,9 @@ weights:
   singleCore: 20
   usableStorage: 10
 gpuAndBandwidthSplit:
-  # The "GPU and bandwidth" metric is half normalised Geekbench Metal score
-  # and half normalised memory bandwidth.
+  # The "GPU and bandwidth" metric is half normalised Geekbench 6 OpenCL
+  # score and half normalised memory bandwidth. The key "metal" names the
+  # GPU share for every API (ADR-0010).
   metal: 50
   memoryBandwidth: 50
 reservations:

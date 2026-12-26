@@ -164,7 +164,12 @@ describe('buildChips', () => {
     expect(chip).toMatchObject({
       id: 'm2-max-12c-30g',
       generation: 2,
-      geekbench: {singleCore: 2719, multiCore: 14777, metal: null},
+      geekbench: {
+        singleCore: 2719,
+        multiCore: 14777,
+        metal: null,
+        openCl: null,
+      },
       maxMemoryGb: 96,
       collectedBy: 'structured',
     });
@@ -176,7 +181,7 @@ describe('buildChips', () => {
     const earlier = sampleChip({
       id: 'm2-max-12c-30g',
       collectedBy: 'agent',
-      geekbench: {singleCore: 1, multiCore: 1, metal: 80000},
+      geekbench: {singleCore: 1, multiCore: 1, metal: 80000, openCl: null},
       sources: [
         {
           url: 'https://example.com/metal',
