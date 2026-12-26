@@ -18,7 +18,7 @@ The north star needs one device model for every class. A listing can name only a
 |---------|-------------|----------|------|
 | PC hardware fields | As a maintainer, I record a PC listing's CPU and GPU by part id, so that its scores come from the sourced parts table | must-have | 1 |
 | PC scoring | As a reader, I see PC listings ranked beside Macs on one scale, so that I compare value across platforms | must-have | 1 |
-| Site guard | As a maintainer, I get a clear build error if results hold PC rows before the site can show them, so that no page shows wrong figures | must-have | 1 |
+| Site guard | As a maintainer, I get a clear build error for PC rows the site cannot show yet, so that no page shows wrong figures | must-have | 1 |
 
 ## Target Architecture
 

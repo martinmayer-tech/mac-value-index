@@ -12,7 +12,7 @@ version: "0.1.0"
 
 ## User Story
 
-As a maintainer, I get a clear build error if results hold PC rows before the site can show them, so that no page shows wrong figures.
+As a maintainer, I get a clear build error for PC rows the site cannot show yet, so that no page shows wrong figures.
 
 ## Functional Requirements
 - `loadSnapshots` narrows each listing to one with a chip.

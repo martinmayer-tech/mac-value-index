@@ -11,7 +11,7 @@
 - User stories:
   - US-001: As a maintainer, I record a PC listing's CPU and GPU by part id, so that its scores come from the sourced parts table.
   - US-002: As a reader, I see PC listings ranked beside Macs on one scale, so that I compare value across platforms.
-  - US-003: As a maintainer, I get a clear build error if results hold PC rows before the site can show them, so that no page shows wrong figures.
+  - US-003: As a maintainer, I get a clear build error for PC rows the site cannot show yet, so that no page shows wrong figures.
 - Acceptance criteria confirmed: 6
 - Constraints: north star Limits. Mac-only snapshots stay byte-identical. No estimated benchmark or bandwidth. No new dependency.
 - Integrations: none new
