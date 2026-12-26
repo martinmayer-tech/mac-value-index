@@ -104,3 +104,4 @@ Scope Lock complete. All four scenario paths captured.
 - Done: REQ-001 refactor (code, primary, low, 2026-12-26T14:50:59Z): no change needed
 - Improve: REQ-001: no change worth making (2026-12-26T14:50:59Z)
 Tests run: REQ-001: packages/contracts/ 57 passed (2026-12-26T14:50:59Z)
+- In progress: REQ-002 test-writer (2026-12-26T14:51:02Z)
