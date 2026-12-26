@@ -19,13 +19,15 @@ A listing names an Apple chip by `chipId`, and each result listing copies Mac ch
 
 ## Decision
 
-- Add row 4, `0000011-pc-listing-model`. Listings gain `cpuId` and `gpuId`, which point at `data/pc-parts.json`. Scoring ranks PC listings beside Macs. The site hides PC rows until the class filter ships.
-- Move `0000003-pc-laptop-first-source` to row 5. It adds the Laptops Direct adapter only.
+- Add row 4, `0000011-pc-listing-model`. Listings gain `cpuId` and `gpuId`, which point at `data/pc-parts.json`. Scoring ranks PC listings beside Macs. The site build refuses PC rows until the class filter ships.
+- Move `0000004-site-class-filter` to row 5. It renders PC rows from test fixtures and hides a class below 20 ranked listings.
+- Move `0000003-pc-laptop-first-source` to row 6. It adds the Laptops Direct adapter only. The site then shows PC laptops once a snapshot holds 20.
 
 ## Alternatives Considered
 
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
+| Keep the source before the filter | Real data reaches the filter row | The source row would commit a snapshot that the site cannot show | A PC snapshot would break the site build |
 | Keep row 5 whole | One PR | Contracts, scoring, site, and a new adapter in one review | Too large to review |
 | Fake a chip per CPU and GPU pair | No schema change | Invents generation and core counts | Breaks the evidence rule |
 
