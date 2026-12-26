@@ -136,9 +136,9 @@ Deviation: run 0000010 wrote no migration proposal for M-004. This run adds `pac
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T16:21:52Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-26T16:28:18Z` |
+| Wall clock | `6` |
+| Wall clock (s) | `386` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -147,3 +147,19 @@ Deviation: run 0000010 wrote no migration proposal for M-004. This run adds `pac
 | Notes | `none` |
 
 Correction: `pnpm ci:local` failed. Branch coverage for `apps/backend/src/scoring/**` fell to 93.33%, below 95%. The fix narrows Mac listings with `isMac` and tests a PC listing with no part ids. Coverage is now 97.26% (2026-12-26T16:23:42Z)
+- Complete: P3 (2026-12-26T16:28:18Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-26T16:28:18Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
