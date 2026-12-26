@@ -1,7 +1,7 @@
 ---
 title: "ADR 0013: Name PC hardware by part ids in the listing model"
 summary: "A PC listing names a CPU and a GPU from data/pc-parts.json. A Mac listing keeps its chip id."
-status: "proposed"
+status: "accepted"
 component: "contracts"
 version: "0.1.0"
 ---

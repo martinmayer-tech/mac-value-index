@@ -20,6 +20,7 @@ Hard Limit 3 needs a migration proposal before any schema code. P1 of 0000011 co
 ## Decision
 
 - The check leaves out `*/*/docs/**` and `*/*/component.yml` under any top folder.
+- lint-staged runs ESLint with `--no-warn-ignored`, so a commit of a pack file that ESLint ignores no longer fails on a warning.
 - Two pack tests pin it. A doc under `packages/demo/docs/` passes, and code under `packages/demo/src/` still fails.
 - The agent made the change during P4 of 0000011, which departs from the ship rule against pack edits. The only alternative was a stop.
 

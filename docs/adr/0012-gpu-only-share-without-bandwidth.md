@@ -1,7 +1,7 @@
 ---
 title: "ADR 0012: Score the GPU share on the GPU alone when bandwidth does not apply"
 summary: "A PC listing has no sourced memory bandwidth, so its GPU-and-bandwidth share is the normalised OpenCL score alone."
-status: "proposed"
+status: "accepted"
 component: "scoring"
 version: "0.1.0"
 ---
