@@ -136,11 +136,27 @@ Deviation: `apps/web` and `packages/scoring` had no `component.yml`, against Har
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T15:42:30Z` |
+| End | `2026-12-26T15:47:29Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `299` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P3 (2026-12-26T15:47:29Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-26T15:47:29Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
