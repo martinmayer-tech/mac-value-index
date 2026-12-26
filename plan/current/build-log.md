@@ -123,6 +123,9 @@ Tests run: REQ-003: apps/web 51 passed (2026-12-26T16:54:27Z)
 
 Tests run: REQ-004: apps/web 51 passed (2026-12-26T16:54:27Z)
 
+- In progress: U4 living docs (2026-12-26T16:55:03Z)
+- RED: U4 living docs (2026-12-26T16:55:03Z)
+- GREEN: U4 living docs (2026-12-26T16:55:03Z)
 - Done: U4 living docs (docs, primary, low, 2026-12-26T16:55:03Z): frontend spec data loading and filters, README note on the class threshold, and web component.yml at 0.6.0
 - Complete: P2 (2026-12-26T16:55:08Z)
 
@@ -153,12 +156,31 @@ Tests run: verification on mixed roots with 22 and 19 ranked PCs passed (2026-12
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T17:06:21Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-26T17:06:39Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `18` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-corrections: 1 (2026-12-26T17:06:39Z)
+- Complete: P4 (2026-12-26T17:06:39Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `22` |
+| Total wall clock (s) | `1339` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
