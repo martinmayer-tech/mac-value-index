@@ -1,7 +1,7 @@
 ---
 title: "ADR 0010: Rank every class on Geekbench 6 OpenCL"
 summary: "The GPU share of every profile moves from Metal to OpenCL. Published Mac scores change. The profile key keeps its name."
-status: "proposed"
+status: "accepted"
 component: "backend"
 version: "0.1.0"
 ---
