@@ -13,6 +13,8 @@ import {
   formatGbp,
   formatNumber,
   formatStorage,
+  macHardware,
+  pcHardware,
 } from '../scoring/text.js';
 
 type ListingLookup = ReadonlyMap<string, ResultListing>;
@@ -50,7 +52,7 @@ function rankingRow(entry: RankedListing, listing: ResultListing): string[] {
   return [
     String(entry.rank),
     link(listing.model, listing.sourceUrl),
-    listing.chip.label,
+    hardwareLabel(listing),
     `${listing.ramGb}GB`,
     formatStorage(listing.ssdGb),
     conditionLabel(listing.condition),
@@ -92,8 +94,21 @@ function rankingTable(
   return table(RANKING_HEADERS, rows);
 }
 
+/** The chip label for a Mac, the CPU and GPU label for a PC. */
+function hardwareLabel(listing: ResultListing): string {
+  return listing.chip?.label ?? listing.parts?.label ?? '';
+}
+
 function describe(listing: ResultListing): string {
-  return `${listing.model} ${listing.chip.family} ${listing.chip.cpuCores}/${listing.chip.gpuCores}-core ${listing.ramGb}GB ${formatStorage(listing.ssdGb)}`;
+  const hardware =
+    listing.chip === null
+      ? pcHardware(listing.parts?.cpu.name ?? '', listing.parts?.gpu.name ?? '')
+      : macHardware(
+          listing.chip.family,
+          listing.chip.cpuCores,
+          listing.chip.gpuCores,
+        );
+  return `${listing.model} ${hardware} ${listing.ramGb}GB ${formatStorage(listing.ssdGb)}`;
 }
 
 function priceBandSection(
@@ -305,7 +320,29 @@ function sourcesSection(results: Results): string {
     'Chip specifications and benchmarks:',
     '',
     table(['Chip', 'Collected by', 'Retrieved', 'Sources'], chipRows),
+    ...partsSection(results),
   ].join('\n');
+}
+
+/** PC part benchmarks with their sources. Empty for Mac-only results. */
+function partsSection(results: Results): string[] {
+  if (results.pcParts === undefined) {
+    return [];
+  }
+  const row = (
+    kind: string,
+    part: {name: string; sourceUrl: string; retrievedDate: string},
+  ): string[] => [kind, link(part.name, part.sourceUrl), part.retrievedDate];
+  const rows = [
+    ...results.pcParts.cpus.map(cpu => row('CPU', cpu)),
+    ...results.pcParts.gpus.map(gpu => row('GPU', gpu)),
+  ];
+  return [
+    '',
+    'PC part benchmarks:',
+    '',
+    table(['Part', 'Name', 'Retrieved'], rows),
+  ];
 }
 
 function exclusionsSection(

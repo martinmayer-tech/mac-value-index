@@ -9,8 +9,12 @@ import type {
   Exclusion,
   Listing,
   ListingChip,
+  ListingParts,
   ListingSnapshot,
   NewVersusRefurbished,
+  PcCpu,
+  PcGpu,
+  PcPartsFile,
   PriceBandPick,
   Profile,
   ProfileResult,
@@ -29,7 +33,9 @@ import {
   configurationName,
   formatGbp,
   formatStorage,
+  macHardware,
   NO_LISTINGS_CONCLUSION,
+  pcHardware,
   summaryLine,
 } from './text.js';
 
@@ -55,9 +61,48 @@ function smallestClassHeadroom(profile: Profile): number {
   return must(profile.modelClasses[0], 'smallest model class').minHeadroomGb;
 }
 
+/**
+ * The figures scoring needs, from a Mac chip or from PC parts (ADR-0013).
+ * `scoreIds` names the record behind each score, for exclusion messages.
+ */
+export interface Hardware {
+  readonly name: string;
+  readonly singleCore: number | null;
+  readonly multiCore: number | null;
+  readonly openCl: number | null;
+  readonly scoreIds: {readonly cpu: string; readonly gpu: string};
+  /** Null with `bandwidthApplies` false means a PC (ADR-0012). */
+  readonly memoryBandwidthGbPerSec: number | null;
+  readonly bandwidthApplies: boolean;
+}
+
+export function chipHardware(chip: ChipVariant): Hardware {
+  return {
+    name: macHardware(chip.family, totalCpuCores(chip), chip.gpuCores),
+    singleCore: chip.geekbench.singleCore,
+    multiCore: chip.geekbench.multiCore,
+    openCl: chip.geekbench.openCl,
+    scoreIds: {cpu: chip.id, gpu: chip.id},
+    memoryBandwidthGbPerSec: chip.memoryBandwidthGbPerSec,
+    bandwidthApplies: true,
+  };
+}
+
+export function partsHardware(cpu: PcCpu, gpu: PcGpu): Hardware {
+  return {
+    name: pcHardware(cpu.name, gpu.name),
+    singleCore: cpu.singleCore,
+    multiCore: cpu.multiCore,
+    openCl: gpu.openCl,
+    scoreIds: {cpu: cpu.id, gpu: gpu.id},
+    memoryBandwidthGbPerSec: null,
+    bandwidthApplies: false,
+  };
+}
+
 interface Eligible {
   readonly listing: Listing;
-  readonly chip: ChipVariant;
+  readonly hardware: Hardware;
   readonly input: ScoreInput;
 }
 
@@ -102,7 +147,7 @@ function excluded(
 /** Applies the floors and checks that every weighted metric is known. */
 export function classify(
   listing: Listing,
-  chip: ChipVariant,
+  hardware: Hardware,
   profile: Profile,
 ): Classified {
   const {floors, weights, gpuAndBandwidthSplit: split} = profile;
@@ -121,43 +166,49 @@ export function classify(
     );
   }
   // The GPU share reads OpenCL for every class (ADR-0010).
-  const {singleCore, multiCore, openCl} = chip.geekbench;
+  const {singleCore, multiCore, openCl, scoreIds} = hardware;
   const gpuNeeded = weights.gpuAndBandwidth > 0 && split.metal > 0;
   const bandwidthNeeded =
     weights.gpuAndBandwidth > 0 && split.memoryBandwidth > 0;
   const singleNeeded = weights.singleCore > 0;
   const missing = [
-    multiCore === null ? 'multi-core' : null,
-    singleCore === null && singleNeeded ? 'single-core' : null,
-    openCl === null && gpuNeeded ? 'OpenCL' : null,
-  ].filter(name => name !== null);
+    multiCore === null ? {name: 'multi-core', id: scoreIds.cpu} : null,
+    singleCore === null && singleNeeded
+      ? {name: 'single-core', id: scoreIds.cpu}
+      : null,
+    openCl === null && gpuNeeded ? {name: 'OpenCL', id: scoreIds.gpu} : null,
+  ].filter(entry => entry !== null);
   if (multiCore === null || missing.length > 0) {
+    const ids = [...new Set(missing.map(entry => entry.id))].join(' and ');
     return excluded(
       listing,
       'missing-benchmark',
-      `No verified Geekbench ${missing.join(', ')} score for ${chip.id}.`,
+      `No verified Geekbench ${missing.map(entry => entry.name).join(', ')} score for ${ids}.`,
     );
   }
-  const bandwidth = chip.memoryBandwidthGbPerSec;
-  if (bandwidth === null && bandwidthNeeded) {
+  const bandwidth = hardware.memoryBandwidthGbPerSec;
+  if (bandwidth === null && bandwidthNeeded && hardware.bandwidthApplies) {
     return excluded(
       listing,
       'missing-memory-bandwidth',
-      `No verified memory bandwidth figure for ${chip.id}.`,
+      `No verified memory bandwidth figure for ${scoreIds.cpu}.`,
     );
   }
   return {
     kind: 'eligible',
     eligible: {
       listing,
-      chip,
+      hardware,
       input: {
         id: listing.id,
         priceGbp: listing.priceGbp,
         multiCore,
         singleCore: singleCore ?? 0,
         gpu: openCl ?? 0,
-        memoryBandwidthGbPerSec: bandwidth ?? 0,
+        // A PC passes null: the GPU fills the share (ADR-0012).
+        memoryBandwidthGbPerSec: hardware.bandwidthApplies
+          ? (bandwidth ?? 0)
+          : null,
         memoryHeadroomGb: memoryHeadroomGb(listing.ramGb, profile),
         usableStorageGb: usableStorageGb(listing.ssdGb, profile),
       },
@@ -165,12 +216,10 @@ export function classify(
   };
 }
 
-function nameOf(listing: Listing, chip: ChipVariant): string {
+function nameOf(listing: Listing, hardware: Hardware): string {
   return configurationName({
     model: listing.model,
-    chipFamily: chip.family,
-    cpuCores: totalCpuCores(chip),
-    gpuCores: chip.gpuCores,
+    hardware: hardware.name,
     ramGb: listing.ramGb,
     ssdGb: listing.ssdGb,
   });
@@ -236,7 +285,10 @@ export function storageSensitivity(
   const baselineWinner = baseline[0]?.id ?? null;
   const winnerChanged = winner !== baselineWinner;
   const names = new Map(
-    eligible.map(item => [item.listing.id, nameOf(item.listing, item.chip)]),
+    eligible.map(item => [
+      item.listing.id,
+      nameOf(item.listing, item.hardware),
+    ]),
   );
   const scenario = `Adding a ${formatStorage(external.capacityGb)} external SSD (${formatGbp(external.priceGbp)}) to every desktop`;
   let summary = `${scenario} leaves no listing to rank.`;
@@ -255,17 +307,65 @@ export function storageSensitivity(
   };
 }
 
-function chipFor(
-  listing: Listing,
-  chips: ReadonlyMap<string, ChipVariant>,
-): ChipVariant {
-  const chip = chips.get(listing.chipId);
+/** The chips and PC parts a snapshot can refer to. */
+export interface HardwareTables {
+  readonly chips: ReadonlyMap<string, ChipVariant>;
+  readonly cpus: ReadonlyMap<string, PcCpu>;
+  readonly gpus: ReadonlyMap<string, PcGpu>;
+}
+
+/** A Mac listing: one that names a chip. */
+type MacListing = Listing & {readonly chipId: string};
+
+function isMac(listing: Listing): listing is MacListing {
+  return listing.chipId !== null;
+}
+
+function chipFor(listing: MacListing, tables: HardwareTables): ChipVariant {
+  const chip = tables.chips.get(listing.chipId);
   if (chip === undefined) {
     throw new ScoringError(
       `Listing ${listing.id} refers to unknown chip "${listing.chipId}".`,
     );
   }
   return chip;
+}
+
+function partsFor(
+  listing: Listing,
+  tables: HardwareTables,
+): {readonly cpu: PcCpu; readonly gpu: PcGpu} {
+  const cpu =
+    listing.cpuId === undefined ? undefined : tables.cpus.get(listing.cpuId);
+  const gpu =
+    listing.gpuId === undefined ? undefined : tables.gpus.get(listing.gpuId);
+  if (cpu === undefined || gpu === undefined) {
+    throw new ScoringError(
+      `Listing ${listing.id} refers to an unknown part: cpu "${listing.cpuId ?? ''}", gpu "${listing.gpuId ?? ''}". Check data/pc-parts.json.`,
+    );
+  }
+  return {cpu, gpu};
+}
+
+function hardwareFor(listing: Listing, tables: HardwareTables): Hardware {
+  if (isMac(listing)) {
+    return chipHardware(chipFor(listing, tables));
+  }
+  const {cpu, gpu} = partsFor(listing, tables);
+  return partsHardware(cpu, gpu);
+}
+
+function listingParts(cpu: PcCpu, gpu: PcGpu): ListingParts {
+  return {
+    cpu: {
+      id: cpu.id,
+      name: cpu.name,
+      singleCore: cpu.singleCore,
+      multiCore: cpu.multiCore,
+    },
+    gpu: {id: gpu.id, name: gpu.name, openCl: gpu.openCl},
+    label: `${cpu.name}, ${gpu.name}`,
+  };
 }
 
 interface ProfileOutcome {
@@ -275,14 +375,13 @@ interface ProfileOutcome {
 
 function scoreProfile(
   listings: readonly Listing[],
-  chips: ReadonlyMap<string, ChipVariant>,
+  tables: HardwareTables,
   profile: Profile,
 ): ProfileOutcome {
   const eligible: Eligible[] = [];
   const exclusions: Exclusion[] = [];
   for (const listing of listings) {
-    const chip = chipFor(listing, chips);
-    const classified = classify(listing, chip, profile);
+    const classified = classify(listing, hardwareFor(listing, tables), profile);
     if (classified.kind === 'eligible') {
       eligible.push(classified.eligible);
     } else {
@@ -321,9 +420,7 @@ function scoreProfile(
       isTop10: position < TOP_COUNT,
       summary: summaryLine({
         model: item.listing.model,
-        chipFamily: item.chip.family,
-        cpuCores: totalCpuCores(item.chip),
-        gpuCores: item.chip.gpuCores,
+        hardware: item.hardware.name,
         ramGb: item.listing.ramGb,
         ssdGb: item.listing.ssdGb,
         condition: item.listing.condition,
@@ -381,9 +478,7 @@ function conclude(
       winnerListingId: winner.listingId,
       text: conclusionText({
         model: item.listing.model,
-        chipFamily: item.chip.family,
-        cpuCores: totalCpuCores(item.chip),
-        gpuCores: item.chip.gpuCores,
+        hardware: item.hardware.name,
         ramGb: item.listing.ramGb,
         ssdGb: item.listing.ssdGb,
         condition: item.listing.condition,
@@ -402,7 +497,7 @@ function conclude(
           runnerUpItem === undefined
             ? null
             : {
-                name: nameOf(runnerUpItem.listing, runnerUpItem.chip),
+                name: nameOf(runnerUpItem.listing, runnerUpItem.hardware),
                 priceGbp: runnerUpItem.listing.priceGbp,
               },
       }),
@@ -426,10 +521,11 @@ export function stableListingIds(
 /** Savings for each configuration sold both new and in another condition. */
 export function compareNewWithRefurbished(
   listings: readonly Listing[],
-  chips: ReadonlyMap<string, ChipVariant>,
+  tables: HardwareTables,
 ): readonly NewVersusRefurbished[] {
-  const groups = new Map<string, Listing[]>();
-  for (const listing of listings) {
+  const groups = new Map<string, MacListing[]>();
+  // Macs only for now: a PC comparison is backlog entry 0000012.
+  for (const listing of listings.filter(isMac)) {
     const key = [
       listing.model,
       listing.chipId,
@@ -438,7 +534,7 @@ export function compareNewWithRefurbished(
     ].join('|');
     groups.set(key, [...(groups.get(key) ?? []), listing]);
   }
-  const byPrice = (a: Listing, b: Listing): number =>
+  const byPrice = (a: MacListing, b: MacListing): number =>
     a.priceGbp !== b.priceGbp ? a.priceGbp - b.priceGbp : byId(a, b);
   const comparisons: NewVersusRefurbished[] = [];
   const sortedGroups = [...groups.entries()].sort(([a], [b]) =>
@@ -452,10 +548,10 @@ export function compareNewWithRefurbished(
     if (cheapestNew === undefined || others.length === 0) {
       continue;
     }
-    const chip = chipFor(cheapestNew, chips);
+    const chip = chipFor(cheapestNew, tables);
     comparisons.push({
       model: cheapestNew.model,
-      chipId: cheapestNew.chipId,
+      chipId: chip.id,
       chipLabel: chipLabel(chip.family, totalCpuCores(chip), chip.gpuCores),
       ramGb: cheapestNew.ramGb,
       ssdGb: cheapestNew.ssdGb,
@@ -492,6 +588,7 @@ export function buildResults(
   snapshot: ListingSnapshot,
   chipsFile: ChipsFile,
   profiles: readonly Profile[],
+  pcParts: PcPartsFile | null = null,
 ): Results {
   const defaults = profiles.filter(profile => profile.isDefault);
   const [defaultProfile] = defaults;
@@ -500,24 +597,56 @@ export function buildResults(
       `Exactly one profile must be the default; found ${defaults.length}.`,
     );
   }
-  const chips = new Map(chipsFile.chips.map(chip => [chip.id, chip]));
+  const tables: HardwareTables = {
+    chips: new Map(chipsFile.chips.map(chip => [chip.id, chip])),
+    cpus: new Map(pcParts?.cpus.map(cpu => [cpu.id, cpu]) ?? []),
+    gpus: new Map(pcParts?.gpus.map(gpu => [gpu.id, gpu]) ?? []),
+  };
   const listings = [...snapshot.listings].sort(byId);
   const ordered = [
     defaultProfile,
     ...profiles.filter(profile => !profile.isDefault).sort(byId),
   ];
   const outcomes = ordered.map(profile =>
-    scoreProfile(listings, chips, profile),
+    scoreProfile(listings, tables, profile),
   );
   const stableIds = stableListingIds(outcomes.map(outcome => outcome.result));
   const stable = new Set(stableIds);
   const usedChipIds = new Set(listings.map(listing => listing.chipId));
+  const pcListings = listings.filter(listing => !isMac(listing));
+  const usedCpuIds = new Set(pcListings.map(listing => listing.cpuId));
+  const usedGpuIds = new Set(pcListings.map(listing => listing.gpuId));
 
-  const resultListings: ResultListing[] = listings.map(listing => ({
-    ...listing,
-    chip: toListingChip(chipFor(listing, chips)),
-    isStable: stable.has(listing.id),
-  }));
+  // A Mac result listing gains no new key, so Mac results keep their bytes.
+  const resultListings: ResultListing[] = listings.map(listing => {
+    if (isMac(listing)) {
+      return {
+        ...listing,
+        chip: toListingChip(chipFor(listing, tables)),
+        isStable: stable.has(listing.id),
+      };
+    }
+    const {cpu, gpu} = partsFor(listing, tables);
+    return {
+      ...listing,
+      chip: null,
+      parts: listingParts(cpu, gpu),
+      isStable: stable.has(listing.id),
+    };
+  });
+  const usedParts =
+    pcListings.length === 0
+      ? {}
+      : {
+          pcParts: {
+            cpus: [...tables.cpus.values()]
+              .filter(cpu => usedCpuIds.has(cpu.id))
+              .sort(byId),
+            gpus: [...tables.gpus.values()]
+              .filter(gpu => usedGpuIds.has(gpu.id))
+              .sort(byId),
+          },
+        };
 
   return {
     schemaVersion: 1,
@@ -539,8 +668,9 @@ export function buildResults(
       stableListingIds: [...stableIds],
       summary: stabilitySummary(stableIds.length, ordered.length),
     },
-    newVersusRefurbished: [...compareNewWithRefurbished(listings, chips)],
+    newVersusRefurbished: [...compareNewWithRefurbished(listings, tables)],
     chips: chipsFile.chips.filter(chip => usedChipIds.has(chip.id)).sort(byId),
+    ...usedParts,
     sources: [...snapshot.sourceStatus].sort((a, b) =>
       a.adapterId < b.adapterId ? -1 : a.adapterId > b.adapterId ? 1 : 0,
     ),

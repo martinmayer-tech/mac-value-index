@@ -46,11 +46,24 @@ export function conditionLabel(condition: Condition): string {
 
 export interface NameParts {
   readonly model: string;
-  readonly chipFamily: string;
-  readonly cpuCores: number;
-  readonly gpuCores: number;
+  /** The processor phrase, from `macHardware` or `pcHardware`. */
+  readonly hardware: string;
   readonly ramGb: number;
   readonly ssdGb: number;
+}
+
+/** Mac processor phrase, for example "M4 Pro 12/16-core". */
+export function macHardware(
+  family: string,
+  cpuCores: number,
+  gpuCores: number,
+): string {
+  return `${family} ${cpuCores}/${gpuCores}-core`;
+}
+
+/** PC processor phrase, for example "Intel Core Ultra 7 155H with Intel Arc". */
+export function pcHardware(cpuName: string, gpuName: string): string {
+  return `${cpuName} with ${gpuName}`;
 }
 
 /**
@@ -59,7 +72,7 @@ export interface NameParts {
  * needed because one chip family ships in several variants.
  */
 export function configurationName(parts: NameParts): string {
-  return `${parts.model} ${parts.chipFamily} ${parts.cpuCores}/${parts.gpuCores}-core ${parts.ramGb}GB ${formatStorage(parts.ssdGb)}`;
+  return `${parts.model} ${parts.hardware} ${parts.ramGb}GB ${formatStorage(parts.ssdGb)}`;
 }
 
 /** Chip label, for example "M4 Pro (12-core CPU, 16-core GPU)". */

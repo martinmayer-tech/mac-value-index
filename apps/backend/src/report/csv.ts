@@ -2,8 +2,8 @@
 
 import type {Results} from '@mvi/contracts';
 
-function cell(value: string | number | boolean | null): string {
-  if (value === null) {
+function cell(value: string | number | boolean | null | undefined): string {
+  if (value === null || value === undefined) {
     return '';
   }
   const text = String(value);
@@ -67,19 +67,20 @@ export function renderCsv(results: Results): string {
         listing.model,
         listing.year,
         listing.formFactor,
-        listing.chip.family,
-        listing.chip.cpuCores,
-        listing.chip.gpuCores,
+        // A PC row puts its CPU and GPU label in chip_family (ADR-0013).
+        listing.chip?.family ?? listing.parts?.label,
+        listing.chip?.cpuCores,
+        listing.chip?.gpuCores,
         listing.ramGb,
         listing.ssdGb,
         listing.condition,
         listing.seller,
         listing.priceGbp,
-        listing.chip.multiCore,
-        listing.chip.singleCore,
-        listing.chip.metal,
-        listing.chip.openCl,
-        listing.chip.memoryBandwidthGbPerSec,
+        listing.chip?.multiCore ?? listing.parts?.cpu.multiCore,
+        listing.chip?.singleCore ?? listing.parts?.cpu.singleCore,
+        listing.chip?.metal,
+        listing.chip?.openCl ?? listing.parts?.gpu.openCl,
+        listing.chip?.memoryBandwidthGbPerSec,
         entry.derived.memoryHeadroomGb,
         entry.derived.modelClass,
         entry.derived.usableStorageGb,

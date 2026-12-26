@@ -30,7 +30,7 @@ describe('req-001-opencl-fields: OpenCL and GPU API fields', () => {
     expect(results.gpuBenchmark).toBe('metal');
     expect(results.listings.length).toBeGreaterThan(0);
     expect(
-      results.listings.every(listing => listing.chip.openCl === null),
+      results.listings.every(listing => listing.chip?.openCl === null),
     ).toBe(true);
   });
 

@@ -2,9 +2,8 @@
 
 import path from 'node:path';
 
-import type {Results} from '@mvi/contracts';
-
 import {loadSnapshots} from './load-results.js';
+import type {SiteResults} from './load-results.js';
 
 export const FIXTURE_RESULTS_DIR = path.join(
   import.meta.dirname,
@@ -17,7 +16,7 @@ export const FIXTURE_RESULTS_DIR = path.join(
 );
 
 /** The latest snapshot's results from the fixture. */
-export async function fixtureResults(): Promise<Results> {
+export async function fixtureResults(): Promise<SiteResults> {
   const [latest] = await loadSnapshots(FIXTURE_RESULTS_DIR);
   if (latest === undefined) {
     throw new Error('The site fixture has no snapshots.');

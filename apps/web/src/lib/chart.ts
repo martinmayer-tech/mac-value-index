@@ -1,11 +1,12 @@
 // Renders the price against capability chart to an SVG string at build
 // time with Observable Plot. Positions come straight from results.json.
 
-import type {Condition, ProfileResult, ResultListing} from '@mvi/contracts';
+import type {Condition, ProfileResult} from '@mvi/contracts';
 import * as Plot from '@observablehq/plot';
 import {JSDOM} from 'jsdom';
 
 import {conditionLabel, formatGbp, formatNumber} from './format.js';
+import type {SiteListing} from './load-results.js';
 
 export interface ChartPoint {
   readonly name: string;
@@ -29,8 +30,8 @@ export const CONDITION_SYMBOLS: Readonly<
 
 export function chartPoints(
   result: ProfileResult,
-  listings: ReadonlyMap<string, ResultListing>,
-  nameOf: (listing: ResultListing) => string,
+  listings: ReadonlyMap<string, SiteListing>,
+  nameOf: (listing: SiteListing) => string,
 ): readonly ChartPoint[] {
   const points: ChartPoint[] = [];
   for (const entry of result.ranking) {

@@ -8,15 +8,15 @@ import {
   formatGbp,
   formatNumber,
   formatStorage,
+  macHardware,
+  pcHardware,
   summaryLine,
 } from './text.js';
 import type {ConclusionParts, SummaryParts} from './text.js';
 
 const parts: SummaryParts = {
   model: 'Mac mini',
-  chipFamily: 'M4 Pro',
-  cpuCores: 12,
-  gpuCores: 16,
+  hardware: macHardware('M4 Pro', 12, 16),
   ramGb: 48,
   ssdGb: 1000,
   condition: 'apple-refurbished',
@@ -120,5 +120,23 @@ describe('conclusionText', () => {
   it('does not claim stability for a single profile', () => {
     const text = conclusionText({...conclusion, profileCount: 1});
     expect(text).toContain('The runner-up is');
+  });
+});
+
+describe('req-003-pc-scoring: PC names', () => {
+  it('AC-1: names a PC by its CPU and GPU', () => {
+    expect(
+      configurationName({
+        model: 'Example 14',
+        hardware: pcHardware(
+          'Intel Core Ultra 7 155H',
+          'Intel Arc 8-Cores iGPU',
+        ),
+        ramGb: 32,
+        ssdGb: 1000,
+      }),
+    ).toBe(
+      'Example 14 Intel Core Ultra 7 155H with Intel Arc 8-Cores iGPU 32GB 1TB',
+    );
   });
 });

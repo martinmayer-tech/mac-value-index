@@ -15,14 +15,21 @@ The backend owns every generated data file. `packages/contracts` defines each sc
 
 One snapshot per collect run, validated by `listingSnapshotSchema`. The listing fields below are new in 0.2.0. The other fields are unchanged.
 
-| Column      | Type                                            | Nullable | Default          | Constraints |
-| ----------- | ----------------------------------------------- | -------- | ---------------- | ----------- |
-| deviceClass | enum `mac`, `laptop-pc`, `desktop-pc`, `server` | no       | `mac` on input   | ADR-0002    |
-| os          | enum `macos`, `windows`, `linux`, `none`        | no       | `macos` on input | ADR-0002    |
+| Column      | Type                                            | Nullable | Default          | Constraints             |
+| ----------- | ----------------------------------------------- | -------- | ---------------- | ----------------------- |
+| deviceClass | enum `mac`, `laptop-pc`, `desktop-pc`, `server` | no       | `mac` on input   | ADR-0002                |
+| os          | enum `macos`, `windows`, `linux`, `none`        | no       | `macos` on input | ADR-0002                |
+| chipId      | slug                                            | yes      | none             | Null for a PC. ADR-0013 |
+| cpuId       | slug, optional                                  | no       | absent           | A PC only. ADR-0013     |
+| gpuId       | slug, optional                                  | no       | absent           | A PC only. ADR-0013     |
+
+A Mac listing names a chip and no parts. Any other class names both parts and no chip (`hardwareIssues`).
 
 ### results/YYYY-MM-DD/results.json
 
 Validated by `resultsFileSchema`. Each result listing extends the listing, so it holds `deviceClass` and `os`.
+
+From 0.5.0 a result listing's `chip` is null for a PC, which carries `parts` instead: CPU and GPU ids, names, scores, and a label. Results carry `pcParts`, the parts used with their sources. Mac-only results leave `parts` and `pcParts` absent. In `ranking.csv` a PC row puts its CPU and GPU label in `chip_family`.
 
 ### data/chips.json and data/metal-scores.yaml
 
@@ -52,3 +59,4 @@ Added in 0.3.0 (ADR-0007, ADR-0008). Both start at `schemaVersion: 1`.
 | M-002 | 0.2.0   | Add `deviceClass` and `os` with input defaults                                   | applied | no          |
 | M-003 | 0.3.0   | Add the PC parts table and wanted list (new files)                               | applied | no          |
 | M-004 | 0.4.0   | Add `openCl` on chips and result chips, `gpuBenchmark` on results, with defaults | applied | no          |
+| M-005 | 0.5.0   | Nullable `chipId` and `chip`, optional `cpuId`, `gpuId`, `parts`, and `pcParts`  | applied | no          |

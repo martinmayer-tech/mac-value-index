@@ -2,7 +2,13 @@ import {cp, mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 
-import {sampleChip, sampleChipsFile, sampleProfile} from '@mvi/contracts';
+import {
+  sampleChip,
+  sampleChipsFile,
+  samplePcListing,
+  sampleProfile,
+  sampleSnapshot,
+} from '@mvi/contracts';
 import {beforeEach, describe, expect, it} from 'vitest';
 import {stringify} from 'yaml';
 
@@ -363,6 +369,20 @@ describe('validate', () => {
     );
     expect(all).toContain(
       'results/index.json: snapshots do not match the result directories.',
+    );
+  });
+
+  it('req-003-pc-scoring AC-2: names a PC part missing from pc-parts.json', async () => {
+    await h.run(['run']);
+    await writeFile(
+      h.repository.snapshotFile('2026-01-12'),
+      stableJson(
+        sampleSnapshot([samplePcListing()], {snapshotDate: '2026-01-12'}),
+      ),
+    );
+    const {errors} = await validateRepository(h.repository);
+    expect(errors.join('\n')).toContain(
+      'data/listings/2026-01-12.json: listing fedcba9876543210 names a part that is not in pc-parts.json (cpu "intel-core-ultra-7-155h", gpu "intel-arc-8-cores-igpu").',
     );
   });
 

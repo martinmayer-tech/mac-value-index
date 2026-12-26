@@ -48,6 +48,7 @@ flowchart TD
     B --> C[Backend: normalise and validate]
     C --> D[data/listings/YYYY-MM-DD.json]
     E[data/chips.json] --> F[Backend: score]
+    K[data/pc-parts.json] --> F
     G[profiles/*.yaml] --> F
     D --> F
     F --> H[results/YYYY-MM-DD/results.json]
@@ -77,6 +78,7 @@ mac-value-index/
 │   └── config/             # shared tsconfig base, ESLint and Prettier config
 ├── data/
 │   ├── chips.json          # chip specifications and benchmarks
+│   ├── pc-parts.json       # PC CPU and GPU benchmarks
 │   └── listings/
 │       └── YYYY-MM-DD.json # one price snapshot per research run
 ├── profiles/

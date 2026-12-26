@@ -1,14 +1,15 @@
 ---
-import type {ProfileResult, ResultListing} from '@mvi/contracts';
+import type {ProfileResult} from '@mvi/contracts';
 
 import {chartPoints, renderChart} from '../lib/chart.js';
 import {conditionLabel, formatGbp, formatNumber} from '../lib/format.js';
+import type {SiteListing} from '../lib/load-results.js';
 import {withBase} from '../lib/paths.js';
 import {listingName} from '../lib/snapshots.js';
 
 interface Props {
   result: ProfileResult;
-  listings: ReadonlyMap<string, ResultListing>;
+  listings: ReadonlyMap<string, SiteListing>;
 }
 
 const {result, listings} = Astro.props;

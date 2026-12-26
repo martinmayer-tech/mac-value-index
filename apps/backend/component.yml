@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: 'backend'
 name: 'Research and calculation pipeline'
-feature: '0000010-opencl-gpu-metric'
-version: '0.4.0'
+feature: '0000011-pc-listing-model'
+version: '0.5.0'
 status: 'active'
 type: 'component-pack'
 domain: 'value-index'
@@ -70,6 +70,7 @@ data:
 
 scope:
   inScope:
+    - 'PC listings scored from data/pc-parts.json (ADR-0012, ADR-0013)'
     - 'Mac adapters set deviceClass and os'
     - 'PC CPU and GPU Geekbench 6 scores in data/pc-parts.json'
   outOfScope:

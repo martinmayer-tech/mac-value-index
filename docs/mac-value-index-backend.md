@@ -138,7 +138,9 @@ Each listing holds these fields:
 - Stable `id`, model, year, and form factor.
 - Device class: `mac`, `laptop-pc`, `desktop-pc`, or `server`.
 - OS: `macos`, `windows`, `linux`, or `none`.
-- Chip variant id, RAM (GB), and SSD (GB).
+- Hardware: a chip variant id for a Mac, or a CPU id and a GPU id from
+  `data/pc-parts.json` for any other class (ADR-0013).
+- RAM (GB) and SSD (GB).
 - Condition: `new`, `apple-refurbished`, or `third-party-refurbished`.
 - Grade, warranty months, price (GBP including VAT), and RRP where it applies.
 - Seller, source URL, retrieved date, `collectedBy`, and `note`.
@@ -152,8 +154,10 @@ adapter, with its status (ok, failed, or skipped), listing count, and error.
 
 Normalisation:
 
-- Map every listing to a chip variant in `chips.json` by CPU and GPU
+- Map every Mac listing to a chip variant in `chips.json` by CPU and GPU
   core counts. An unmapped listing fails validation.
+- Map every PC listing to a CPU and a GPU in `data/pc-parts.json`. A part
+  id missing from that file fails validation.
 - De-duplicate identical configurations from the same seller. Keep
   distinct sellers as separate listings.
 - Listing `id` is a stable hash of seller, model, chip variant, RAM, SSD
@@ -179,7 +183,8 @@ the Geekbench 6 OpenCL average. Each entry links its Notebookcheck page.
 - `pnpm backend parts` reads the pages that `data/pc-parts-wanted.yaml`
   lists, one at a time. A failed page keeps null scores and a note.
 - The parser takes the newest Geekbench 6 block and ignores Geekbench 7.
-- No ranking reads this file yet. See ADR-0007 for the OpenCL choice.
+- `pnpm backend score` reads this file when it exists. A PC listing takes its
+  CPU and GPU scores from it. See ADR-0007 for the OpenCL choice.
 
 ### Anomaly guards
 
@@ -202,7 +207,11 @@ from the data, never from the system time.
 ### Derived metrics, per listing
 
 - **Processing**: multi-core, single-core and OpenCL scores from the chip
-  variant. The GPU share reads OpenCL for every class (ADR-0010).
+  variant, or from the CPU and GPU for a PC. The GPU share reads OpenCL for
+  every class (ADR-0010).
+- **GPU and bandwidth for a PC**: no vetted source states a PC's memory
+  bandwidth, so the share is the normalised OpenCL score alone (ADR-0012).
+  Normalisation runs across every class in the snapshot.
 - **Model memory headroom (GB)**: RAM minus a reservation for macOS,
   Docker and Xcode (default 12 GB). Map to the largest model class that
   fits at 4-bit quantisation (for example 7B, 14B, 32B, 70B, 120B+). The

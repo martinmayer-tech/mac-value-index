@@ -1,8 +1,11 @@
-import {resultsSchema} from '@mvi/contracts';
 import {z} from 'astro/zod';
 import {defineCollection} from 'astro:content';
 
-import {loadSnapshots, resultsDirectory} from './lib/load-results.js';
+import {
+  loadSnapshots,
+  resultsDirectory,
+  siteResultsSchema,
+} from './lib/load-results.js';
 
 /**
  * Every snapshot in results/, validated against the contract schemas at
@@ -33,7 +36,7 @@ const snapshots = defineCollection({
   schema: z.object({
     date: z.string(),
     isLatest: z.boolean(),
-    results: resultsSchema,
+    results: siteResultsSchema,
     rankingCsv: z.string(),
     reportMarkdown: z.string(),
   }),

@@ -24,7 +24,8 @@ export interface ScoreInput {
   readonly singleCore: number;
   /** GPU compute score: Geekbench 6 OpenCL from 0.4.0 (ADR-0010). */
   readonly gpu: number;
-  readonly memoryBandwidthGbPerSec: number;
+  /** Null when no bandwidth figure applies, as for a PC (ADR-0012). */
+  readonly memoryBandwidthGbPerSec: number | null;
   readonly memoryHeadroomGb: number;
   readonly usableStorageGb: number;
 }
@@ -74,18 +75,22 @@ export function scoreListings(
     multiCore: best(inputs.map(input => input.multiCore)),
     singleCore: best(inputs.map(input => input.singleCore)),
     gpu: best(inputs.map(input => input.gpu)),
-    bandwidth: best(inputs.map(input => input.memoryBandwidthGbPerSec)),
+    bandwidth: best(inputs.map(input => input.memoryBandwidthGbPerSec ?? 0)),
     headroom: best(inputs.map(input => input.memoryHeadroomGb)),
     storage: best(inputs.map(input => input.usableStorageGb)),
   };
   const {weights, gpuAndBandwidthSplit: split} = profile;
 
   return inputs.map(input => {
+    const gpu = normalise(input.gpu, bestOf.gpu);
+    // With no bandwidth figure the GPU fills the whole share (ADR-0012).
     const gpuAndBandwidth =
-      (split.metal * normalise(input.gpu, bestOf.gpu) +
-        split.memoryBandwidth *
-          normalise(input.memoryBandwidthGbPerSec, bestOf.bandwidth)) /
-      100;
+      input.memoryBandwidthGbPerSec === null
+        ? gpu
+        : (split.metal * gpu +
+            split.memoryBandwidth *
+              normalise(input.memoryBandwidthGbPerSec, bestOf.bandwidth)) /
+          100;
     const components: ScoreComponents = {
       multiCore: component(
         input.multiCore,

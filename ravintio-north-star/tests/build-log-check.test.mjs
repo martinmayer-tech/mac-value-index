@@ -66,6 +66,18 @@ test("req-001-p2-paths: src/demo/docs/data-contract.md committed early gives no 
   assert.doesNotMatch(r.stdout + r.stderr, /P2: Start .* is later than the first artifact commit/);
 });
 
+test("req-001-p2-paths: packages/demo/docs/migrations/proposed-x.md committed early gives no P2 start finding", (t) => {
+  const log = repoWithEarlyCommit(t, "packages/demo/docs/migrations/proposed-x.md");
+  const r = runScript("scripts/build-log-check.mjs", [log]);
+  assert.doesNotMatch(r.stdout + r.stderr, /P2: Start .* is later than the first artifact commit/);
+});
+
+test("req-001-p2-paths: packages/demo/src/app.js committed early still fails check 10", (t) => {
+  const log = repoWithEarlyCommit(t, "packages/demo/src/app.js");
+  const r = runScript("scripts/build-log-check.mjs", [log]);
+  assert.match(r.stdout + r.stderr, /P2: Start .* is later than the first artifact commit/);
+});
+
 test("req-009-pack-tests: a reopen that moves the log back keeps its first commit", (t) => {
   const dir = tempDir(t);
   const git = (args, date) =>

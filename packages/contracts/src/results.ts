@@ -14,10 +14,12 @@ import {
   slugSchema,
 } from './common.js';
 import {
+  checkHardware,
   listingIdSchema,
   listingSchema,
   sourceStatusSchema,
 } from './listings.js';
+import {pcCpuSchema, pcGpuSchema} from './pc-parts.js';
 import {externalStorageSchema, profileSchema} from './profile.js';
 
 /** Chip figures copied onto each listing so the site needs no lookups. */
@@ -39,8 +41,29 @@ export const listingChipSchema = z.strictObject({
 });
 export type ListingChip = z.infer<typeof listingChipSchema>;
 
+/** CPU and GPU figures copied onto a PC listing (ADR-0013). */
+export const listingPartsSchema = z.strictObject({
+  cpu: z.strictObject({
+    id: slugSchema,
+    name: nonEmptyStringSchema,
+    singleCore: positiveIntSchema.nullable(),
+    multiCore: positiveIntSchema.nullable(),
+  }),
+  gpu: z.strictObject({
+    id: slugSchema,
+    name: nonEmptyStringSchema,
+    openCl: positiveIntSchema.nullable(),
+  }),
+  /** Short label, for example "Intel Core Ultra 7 155H, Intel Arc 8-core". */
+  label: nonEmptyStringSchema,
+});
+export type ListingParts = z.infer<typeof listingPartsSchema>;
+
 export const resultListingSchema = listingSchema.extend({
-  chip: listingChipSchema,
+  /** Null for a PC, which carries parts instead. */
+  chip: listingChipSchema.nullable(),
+  /** Present for a PC only. */
+  parts: listingPartsSchema.optional(),
   /** True when the listing is in the top 10 under every profile. */
   isStable: z.boolean(),
 });
@@ -210,9 +233,30 @@ export const resultsSchema = z
     newVersusRefurbished: z.array(newVersusRefurbishedSchema),
     /** Chip variants used by this snapshot, with their sources. */
     chips: z.array(chipVariantSchema),
+    /** PC parts used by this snapshot, with their sources. Absent for Macs. */
+    pcParts: z
+      .strictObject({cpus: z.array(pcCpuSchema), gpus: z.array(pcGpuSchema)})
+      .optional(),
     sources: z.array(sourceStatusSchema),
   })
   .superRefine((results, context) => {
+    checkHardware(results.listings, context);
+    for (const [index, listing] of results.listings.entries()) {
+      if ((listing.chip === null) !== (listing.chipId === null)) {
+        context.addIssue({
+          code: 'custom',
+          path: ['listings', index],
+          message: 'chip must be present exactly when chipId is set',
+        });
+      }
+      if ((listing.parts === undefined) !== (listing.cpuId === undefined)) {
+        context.addIssue({
+          code: 'custom',
+          path: ['listings', index],
+          message: 'parts must be present exactly when cpuId is set',
+        });
+      }
+    }
     const listingIds = new Set(results.listings.map(listing => listing.id));
     const profileIds = results.profiles.map(result => result.profile.id);
     for (const id of findDuplicates(profileIds)) {
