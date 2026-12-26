@@ -1,8 +1,8 @@
 # product.yml: product-level version manifest.
 id: 'mac-value-index'
 name: 'Mac Value Index'
-version: '0.4.0'
-feature: '0000010-opencl-gpu-metric'
+version: '0.5.0'
+feature: '0000011-pc-listing-model'
 versionPolicy: 'max-component-version'
 releaseSize: 'medium'
 baselineCommand: 'pnpm install --frozen-lockfile && pnpm test'
