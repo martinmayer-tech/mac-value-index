@@ -29,7 +29,7 @@ As a reader, I see rankings whose GPU share uses OpenCL, so that Mac and PC GPU 
 - [ ] AC-2: Missing OpenCL
   - Given a chip with Metal but no OpenCL
   - When a profile weights the GPU
-  - Then the listing is excluded with reason `missing-benchmark` and a message naming OpenCL
+  - Then scoring excludes the listing with reason `missing-benchmark` and a message naming OpenCL
 - [ ] AC-3: Reports name OpenCL
   - Given the regenerated 2026-12-06 results
   - When the report renders

@@ -87,6 +87,6 @@ No change. No new dependency.
 
 - [ ] Every chip in `chips.json` with a Metal score also has an OpenCL score and a source note.
 - [ ] `results/2026-12-06/results.json` names `gpuBenchmark: opencl`, and GPU components use OpenCL.
-- [ ] A chip without OpenCL is excluded with the reason "No verified Geekbench OpenCL score".
+- [ ] Scoring excludes a chip without OpenCL, with the reason "No verified Geekbench OpenCL score".
 - [ ] The site labels GPU figures "OpenCL" for the new snapshot and "Metal" for older ones.
 - [ ] ADR-0010 records the Mac score change and its reason.
