@@ -106,7 +106,7 @@ Scope Lock complete. All four scenario paths captured.
 - Done: REQ-001 test-writer (code, haiku, low, 2026-12-25T20:27:13Z)
 - In progress: REQ-001 implementer (2026-12-25T20:27:13Z)
 - Done: REQ-001 implementer (code, haiku, low, 2026-12-25T20:28:14Z)
-- Done: REQ-001 refactor (code, inline, low, 2026-12-25T20:28:14Z): sample listing and test bracket access fixed for tsc
+- Done: REQ-001 refactor (code, primary, low, 2026-12-25T20:28:14Z): sample listing and test bracket access fixed for tsc
 - Improve: REQ-001: no reviewer cycle. The change is three enum lines and two fields, so the agent judged no change worth making (2026-12-25T20:28:14Z)
   Tests run: REQ-001: packages/contracts/src/contracts.test.ts, packages/contracts/src/results.test.ts (2026-12-25T20:28:14Z)
 - In progress: REQ-002 test-writer (2026-12-25T20:28:23Z)
@@ -114,14 +114,14 @@ Scope Lock complete. All four scenario paths captured.
 - In progress: REQ-002 implementer (2026-12-25T20:29:35Z)
 - Done: REQ-002 implementer (code, haiku, low, 2026-12-25T20:31:04Z)
 - Rework: REQ-002 (REQ-002 refactor): two exact-match adapter expectations and a test literal type needed the new fields (2026-12-25T20:31:04Z)
-- Done: REQ-002 refactor (code, inline, low, 2026-12-25T20:31:04Z)
+- Done: REQ-002 refactor (code, primary, low, 2026-12-25T20:31:04Z)
 - Improve: REQ-002: no reviewer cycle. Each adapter gains two literal lines, so the agent judged no change worth making (2026-12-25T20:31:04Z)
   Tests run: REQ-002: apps/backend/src/collect/ (2026-12-25T20:31:04Z). The golden results.json test fails until REQ-003 updates it.
 - In progress: REQ-003 test-writer (2026-12-25T20:31:22Z)
 - Done: REQ-003 test-writer (code, haiku, low, 2026-12-25T20:31:54Z)
 - In progress: REQ-003 implementer (2026-12-25T20:31:54Z)
-- Done: REQ-003 implementer (content, inline, none, 2026-12-25T20:32:14Z): regenerated results/2026-12-06/results.json and the golden results.json. Diff is additions only: 706 and 18 lines of deviceClass and os.
-- Done: REQ-003 refactor (code, inline, none, 2026-12-25T20:32:14Z): no refactor needed
+- Done: REQ-003 implementer (content, primary, none, 2026-12-25T20:32:14Z): regenerated results/2026-12-06/results.json and the golden results.json. Diff is additions only: 706 and 18 lines of deviceClass and os.
+- Done: REQ-003 refactor (code, primary, none, 2026-12-25T20:32:14Z): no refactor needed
 - Improve: REQ-003: no change worth making (2026-12-25T20:32:14Z)
   Tests run: REQ-003: apps/backend/src/scoring/ 56 passed. pnpm backend validate passed on 16 files (2026-12-25T20:32:14Z)
 - In progress: U4 living docs (2026-12-25T20:32:32Z)
@@ -156,12 +156,32 @@ Tests run: full suite: 270 passed, 0 failed (2026-12-25T20:35:28Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T14:19:23Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-26T14:19:41Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `18` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-corrections: 2 (pack lint scope, parse5 override) (2026-12-26T14:19:41Z)
+- Complete: P4 (2026-12-26T14:19:41Z)
+- Correction: the refactor steps and the REQ-003 results regeneration ran in the primary agent's own context, not as inline units. Their Done lines now name tier primary (2026-12-26T14:19:53Z) (2026-12-26T14:19:53Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `1079` |
+| Total wall clock (s) | `64776` |
+| Total agents spawned | `6` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `6` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `2` |
+| Phases skipped | `none` |
