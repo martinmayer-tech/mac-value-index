@@ -85,9 +85,9 @@ Scope Lock complete. All four scenario paths captured.
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T16:46:59Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-26T16:55:08Z` |
+| Wall clock | `8` |
+| Wall clock (s) | `489` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -124,3 +124,19 @@ Tests run: REQ-003: apps/web 51 passed (2026-12-26T16:54:27Z)
 Tests run: REQ-004: apps/web 51 passed (2026-12-26T16:54:27Z)
 
 - Done: U4 living docs (docs, primary, low, 2026-12-26T16:55:03Z): frontend spec data loading and filters, README note on the class threshold, and web component.yml at 0.6.0
+- Complete: P2 (2026-12-26T16:55:08Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-26T16:55:08Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
