@@ -61,3 +61,4 @@ Scope Lock (error path): A PC listing whose part has no score drops out with the
 Scope Lock (cross-session continuity): Older results without `pcParts` still parse and render. [source: agent]
 
 Scope Lock complete. All four scenario paths captured.
+- Design confirmed: agent (2026-12-26T16:06:55Z)
