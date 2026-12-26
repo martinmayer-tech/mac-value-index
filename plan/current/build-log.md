@@ -35,3 +35,29 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Adoption mode: standard-iterative (signal: `plan/_archive/0000010-opencl-gpu-metric-2026-12-26/`).
+
+Version: `0.4.0`. This run bumps to `0.5.0`.
+
+Backlog pickup: 0000009 left. `cheerio` has no new release.
+
+P0 exchange (model): Q: How does a PC listing name its hardware? / A: `cpuId` and `gpuId` point at `data/pc-parts.json`. `chipId` becomes null for PCs. Source: ADR-0008, ADR-0011.
+
+P0 exchange (results): Q: What does a PC result listing carry? / A: `chip: null` and a `pcParts` block with names and scores. Macs keep `chip` unchanged. Source: north star Limit on Mac results.
+
+P0 exchange (bandwidth): Q: How does a PC score the bandwidth half? / A: The GPU score fills the whole GPU-and-bandwidth share. No vetted source gives a PC figure, and the north star forbids estimates. ADR-0012 records it. Source: discovery.
+
+P0 exchange (site): Q: What does the site show? / A: It renders PC rows with neutral labels. It hides a device class with fewer than 20 ranked listings. Source: north star quality bar.
+
+P0 exchange (acceptance): Q: What proves it? / A: A test snapshot with Mac and PC listings scores both. Mac results stay byte-identical, and the site build passes. Source: north star quality bar.
+
+Scope Lock (happy path): A snapshot with PC listings scores them beside Macs from `data/pc-parts.json`. [source: agent]
+
+Scope Lock (first-run path): With no `data/pc-parts.json`, a Mac-only snapshot scores as before. [source: agent]
+
+Scope Lock (error path): A PC listing whose part has no score drops out with the reason shown. An unknown part id fails validation. [source: agent]
+
+Scope Lock (cross-session continuity): Older results without `pcParts` still parse and render. [source: agent]
+
+Scope Lock complete. All four scenario paths captured.
