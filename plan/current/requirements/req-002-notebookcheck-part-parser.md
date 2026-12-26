@@ -15,8 +15,8 @@ version: "0.1.0"
 As a maintainer, I rebuild the parts table from Notebookcheck with one command, so that scores stay current and sourced.
 
 ## Functional Requirements
-- `parseNotebookcheckCpu(html, url)` returns the name and the Geekbench 6 single-core and multi-core averages.
-- `parseNotebookcheckPcGpu(html, url)` returns the name and the Geekbench 6 `GPU OpenCL` average.
+- `parseNotebookcheckCpu(html)` returns the name and the Geekbench 6 single-core and multi-core averages.
+- `parseNotebookcheckPcGpu(html)` returns the name and the Geekbench 6 `GPU OpenCL` average.
 - Both read the newest Geekbench 6.x block. They ignore Geekbench 7 and any other API.
 - A page with no matching block returns null scores, not an error.
 
