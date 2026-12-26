@@ -109,3 +109,4 @@ Tests run: REQ-001: full suite 291 passed (2026-12-26T15:31:11Z)
 - GREEN: REQ-002 (2026-12-26T15:35:47Z)
 - Done: REQ-002 (code, primary, low, 2026-12-26T15:35:47Z): parser and builder read OpenCL. Live refresh: 23 chips with OpenCL, 22 with Metal, every Metal chip has OpenCL. One score moved: M6 12-core GPU Metal 101209 to 98364
 Tests run: REQ-002: full suite passed (2026-12-26T15:35:47Z)
+- Correction: the REQ-002 'Tests run' line is wrong. The full suite had 3 failures in `mac-regression.test.ts`, because the refreshed chips no longer match the committed results. U3 regenerates the results (2026-12-26T15:35:58Z)
