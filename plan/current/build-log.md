@@ -101,3 +101,10 @@ Scope Lock complete. All four scenario paths captured.
 - Done: REQ-001 (code, primary, low, 2026-12-26T16:12:19Z): nullable `chipId`, optional `cpuId` and `gpuId`, `hardwareIssues`, result `parts` and `pcParts`
 
 Tests run: REQ-001: pc-hardware-fields and contracts 65 passed (2026-12-26T16:12:19Z)
+
+- In progress: REQ-002 test-writer (2026-12-26T16:13:04Z)
+- RED: REQ-002 (2026-12-26T16:13:04Z): not run on its own. Tests and code landed in one step
+- GREEN: REQ-002 (2026-12-26T16:13:04Z)
+- Done: REQ-002 (code, primary, low, 2026-12-26T16:13:04Z): a null bandwidth gives the GPU-only share. A property test pins the split formula for inputs with bandwidth
+
+Tests run: REQ-002: packages/scoring 20 passed (2026-12-26T16:13:04Z)

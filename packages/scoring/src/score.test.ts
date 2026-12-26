@@ -238,3 +238,70 @@ describe('properties', () => {
     );
   });
 });
+
+describe('req-002-gpu-only-share: GPU share without bandwidth', () => {
+  const profile = sampleProfile();
+
+  it('AC-1: scores a null bandwidth on the GPU alone', () => {
+    const [mac, pc] = scoreListings(
+      [
+        input({id: 'mac', gpu: 100_000, memoryBandwidthGbPerSec: 400}),
+        input({id: 'pc', gpu: 50_000, memoryBandwidthGbPerSec: null}),
+      ],
+      profile,
+    );
+    expect(pc?.components.gpuAndBandwidth.normalised).toBeCloseTo(0.5, 12);
+    expect(mac?.components.gpuAndBandwidth.normalised).toBeCloseTo(1, 12);
+  });
+
+  it('AC-1: ignores null inputs when it finds the best bandwidth', () => {
+    const [low] = scoreListings(
+      [
+        input({id: 'low', gpu: 100_000, memoryBandwidthGbPerSec: 100}),
+        input({id: 'pc', gpu: 100_000, memoryBandwidthGbPerSec: null}),
+      ],
+      profile,
+    );
+    expect(low?.components.gpuAndBandwidth.normalised).toBeCloseTo(1, 12);
+  });
+
+  it('AC-2: keeps the split formula when every input has bandwidth', () => {
+    fc.assert(
+      fc.property(
+        fc.array(
+          fc.record({
+            gpu: fc.integer({min: 1, max: 300_000}),
+            bandwidth: fc.integer({min: 1, max: 1_000}),
+          }),
+          {minLength: 1, maxLength: 8},
+        ),
+        rows => {
+          const inputs = rows.map((row, index) =>
+            input({
+              id: `l${index}`,
+              gpu: row.gpu,
+              memoryBandwidthGbPerSec: row.bandwidth,
+            }),
+          );
+          const bestGpu = Math.max(...rows.map(row => row.gpu));
+          const bestBandwidth = Math.max(...rows.map(row => row.bandwidth));
+          const {metal, memoryBandwidth} = profile.gpuAndBandwidthSplit;
+          for (const [index, scored] of scoreListings(
+            inputs,
+            profile,
+          ).entries()) {
+            const row = rows[index];
+            if (row === undefined) {
+              throw new Error('row missing');
+            }
+            const expected =
+              (metal * (row.gpu / bestGpu) +
+                memoryBandwidth * (row.bandwidth / bestBandwidth)) /
+              100;
+            expect(scored.components.gpuAndBandwidth.raw).toBe(expected);
+          }
+        },
+      ),
+    );
+  });
+});
