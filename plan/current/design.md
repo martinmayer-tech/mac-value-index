@@ -44,6 +44,8 @@
 - docs/
 - README.md
 - product.yml
+- package.json
+- ravintio-north-star/
 
 ## Scope
 - In: PC hardware fields, PC scoring, PC names in reports, site guard.
