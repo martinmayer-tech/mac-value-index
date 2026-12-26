@@ -1,0 +1,32 @@
+# PC CPUs and GPUs whose Notebookcheck pages `pnpm backend parts` reads (ADR-0008).
+# Humans and the agent edit this list. Each url is the part's Notebookcheck page.
+schemaVersion: 1
+cpus:
+  - {id: intel-core-ultra-7-155h, url: https://www.notebookcheck.net/Intel-Core-Ultra-7-155H-Processor-Benchmarks-and-Specs.783323.0.html}
+  - {id: intel-core-ultra-5-125h, url: https://www.notebookcheck.net/Intel-Core-Ultra-5-125H-Processor-Benchmarks-and-Specs.783325.0.html}
+  - {id: intel-core-ultra-7-255h, url: https://www.notebookcheck.net/Intel-Core-Ultra-7-255H-Processor-Benchmarks-and-Specs.944139.0.html}
+  - {id: intel-core-ultra-7-258v, url: https://www.notebookcheck.net/Intel-Core-Ultra-7-258V-Processor-Benchmarks-and-Specs.892883.0.html}
+  - {id: intel-core-ultra-5-226v, url: https://www.notebookcheck.net/Intel-Core-Ultra-5-226V-Processor-Benchmarks-and-Specs.893266.0.html}
+  - {id: intel-core-i7-13700h, url: https://www.notebookcheck.net/Intel-Core-i7-13700H-Processor-Benchmarks-and-Specs.677405.0.html}
+  - {id: intel-core-i7-1355u, url: https://www.notebookcheck.net/Intel-Core-i7-1355U-Processor-Benchmarks-and-Specs.678466.0.html}
+  - {id: intel-core-i5-1335u, url: https://www.notebookcheck.net/Intel-Core-i5-1335U-Processor-Benchmarks-and-Specs.678469.0.html}
+  - {id: intel-core-i5-1235u, url: https://www.notebookcheck.net/Intel-Core-i5-1235U-Processor-Benchmarks-and-Specs.589637.0.html}
+  - {id: amd-ryzen-ai-9-hx-370, url: https://www.notebookcheck.net/AMD-Ryzen-AI-9-HX-370-Processor-Benchmarks-and-Specs.836729.0.html}
+  - {id: amd-ryzen-7-8845hs, url: https://www.notebookcheck.net/AMD-Ryzen-7-8845HS-Processor-Benchmarks-and-Specs.780991.0.html}
+  - {id: amd-ryzen-7-7840hs, url: https://www.notebookcheck.net/AMD-Ryzen-7-7840HS-Processor-Benchmarks-and-Specs.680876.0.html}
+  - {id: amd-ryzen-5-7530u, url: https://www.notebookcheck.net/AMD-Ryzen-5-7530U-Processor-Benchmarks-and-Specs.681702.0.html}
+  - {id: qualcomm-snapdragon-x-elite-x1e-78-100, url: https://www.notebookcheck.net/Qualcomm-Snapdragon-X-Elite-X1E-78-100-Processor-Benchmarks-and-Specs.838568.0.html}
+  - {id: qualcomm-snapdragon-x-plus-x1p-42-100, url: https://www.notebookcheck.net/Qualcomm-Snapdragon-X-Plus-X1P-42-100-Processor-Benchmarks-and-Specs.838787.0.html}
+gpus:
+  - {id: nvidia-geforce-rtx-5060-laptop, url: https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Benchmarks-and-Specs.934941.0.html}
+  - {id: nvidia-geforce-rtx-4070-laptop, url: https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4070-Laptop-GPU-Benchmarks-and-Specs.675690.0.html}
+  - {id: nvidia-geforce-rtx-4060-laptop, url: https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4060-Laptop-GPU-Benchmarks-and-Specs.675692.0.html}
+  - {id: nvidia-geforce-rtx-4050-laptop, url: https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4050-Laptop-GPU-Benchmarks-and-Specs.675695.0.html}
+  - {id: nvidia-geforce-rtx-3050-laptop, url: https://www.notebookcheck.net/NVIDIA-GeForce-RTX-3050-Laptop-GPU-Benchmarks-and-Specs.513790.0.html}
+  - {id: intel-arc-8-cores-igpu, url: https://www.notebookcheck.net/Intel-Arc-8-Cores-iGPU-Benchmarks-and-Specs.782930.0.html}
+  - {id: intel-arc-graphics-140v, url: https://www.notebookcheck.net/Intel-Arc-Graphics-140V-Benchmarks-and-Specs.854991.0.html}
+  - {id: intel-arc-graphics-130v, url: https://www.notebookcheck.net/Intel-Arc-Graphics-130V-Benchmarks-and-Specs.854992.0.html}
+  - {id: amd-radeon-890m, url: https://www.notebookcheck.net/AMD-Radeon-890M-Benchmarks-and-Specs.843536.0.html}
+  - {id: amd-radeon-780m, url: https://www.notebookcheck.net/AMD-Radeon-780M-GPU-Benchmarks-and-Specs.680539.0.html}
+  - {id: amd-radeon-680m, url: https://www.notebookcheck.net/AMD-Radeon-680M-GPU-Benchmarks-and-Specs.589860.0.html}
+  - {id: qualcomm-adreno-x1-85, url: https://www.notebookcheck.net/Qualcomm-Adreno-X1-85-3-8-TFLOPS-GPU-Benchmarks-and-Specs.763558.0.html}

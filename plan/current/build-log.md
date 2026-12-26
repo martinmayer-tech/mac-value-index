@@ -118,3 +118,4 @@ Tests run: REQ-002: apps/backend/src/parts/, apps/backend/src/chips/ 22 passed (
 - Done: REQ-003 refactor (code, primary, low, 2026-12-26T14:56:36Z): added tests for a page with no Geekbench 6 block and for validate on a bad parts file
 - Improve: REQ-003: no further change worth making (2026-12-26T14:56:36Z)
 Tests run: REQ-003: apps/backend/ 174 passed (2026-12-26T14:56:36Z)
+Live run: `pnpm backend parts --date 2026-12-26` wrote 15 CPUs and 12 GPUs, 0 without a Geekbench 6 score, in 28 requests. `pnpm backend validate` passed 18 files (2026-12-26T14:57:49Z).
