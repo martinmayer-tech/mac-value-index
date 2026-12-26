@@ -57,6 +57,8 @@ export interface BuildChipsResult {
   readonly chips: ChipsFile;
   /** Chip ids with no Metal score from any source. */
   readonly metalNotEntered: readonly string[];
+  /** Chip ids with no OpenCL score from Notebookcheck. */
+  readonly openClMissing: readonly string[];
   /** Chip variants for which no page had Geekbench 6 CPU scores. */
   readonly withoutCpuScores: readonly string[];
 }
@@ -75,7 +77,7 @@ export function buildChips(
 ): BuildChipsResult {
   const gpuByKey = new Map(
     gpus
-      .filter(gpu => gpu.metal !== null)
+      .filter(gpu => gpu.metal !== null || gpu.openCl !== null)
       .map(gpu => [gpuKey(gpu.chipFamily, gpu.gpuCores), gpu]),
   );
   const groups = new Map<string, EveryMacModel[]>();
@@ -204,6 +206,24 @@ export function buildChips(
       }
     }
 
+    // OpenCL: read from the same Notebookcheck page as Metal (ADR-0010).
+    let openCl: number | null = null;
+    let openClNote = 'No Geekbench 6 OpenCL score from Notebookcheck.';
+    if (gpu !== undefined && gpu.openCl !== null) {
+      openCl = gpu.openCl;
+      openClNote = `Geekbench 6 OpenCL ${gpu.openCl} is Notebookcheck's average for the ${gpu.name} (range ${gpu.openClMin ?? '?'} to ${gpu.openClMax ?? '?'}, "${gpu.openClBenchmark ?? ''}").`;
+      const index = sources.findIndex(source => source.url === gpu.url);
+      const shared = sources[index];
+      if (shared === undefined) {
+        sources.push({url: gpu.url, retrievedDate: date, note: openClNote});
+      } else {
+        sources[index] = {
+          ...shared,
+          note: `${shared.note ?? ''} ${openClNote}`.trim(),
+        };
+      }
+    }
+
     if (bandwidthFromAgent && collectedBy !== 'manual') {
       collectedBy = 'agent';
     }
@@ -222,7 +242,7 @@ export function buildChips(
         singleCore: scored?.singleCore ?? null,
         multiCore: scored?.multiCore ?? null,
         metal,
-        openCl: null,
+        openCl,
       },
       memoryBandwidthGbPerSec: bandwidth,
       maxMemoryGb: maxMemory > 0 ? maxMemory : null,
@@ -232,7 +252,7 @@ export function buildChips(
           : [{url: first.url, retrievedDate: date, note: 'Specifications.'}],
       retrievedDate: date,
       collectedBy,
-      note: `CPU figures and specifications from EveryMac (${pages.length} model page${pages.length === 1 ? '' : 's'} for this chip). ${metalNote}`,
+      note: `CPU figures and specifications from EveryMac (${pages.length} model page${pages.length === 1 ? '' : 's'} for this chip). ${metalNote} ${openClNote}`,
     });
   }
 
@@ -254,6 +274,9 @@ export function buildChips(
     },
     metalNotEntered: chips
       .filter(chip => chip.geekbench.metal === null)
+      .map(chip => chip.id),
+    openClMissing: chips
+      .filter(chip => chip.geekbench.openCl === null)
       .map(chip => chip.id),
     withoutCpuScores,
   };

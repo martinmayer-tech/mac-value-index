@@ -239,7 +239,12 @@ async function chipsStage(
   deps.out(
     built.metalNotEntered.length === 0
       ? 'Every chip has a Metal score.'
-      : `No Metal score for ${built.metalNotEntered.length} chips: ${built.metalNotEntered.join(', ')}. Listings with them are left out; a score can be entered by hand in data/metal-scores.yaml.`,
+      : `No Metal score for ${built.metalNotEntered.length} chips: ${built.metalNotEntered.join(', ')}. A score can be entered by hand in data/metal-scores.yaml.`,
+  );
+  deps.out(
+    built.openClMissing.length === 0
+      ? 'Every chip has an OpenCL score.'
+      : `No OpenCL score for ${built.openClMissing.length} chips: ${built.openClMissing.join(', ')}. Rankings that weight the GPU leave their listings out.`,
   );
   return EXIT_OK;
 }

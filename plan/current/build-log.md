@@ -103,3 +103,9 @@ Scope Lock complete. All four scenario paths captured.
 - Done: REQ-001 (code, primary, low, 2026-12-26T15:31:11Z): fields, defaults, and `openCl: null` placeholders. Results gain additive fields only
 - Note: the file-reading test sits in `apps/backend/src/io/`, because the contracts package has no Node types (2026-12-26T15:31:11Z)
 Tests run: REQ-001: full suite 291 passed (2026-12-26T15:31:11Z)
+
+- In progress: REQ-002 implementer (2026-12-26T15:35:47Z)
+- RED: REQ-002 (2026-12-26T15:35:47Z): not run on its own. Tests and code landed in one step
+- GREEN: REQ-002 (2026-12-26T15:35:47Z)
+- Done: REQ-002 (code, primary, low, 2026-12-26T15:35:47Z): parser and builder read OpenCL. Live refresh: 23 chips with OpenCL, 22 with Metal, every Metal chip has OpenCL. One score moved: M6 12-core GPU Metal 101209 to 98364
+Tests run: REQ-002: full suite passed (2026-12-26T15:35:47Z)
