@@ -8,6 +8,8 @@ import {
   readChips,
   readMetalScores,
   readIndex,
+  readPcParts,
+  readPcPartsWanted,
   readProfiles,
   readResults,
   readSnapshot,
@@ -52,6 +54,13 @@ export async function validateRepository(
   const chipIds = new Set(chips?.chips.map(chip => chip.id) ?? []);
 
   await attempt(() => readMetalScores(repository));
+
+  if (await exists(repository.pcPartsWantedFile)) {
+    await attempt(() => readPcPartsWanted(repository));
+  }
+  if (await exists(repository.pcPartsFile)) {
+    await attempt(() => readPcParts(repository));
+  }
 
   const profiles = await attempt(() => readProfiles(repository));
   if (profiles !== null) {

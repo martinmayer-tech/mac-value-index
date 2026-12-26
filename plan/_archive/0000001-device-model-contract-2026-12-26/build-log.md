@@ -156,9 +156,9 @@ Tests run: full suite: 270 passed, 0 failed (2026-12-25T20:35:28Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T14:19:23Z` |
-| End | `2026-12-26T14:19:41Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `18` |
+| End | `2026-12-26T14:41:46Z` |
+| Wall clock | `22` |
+| Wall clock (s) | `1343` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -169,6 +169,7 @@ Tests run: full suite: 270 passed, 0 failed (2026-12-25T20:35:28Z)
 - Complete: P4 (2026-12-26T14:19:41Z)
 - Correction: the refactor steps and the REQ-003 results regeneration ran in the primary agent's own context, not as inline units. Their Done lines now name tier primary (2026-12-26T14:19:53Z) (2026-12-26T14:19:53Z)
 
+- P4 closed: 2026-12-26T14:41:46Z
 ---
 
 ## Summary
@@ -176,8 +177,8 @@ Tests run: full suite: 270 passed, 0 failed (2026-12-25T20:35:28Z)
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `1079` |
-| Total wall clock (s) | `64776` |
+| Total wall clock | `1101` |
+| Total wall clock (s) | `66101` |
 | Total agents spawned | `6` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -185,3 +186,5 @@ Tests run: full suite: 270 passed, 0 failed (2026-12-25T20:35:28Z)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `2` |
 | Phases skipped | `none` |
+- CI duration: 2s (run 51961767088, 2026-12-26T14:43:00Z)
+- Merged: PR #16 (2026-12-26T14:41:46Z)

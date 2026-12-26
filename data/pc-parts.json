@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "geekbenchVersion": "6",
+  "retrievedDate": "2026-12-26",
+  "cpus": [
+    {
+      "id": "intel-core-ultra-7-155h",
+      "name": "Intel Core Ultra 7 155H",
+      "singleCore": 2377,
+      "multiCore": 12275,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/Intel-Core-Ultra-7-155H-Processor-Benchmarks-and-Specs.783323.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "intel-core-ultra-5-125h",
+      "name": "Intel Core Ultra 5 125H",
+      "singleCore": 2256,
+      "multiCore": 11278,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/Intel-Core-Ultra-5-125H-Processor-Benchmarks-and-Specs.783325.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "intel-core-ultra-7-255h",
+      "name": "Intel Core Ultra 7 255H",
+      "singleCore": 2851,
+      "multiCore": 15362,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/Intel-Core-Ultra-7-255H-Processor-Benchmarks-and-Specs.944139.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "intel-core-ultra-7-258v",
+      "name": "Intel Core Ultra 7 258V",
+      "singleCore": 2737,
+      "multiCore": 10744,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/Intel-Core-Ultra-7-258V-Processor-Benchmarks-and-Specs.892883.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "intel-core-ultra-5-226v",
+      "name": "Intel Core Ultra 5 226V",
+      "singleCore": 2595,
+      "multiCore": 9903,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/Intel-Core-Ultra-5-226V-Processor-Benchmarks-and-Specs.893266.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "intel-core-i7-13700h",
+      "name": "Intel Core i7-13700H",
+      "singleCore": 2556,
+      "multiCore": 11709,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/Intel-Core-i7-13700H-Processor-Benchmarks-and-Specs.677405.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "intel-core-i7-1355u",
+      "name": "Intel Core i7-1355U",
+      "singleCore": 2491,
+      "multiCore": 8984,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/Intel-Core-i7-1355U-Processor-Benchmarks-and-Specs.678466.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "intel-core-i5-1335u",
+      "name": "Intel Core i5-1335U",
+      "singleCore": 2295,
+      "multiCore": 8168,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/Intel-Core-i5-1335U-Processor-Benchmarks-and-Specs.678469.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "intel-core-i5-1235u",
+      "name": "Intel Core i5-1235U",
+      "singleCore": 2095,
+      "multiCore": 6875,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/Intel-Core-i5-1235U-Processor-Benchmarks-and-Specs.589637.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "amd-ryzen-ai-9-hx-370",
+      "name": "AMD Ryzen AI 9 HX 370",
+      "singleCore": 2886,
+      "multiCore": 14644,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/AMD-Ryzen-AI-9-HX-370-Processor-Benchmarks-and-Specs.836729.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "amd-ryzen-7-8845hs",
+      "name": "AMD Ryzen 7 8845HS",
+      "singleCore": 2624,
+      "multiCore": 12854,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/AMD-Ryzen-7-8845HS-Processor-Benchmarks-and-Specs.780991.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "amd-ryzen-7-7840hs",
+      "name": "AMD Ryzen 7 7840HS",
+      "singleCore": 2656,
+      "multiCore": 12939,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/AMD-Ryzen-7-7840HS-Processor-Benchmarks-and-Specs.680876.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "amd-ryzen-5-7530u",
+      "name": "AMD Ryzen 5 7530U",
+      "singleCore": 1958,
+      "multiCore": 6689,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/AMD-Ryzen-5-7530U-Processor-Benchmarks-and-Specs.681702.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "qualcomm-snapdragon-x-elite-x1e-78-100",
+      "name": "Qualcomm Snapdragon X Elite X1E-78-100",
+      "singleCore": 2441,
+      "multiCore": 14041,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/Qualcomm-Snapdragon-X-Elite-X1E-78-100-Processor-Benchmarks-and-Specs.838568.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "qualcomm-snapdragon-x-plus-x1p-42-100",
+      "name": "Qualcomm Snapdragon X Plus X1P-42-100",
+      "singleCore": 2408,
+      "multiCore": 11303,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 Single-Core",
+      "sourceUrl": "https://www.notebookcheck.net/Qualcomm-Snapdragon-X-Plus-X1P-42-100-Processor-Benchmarks-and-Specs.838787.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    }
+  ],
+  "gpus": [
+    {
+      "id": "nvidia-geforce-rtx-5060-laptop",
+      "name": "NVIDIA GeForce RTX 5060 Laptop",
+      "openCl": 110999,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL",
+      "sourceUrl": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Benchmarks-and-Specs.934941.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "nvidia-geforce-rtx-4070-laptop",
+      "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "openCl": 113681,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL",
+      "sourceUrl": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4070-Laptop-GPU-Benchmarks-and-Specs.675690.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "nvidia-geforce-rtx-4060-laptop",
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "openCl": 92316,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL",
+      "sourceUrl": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4060-Laptop-GPU-Benchmarks-and-Specs.675692.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "nvidia-geforce-rtx-4050-laptop",
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "openCl": 77854,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL",
+      "sourceUrl": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4050-Laptop-GPU-Benchmarks-and-Specs.675695.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "nvidia-geforce-rtx-3050-laptop",
+      "name": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+      "openCl": 48398,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL",
+      "sourceUrl": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-3050-Laptop-GPU-Benchmarks-and-Specs.513790.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "intel-arc-8-cores-igpu",
+      "name": "Intel Arc 8-Core iGPU",
+      "openCl": 32490,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL",
+      "sourceUrl": "https://www.notebookcheck.net/Intel-Arc-8-Cores-iGPU-Benchmarks-and-Specs.782930.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "intel-arc-graphics-140v",
+      "name": "Intel Arc Graphics 140V",
+      "openCl": 28877,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL",
+      "sourceUrl": "https://www.notebookcheck.net/Intel-Arc-Graphics-140V-Benchmarks-and-Specs.854991.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "intel-arc-graphics-130v",
+      "name": "Intel Arc Graphics 130V",
+      "openCl": 25958,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL",
+      "sourceUrl": "https://www.notebookcheck.net/Intel-Arc-Graphics-130V-Benchmarks-and-Specs.854992.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "amd-radeon-890m",
+      "name": "AMD Radeon 890M",
+      "openCl": 37736,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL",
+      "sourceUrl": "https://www.notebookcheck.net/AMD-Radeon-890M-Benchmarks-and-Specs.843536.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "amd-radeon-780m",
+      "name": "AMD Radeon 780M",
+      "openCl": 28338,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL",
+      "sourceUrl": "https://www.notebookcheck.net/AMD-Radeon-780M-GPU-Benchmarks-and-Specs.680539.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "amd-radeon-680m",
+      "name": "AMD Radeon 680M",
+      "openCl": 26018,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL",
+      "sourceUrl": "https://www.notebookcheck.net/AMD-Radeon-680M-GPU-Benchmarks-and-Specs.589860.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    },
+    {
+      "id": "qualcomm-adreno-x1-85",
+      "name": "Qualcomm SD X Adreno X1-85 3.8 TFLOPS",
+      "openCl": 20515,
+      "benchmark": "Geekbench 6.7 - Geekbench 6.7.1 GPU OpenCL",
+      "sourceUrl": "https://www.notebookcheck.net/Qualcomm-Adreno-X1-85-3-8-TFLOPS-GPU-Benchmarks-and-Specs.763558.0.html",
+      "retrievedDate": "2026-12-26",
+      "note": null
+    }
+  ]
+}

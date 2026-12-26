@@ -9,6 +9,8 @@ import {
   listingSnapshotSchema,
   metalScoresFileSchema,
   parseContract,
+  pcPartsFileSchema,
+  pcPartsWantedSchema,
   profileSchema,
   resultsIndexSchema,
   resultsSchema,
@@ -17,6 +19,8 @@ import type {
   ChipsFile,
   ListingSnapshot,
   MetalScoresFile,
+  PcPartsFile,
+  PcPartsWanted,
   Profile,
   Results,
   ResultsIndex,
@@ -40,6 +44,12 @@ export class Repository {
   }
   get metalScoresFile(): string {
     return path.join(this.root, 'data', 'metal-scores.yaml');
+  }
+  get pcPartsFile(): string {
+    return path.join(this.root, 'data', 'pc-parts.json');
+  }
+  get pcPartsWantedFile(): string {
+    return path.join(this.root, 'data', 'pc-parts-wanted.yaml');
   }
   get listingsDir(): string {
     return path.join(this.root, 'data', 'listings');
@@ -176,6 +186,53 @@ export async function writeMetalScores(
   await writeText(
     repository.metalScoresFile,
     `${METAL_SCORES_HEADER}${stringifyYaml(parsed, {lineWidth: 0})}`,
+  );
+}
+
+/** The PC parts to look up, or null when the file does not exist. */
+export async function readPcPartsWanted(
+  repository: Repository,
+): Promise<PcPartsWanted | null> {
+  const file = repository.pcPartsWantedFile;
+  let text: string;
+  try {
+    text = await readFile(file, 'utf8');
+  } catch {
+    return null;
+  }
+  const name = repository.relative(file);
+  const data: unknown = parseYaml(text);
+  assertSupportedSchemaVersion(data, name);
+  return parseContract(pcPartsWantedSchema, data, name);
+}
+
+/** The PC parts table, or null when the file does not exist. */
+export async function readPcParts(
+  repository: Repository,
+): Promise<PcPartsFile | null> {
+  try {
+    return await readValidated(
+      repository,
+      repository.pcPartsFile,
+      pcPartsFileSchema,
+    );
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      return null;
+    }
+    throw error;
+  }
+}
+
+export async function writePcParts(
+  repository: Repository,
+  parts: PcPartsFile,
+): Promise<void> {
+  await writeValidated(
+    repository,
+    repository.pcPartsFile,
+    pcPartsFileSchema,
+    parts,
   );
 }
 

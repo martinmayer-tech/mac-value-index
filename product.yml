@@ -1,8 +1,8 @@
 # product.yml: product-level version manifest.
 id: 'mac-value-index'
 name: 'Mac Value Index'
-version: '0.2.0'
-feature: '0000001-device-model-contract'
+version: '0.3.0'
+feature: '0000002-cross-platform-benchmarks'
 versionPolicy: 'max-component-version'
 releaseSize: 'medium'
 baselineCommand: 'pnpm install --frozen-lockfile && pnpm test'

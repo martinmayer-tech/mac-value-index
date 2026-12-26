@@ -82,6 +82,16 @@ EveryMac, Metal scores from Notebookcheck. `pnpm backend chips` reads both.
 - **Bandwidth gaps**: EveryMac does not quote bandwidth for the base M1 and
   the M2 with an 8-core GPU.
 
+## PC benchmarks
+
+- **Source**: Notebookcheck CPU and GPU pages, read by `pnpm backend parts`.
+  The site's `robots.txt` allows them. Geekbench Browser answered HTTP 403
+  behind a bot check on 2026-12-26, so the project does not use it.
+- **CPU**: Geekbench 6 single-core and multi-core averages.
+- **GPU**: Geekbench 6 OpenCL averages. Apple pages carry OpenCL too, so one
+  API can compare every class (ADR-0007).
+- **Coverage on 2026-12-26**: all 15 seeded CPUs and 12 seeded GPUs.
+
 ## Assumptions that affect the ranking
 
 - "GPU and bandwidth" is half normalised Metal score, half normalised memory
