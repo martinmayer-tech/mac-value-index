@@ -87,9 +87,9 @@ Scope Lock complete. All four scenario paths captured.
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T15:28:29Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-26T15:42:30Z` |
+| Wall clock | `14` |
+| Wall clock (s) | `841` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -129,3 +129,19 @@ Tests run: REQ-004: apps/web/ 41 passed (2026-12-26T15:40:54Z)
 - Done: U5 living docs (docs, primary, low, 2026-12-26T15:42:19Z): README, backend spec, source proposal, profile comments, data contract M-004. New `component.yml` for scoring and web, listed in `product.yml`
 
 Deviation: `apps/web` and `packages/scoring` had no `component.yml`, against Hard Limit 2. This run adds both. The data contract still showed M-002 as `proposed`, because the run 2 fix never applied. It now reads `applied` (2026-12-26T15:42:19Z)
+- Complete: P2 (2026-12-26T15:42:30Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-26T15:42:30Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
