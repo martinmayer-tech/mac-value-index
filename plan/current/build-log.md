@@ -144,3 +144,5 @@ Tests run: REQ-004: apps/web 51 passed (2026-12-26T16:54:27Z)
 Correction: the new device class select reused the id `find-class`, which the LLM-size select already held. The e2e AC-3 test caught it. The select is now `find-device` (2026-12-26T17:03:00Z)
 
 Tests run: ci:local passed: lint, typecheck, coverage, validate, determinism, build, site checks, 39 e2e, audit (2026-12-26T17:03:00Z)
+
+Tests run: verification on mixed roots with 22 and 19 ranked PCs passed (2026-12-26T17:06:14Z)
