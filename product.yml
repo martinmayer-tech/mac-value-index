@@ -11,3 +11,7 @@ components:
     path: 'packages/contracts/component.yml'
   - id: 'backend'
     path: 'apps/backend/component.yml'
+  - id: 'scoring'
+    path: 'packages/scoring/component.yml'
+  - id: 'web'
+    path: 'apps/web/component.yml'

@@ -150,12 +150,12 @@ pnpm test:e2e
   Back Market, musicMagpie, Amazon, eBay and others are not collected, is
   in [`docs/source-proposal.md`](docs/source-proposal.md).
 - **CPU benchmarks** are Geekbench 6 averages from EveryMac, one source for
-  every chip. **Metal (GPU) scores** are Notebookcheck's Geekbench 6 averages
-  for each GPU variant. Rebuild both with `pnpm backend chips`.
-- **Some chips have no Metal score** because Notebookcheck has not published
+  every chip. **GPU scores** are Notebookcheck's Geekbench 6 OpenCL averages
+  for each GPU variant, the one GPU API that Macs and PCs share (ADR-0010).
+  Rebuild both with `pnpm backend chips`. Results before 0.4.0 used Metal.
+- **Some chips have no OpenCL score** because Notebookcheck has not published
   one (for example the M1, M2 and M3 Ultra). Listings with those chips are
-  left out of the ranking, with the reason shown. A score copied by hand
-  from Geekbench's Metal chart into `data/metal-scores.yaml` fills the gap.
+  left out of rankings that weight the GPU, with the reason shown.
 
 ## Engineering standards
 

@@ -122,3 +122,10 @@ Tests run: REQ-003: full suite 299 passed (2026-12-26T15:38:55Z)
 - GREEN: REQ-004 (2026-12-26T15:40:54Z)
 - Done: REQ-004 (code, primary, low, 2026-12-26T15:40:54Z): `gpuScore` and `gpuLabel` follow `gpuBenchmark`. The real build says OpenCL on find, methodology, and sources. The 2026-11-14 report keeps Metal
 Tests run: REQ-004: apps/web/ 41 passed (2026-12-26T15:40:54Z)
+
+- In progress: U5 living docs (2026-12-26T15:42:19Z)
+- RED: U5 living docs (2026-12-26T15:42:19Z)
+- GREEN: U5 living docs (2026-12-26T15:42:19Z)
+- Done: U5 living docs (docs, primary, low, 2026-12-26T15:42:19Z): README, backend spec, source proposal, profile comments, data contract M-004. New `component.yml` for scoring and web, listed in `product.yml`
+
+Deviation: `apps/web` and `packages/scoring` had no `component.yml`, against Hard Limit 2. This run adds both. The data contract still showed M-002 as `proposed`, because the run 2 fix never applied. It now reads `applied` (2026-12-26T15:42:19Z)

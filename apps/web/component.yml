@@ -1,0 +1,87 @@
+# RAVINTIO Component Manifest
+id: 'web'
+name: 'Static site'
+feature: '0000010-opencl-gpu-metric'
+version: '0.4.0'
+status: 'active'
+type: 'component-pack'
+domain: 'value-index'
+summary: 'Astro static site that publishes the rankings and reports.'
+systemContext: 'Built in CI and deployed to GitHub Pages. Reads results/ at build time only.'
+
+responsibilities:
+  - 'Render the static site from committed results'
+  - 'Re-rank with custom weights in the find page island'
+
+exceptions:
+  - 'Must not make runtime network calls'
+
+purpose:
+  notResponsibleFor:
+    - 'Collecting or scoring data'
+
+stack:
+  language: 'typescript'
+  runtime: 'node'
+  framework: 'astro'
+  frontend: 'astro'
+  styling: 'none'
+  componentLibrary: 'none'
+  database: 'none'
+  orm: 'none'
+  testing: 'vitest'
+  iac: 'none'
+  cloud: 'none'
+  compute: 'none'
+  ci: 'github-actions'
+
+contract:
+  apiSpec: 'none'
+  inputs: []
+  outputs: []
+  consumedBy: []
+  consumes:
+    - 'contracts'
+    - 'scoring'
+  breakingChangePolicy: 'requires-adr'
+
+data:
+  ownsData: false
+  dataContract: 'none'
+  tables: []
+  schemaVersion: '1'
+  migrationPath: 'none'
+
+scope:
+  inScope:
+    - 'GPU labels follow gpuBenchmark (ADR-0010)'
+  outOfScope:
+    - 'PC listings'
+  deferred: []
+
+risk:
+  level: 'low'
+  items:
+    - 'An old results file fails to render'
+
+quality:
+  testCoverage:
+    unit: 90
+    integration: 0
+    e2e: 0
+  techDebt: []
+  quirks: []
+
+pipeline:
+  templateVersion: '1.0.0'
+  featureMode: 'retrofit'
+  domainKnowledgePath: 'plan/current'
+
+metadata:
+  createdAt: '2026-12-26T15:41:58Z'
+  updatedAt: '2026-12-26T15:41:58Z'
+  createdBy: 'agent'
+  lastModifiedBy: 'agent'
+  skill: 'ravintio-plan'
+  tool: 'claude-code'
+  model: 'primary tier'

@@ -162,8 +162,8 @@ Normalisation:
 ### Chip data: `data/chips.json`
 
 Per chip variant: id, family, generation, CPU cores (performance and
-efficiency), GPU cores, Geekbench single-core, multi-core and Metal
-scores, memory bandwidth (GB/s), maximum memory, source URLs, retrieved
+efficiency), GPU cores, Geekbench single-core, multi-core, Metal and
+OpenCL scores, memory bandwidth (GB/s), maximum memory, source URLs, retrieved
 date.
 
 - Use ONE Geekbench version throughout. Never mix versions. Record the
@@ -201,8 +201,8 @@ from the data, never from the system time.
 
 ### Derived metrics, per listing
 
-- **Processing**: multi-core, single-core and Metal scores from the chip
-  variant.
+- **Processing**: multi-core, single-core and OpenCL scores from the chip
+  variant. The GPU share reads OpenCL for every class (ADR-0010).
 - **Model memory headroom (GB)**: RAM minus a reservation for macOS,
   Docker and Xcode (default 12 GB). Map to the largest model class that
   fits at 4-bit quantisation (for example 7B, 14B, 32B, 70B, 120B+). The

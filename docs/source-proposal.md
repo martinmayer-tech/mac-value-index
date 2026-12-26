@@ -49,6 +49,8 @@ Both third-party adapters skip a listing rather than guess:
 
 Approved on 2026-11-29 (CPU) and 2026-12-01 (GPU): CPU figures from
 EveryMac, Metal scores from Notebookcheck. `pnpm backend chips` reads both.
+On 2026-12-26 the same Notebookcheck pages also gave OpenCL scores, which the
+ranking uses from 0.4.0 (ADR-0010).
 
 - **CPU**: EveryMac publishes, for every Mac model, Geekbench 6 single-core
   and multi-core averages of user-submitted results. That is one consistent
@@ -64,6 +66,10 @@ EveryMac, Metal scores from Notebookcheck. `pnpm backend chips` reads both.
   robots.txt allows these pages. This is a different source family from the
   CPU figures: Notebookcheck's own test machines rather than Geekbench's
   user averages.
+- **OpenCL (GPU)**: the same Notebookcheck pages carry Geekbench 6 "GPU
+  OpenCL" averages. On 2026-12-26 they covered 23 chip variants, every chip
+  with a Metal score plus the M3 with an 8-core GPU. The ranking uses
+  OpenCL, so a hand-entered Metal score no longer fills a ranking gap.
 - **Why not Geekbench itself**: its site blocks automated requests and its
   robots.txt excludes AI agents. EveryMac's GPU fields are empty.
 - **Gaps**: Notebookcheck has no Geekbench 6 Metal result for 20 chip
@@ -94,7 +100,7 @@ EveryMac, Metal scores from Notebookcheck. `pnpm backend chips` reads both.
 
 ## Assumptions that affect the ranking
 
-- "GPU and bandwidth" is half normalised Metal score, half normalised memory
+- "GPU and bandwidth" is half normalised OpenCL score, half normalised memory
   bandwidth (`gpuAndBandwidthSplit` in each profile).
 - A listing is excluded, not scored at zero, when a weighted metric has no
   verified figure.
