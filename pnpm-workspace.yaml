@@ -13,3 +13,10 @@ overrides:
   # Patched release for a high-severity advisory reached through cheerio
   # (GHSA-wp8c-jm64-5g84). ADR-0005.
   parse5: '^8.1.1'
+auditConfig:
+  # Accepted by the human on 2026-12-26 (ADR-0006). domutils 4.1.0 is the
+  # only patched line and cheerio 1.2.0 cannot load it. Remove both ids once
+  # cheerio depends on domutils 4.1.0 or later.
+  ignoreGhsas:
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-67qx-9g9r-35qr

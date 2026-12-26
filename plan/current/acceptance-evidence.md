@@ -13,14 +13,14 @@
 | Determinism | pass, no diff in `results/` |
 | Build and site checks | links, HTML, Lighthouse, and 38 end-to-end tests pass |
 | Archetype gates | none installed |
-| Security audit | **fail**: 2 high `domutils` advisories through `cheerio` (S-001, S-002) |
+| Security audit | pass. 2 high `domutils` advisories accepted by the human (ADR-0006) |
 
 Self-correction cycles: 2 (pack lint scope, `parse5` override).
 
 ## Security
 
-- S-001 high, open: `domutils` `removeSubsets()` CPU use, reachable through `cheerio` traversal.
-- S-002 high, open: `domutils` `getFeed()`, unreachable.
+- S-001 high, accepted by the human: `domutils` `removeSubsets()` CPU use, reachable through `cheerio` traversal.
+- S-002 high, accepted by the human: `domutils` `getFeed()`, unreachable.
 - S-003 high, mitigated by the `parse5` override (ADR-0005).
 
 ## Execution

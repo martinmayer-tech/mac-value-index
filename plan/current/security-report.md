@@ -10,16 +10,16 @@ version: "0.1.0"
 
 ## Summary
 
-The feature code adds two enum fields and adds no input path, network host, secret, or file access. The dependency audit fails on `main` and on this branch. Three high advisories reach the backend through `cheerio` 1.2.0. A `parse5` override mitigates one. Two `domutils` advisories stay open, because the only patched line breaks `cheerio`.
+The feature code adds two enum fields and adds no input path, network host, secret, or file access. The dependency audit fails on `main` and on this branch. Three high advisories reach the backend through `cheerio` 1.2.0. A `parse5` override mitigates one. The human accepted the two `domutils` advisories, because the only patched line breaks `cheerio`.
 
-Overall risk rating: **high**, from the two open dependency advisories. The feature code alone rates low.
+Overall risk rating: **low**. The human accepted the two `domutils` advisories on 2026-12-26 (ADR-0006). The feature code alone rates low.
 
 ## Findings
 
 | ID | Severity | Category | Component | Description | Recommendation | Status |
 |----|----------|----------|-----------|-------------|----------------|--------|
-| S-001 | high | dependency | backend | GHSA-42h4-gpjh-8xhf: `domutils` 3.2.2 `removeSubsets()` uses excessive CPU on deeply nested or wide documents. `cheerio` traversal reaches it (`cheerio/dist/esm/api/traversing.js`). Input is HTML from four allowlisted UK sources, parsed in CI with a 60-minute job timeout. | Human decision: accept the risk with an audit ignore entry until `cheerio` ships on `domutils` 4, or replace `cheerio` | open |
-| S-002 | high | dependency | backend | GHSA-67qx-9g9r-35qr: `domutils` `getFeed()` multiplies media objects. No backend or `cheerio` code calls `getFeed()` | Same as S-001. The code path is unreachable | open |
+| S-001 | high | dependency | backend | GHSA-42h4-gpjh-8xhf: `domutils` 3.2.2 `removeSubsets()` uses excessive CPU on deeply nested or wide documents. `cheerio` traversal reaches it (`cheerio/dist/esm/api/traversing.js`). Input is HTML from four allowlisted UK sources, parsed in CI with a 60-minute job timeout. | Accepted by the human (ADR-0006). Audit ignore entry until `cheerio` ships on `domutils` 4. Backlog 0000009 | accepted |
+| S-002 | high | dependency | backend | GHSA-67qx-9g9r-35qr: `domutils` `getFeed()` multiplies media objects. No backend or `cheerio` code calls `getFeed()` | Accepted by the human (ADR-0006). The code path is unreachable | accepted |
 | S-003 | high | dependency | backend | GHSA-wp8c-jm64-5g84: `parse5` below 8.1.1, denial of service through low-surrogate pairing | Override to `^8.1.1` in `pnpm-workspace.yaml` (ADR-0005) | mitigated |
 | S-004 | informational | injection | contracts | `deviceClass` and `os` are closed zod enums at `packages/contracts/src/common.ts`. An unknown value fails validation | none | mitigated |
 | S-005 | informational | data-exposure | backend | Results gain two public fields. No personal data | none | mitigated |
