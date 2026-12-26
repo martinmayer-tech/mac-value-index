@@ -97,3 +97,10 @@ Scope Lock complete. All four scenario paths captured.
 | Parallel task batches | `0` |
 | Notes | `none` |
 - In progress: REQ-001 test-writer (2026-12-26T14:49:43Z)
+- Done: REQ-001 test-writer (code, haiku, low, 2026-12-26T14:50:26Z)
+- In progress: REQ-001 implementer (2026-12-26T14:50:26Z)
+- Note: lint-staged rejects a RED test that imports a missing module, so REQ-001 RED and GREEN share one commit (2026-12-26T14:50:59Z)
+- Done: REQ-001 implementer (code, haiku, low, 2026-12-26T14:50:59Z)
+- Done: REQ-001 refactor (code, primary, low, 2026-12-26T14:50:59Z): no change needed
+- Improve: REQ-001: no change worth making (2026-12-26T14:50:59Z)
+Tests run: REQ-001: packages/contracts/ 57 passed (2026-12-26T14:50:59Z)
