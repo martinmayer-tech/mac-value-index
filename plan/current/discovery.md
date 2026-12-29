@@ -20,3 +20,17 @@
 ## Outcome
 
 No allowed host gives PC laptop listings within the north star Limits. The row stops for a human decision.
+
+## eBay API licence (read 2026-12-29 from the human's PDF)
+
+The licence blocks the index as designed:
+
+| Clause | Rule | Conflict |
+|--------|------|----------|
+| 8.1.2(2) | eBay content in a public display may not mix with non-eBay content, and must sit apart from third-party listings | The index ranks every source on one scale |
+| 8.1.2(1) | Delete eBay content once it is no longer public on eBay | Dated snapshots, reports, and CSV files stay published for good |
+| 8.1.3 | Displayed listings may be no more than 6 hours older than eBay | The site rebuilds weekly |
+| 3.1.2, 9.7 | Keep copies only while needed. No storing beyond allowed purposes | Snapshots live in git |
+| 9.5 | No use of eBay content, alone or with third-party data, to suggest or model prices | Value scores per pound sit close to this |
+
+Each conflict needs eBay's express prior written permission.
