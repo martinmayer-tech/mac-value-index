@@ -59,9 +59,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T16:38:03Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T16:46:40Z` |
+| Wall clock | `8` |
+| Wall clock (s) | `517` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -87,3 +87,19 @@ Tests run: 61 e2e tests passed (2027-01-02T16:42:23Z)
 - RED: U3 (2027-01-02T16:42:47Z): the README and frontend spec name no watchlist (0 mentions)
 - GREEN: U3 (2027-01-02T16:42:47Z): the README and frontend spec name the watchlist (3 mentions)
 - Done: U3 (docs, primary, low, 2027-01-02T16:42:47Z): ADR-0025, decisions index, frontend spec, README, and component.yml 0.14.0
+- Complete: P2 (2027-01-02T16:46:40Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T16:46:40Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
