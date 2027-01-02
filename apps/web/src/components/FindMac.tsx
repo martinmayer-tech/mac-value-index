@@ -1078,26 +1078,45 @@ export function FindMac({wire}: Props): JSX.Element {
                     ) : null}
                   </td>
                   <td data-label="Details">
-                    <label class="compare-check">
-                      <input
-                        type="checkbox"
-                        checked={inCompare}
-                        disabled={
-                          !hydrated ||
-                          (!inCompare && state.compare.length >= MAX_COMPARE)
-                        }
-                        onChange={() => {
-                          update({
-                            compare: toggleCompare(state.compare, row.id),
-                          });
-                        }}
-                      />
-                      Compare
-                      <span class="visually-hidden">
-                        {' '}
-                        rank {figures.rank}, {row.model}
-                      </span>
-                    </label>
+                    {/* Both controls need the island, so the server
+                        leaves them out (ADR-0025). */}
+                    {hydrated && (
+                      <>
+                        <label class="compare-check">
+                          <input
+                            type="checkbox"
+                            checked={inCompare}
+                            disabled={
+                              !inCompare && state.compare.length >= MAX_COMPARE
+                            }
+                            onChange={() => {
+                              update({
+                                compare: toggleCompare(state.compare, row.id),
+                              });
+                            }}
+                          />
+                          Compare
+                          <span class="visually-hidden">
+                            {' '}
+                            rank {figures.rank}, {row.model}
+                          </span>
+                        </label>
+                        <button
+                          type="button"
+                          class="watch-toggle"
+                          aria-pressed={watchedSet.has(row.id)}
+                          onClick={() => {
+                            toggleWatched(row.id);
+                          }}
+                        >
+                          Watch
+                          <span class="visually-hidden">
+                            {' '}
+                            rank {figures.rank}, {row.model}
+                          </span>
+                        </button>
+                      </>
+                    )}
                     <button
                       type="button"
                       class="button expand-button"
@@ -1112,21 +1131,6 @@ export function FindMac({wire}: Props): JSX.Element {
                       <span class="visually-hidden">
                         {' '}
                         for rank {figures.rank}, {row.model}
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      class="watch-toggle"
-                      disabled={!hydrated}
-                      aria-pressed={watchedSet.has(row.id)}
-                      onClick={() => {
-                        toggleWatched(row.id);
-                      }}
-                    >
-                      Watch
-                      <span class="visually-hidden">
-                        {' '}
-                        rank {figures.rank}, {row.model}
                       </span>
                     </button>
                   </td>

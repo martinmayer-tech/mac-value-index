@@ -103,3 +103,5 @@ Tests run: 61 e2e tests passed (2027-01-02T16:42:23Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Correction: 240 server-rendered Watch buttons grew /find/ to 63,082 B gzip, and local Lighthouse fell to a 0.92 median. The Watch and Compare controls now render after hydration only, since both need the island. /find/ reads 60,561 B, and the median is 0.95 over 5 runs (2027-01-02T16:50:55Z)
