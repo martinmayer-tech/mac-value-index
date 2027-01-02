@@ -219,6 +219,11 @@ Notes:
   review on pull requests.
 - A research run that fails opens or updates one tracking issue. A guard
   failure still opens the pull request, labelled `needs-attention`.
+- The research workflow opens its pull request with `GITHUB_TOKEN`. That
+  needs **Settings > Actions > General > Allow GitHub Actions to create and
+  approve pull requests**. Without it, the run pushes `research/YYYY-MM-DD`,
+  then fails. Its error and job summary link the branch, so a person can
+  open the pull request.
 - Pull requests opened with the default `GITHUB_TOKEN` do not trigger other
   workflows. To have CI run on research pull requests automatically, give
   `research.yml` a fine-grained token or GitHub App token; otherwise close
