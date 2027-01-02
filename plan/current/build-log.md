@@ -68,3 +68,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- In progress: REQ-001 test-writer (2027-01-02T17:15:57Z)
+- RED: REQ-001 (2027-01-02T17:15:58Z): market-trend.test.ts cannot import market-trend.js
+- GREEN: REQ-001 (2027-01-02T17:16:31Z)
+- Done: REQ-001 (code, primary, low, 2027-01-02T17:16:31Z): marketTrend chains the geometric mean of matched ratios per form factor. astro check passes
+
+Correction: the AC-1 test asked for 99.611 to 3 places. 94.86833 x 1.05 gives 99.61175, so the test now asks for 99.612 (2027-01-02T17:16:31Z)

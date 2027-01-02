@@ -24,7 +24,7 @@ As a buyer, I see whether like-for-like prices are rising or falling.
 - [ ] AC-1: Chained index
   - Given 3 snapshots where 2 matched laptops fall 10% and 0%, then 1 rises 5%
   - When the trend computes
-  - Then the laptop index reads 100, 94.87, and 99.61, with 1 drop and 1 rise counted
+  - Then the laptop index reads 100, 94.87, and 99.61 to 2 places, with 1 drop and 1 rise counted
 - [ ] AC-2: Gaps and medians
   - Given a form factor absent from the first snapshot, and a step with no match
   - When the trend computes
