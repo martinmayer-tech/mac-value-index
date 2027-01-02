@@ -122,6 +122,9 @@ formatting numbers.
   (`version: 1`) with each price drop, largest first, and each new top 10
   pick per profile (ADR-0020). Each page head links the feed, and the
   footer links both files.
+- A listing page lists **Offers for this configuration** when 2 or more ranked
+  offers share model, chip, RAM, and SSD (ADR-0027). Rows sort by price, then
+  seller, then id, and link to each other offer's page.
 - `/market/` charts the market trend (ADR-0026). A like-for-like index per
   form factor follows the same listings across snapshots. A table gives each
   figure, and the page holds no script.

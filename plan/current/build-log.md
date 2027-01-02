@@ -82,3 +82,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 Note: AC-2 passed before the change, since it asserts an absent table. AC-1 gave the RED (2027-01-02T17:41:59Z)
 
 Tests run: 65 e2e tests passed (2027-01-02T17:41:59Z)
+
+- In progress: U3 living docs (2027-01-02T17:42:03Z)
+- RED: U3 (2027-01-02T17:42:03Z): the README and frontend spec name no offer comparison (0 mentions)
+- GREEN: U3 (2027-01-02T17:42:03Z): the README and frontend spec name the offer comparison (2 mentions)
+- Done: U3 (docs, primary, low, 2027-01-02T17:42:03Z): frontend spec, README, and component.yml 0.16.0. ADR-0027 already records the decision
