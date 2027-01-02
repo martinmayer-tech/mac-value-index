@@ -21,9 +21,9 @@ As a buyer, I see a listing's price over time as a chart.
 
 ## Acceptance Criteria
 - [ ] AC-1: Gaps and titles
-  - Given prices £1,000, not listed, £900, £950
+  - Given prices £1,000, £980, not listed, £900, £950
   - When the chart renders
-  - Then it draws 2 line paths and 3 markers, each titled with its date and price
+  - Then it draws 2 line paths and 4 markers, each titled with its date and price
 - [ ] AC-2: One point
   - Given one price
   - When the chart renders

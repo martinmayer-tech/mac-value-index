@@ -68,3 +68,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- In progress: REQ-001 test-writer (2027-01-02T14:09:30Z)
+- RED: REQ-001 (2027-01-02T14:09:31Z): price-chart.test.ts cannot import price-chart.js
+- GREEN: REQ-001 (2027-01-02T14:10:13Z)
+- Done: REQ-001 (code, primary, low, 2027-01-02T14:10:13Z): renderPriceChart draws line runs, titled 8 px markers, and axis labels
+
+Correction: AC-1 expected 2 lines from [£1,000, gap, £900, £950], but a lone point has no line. The data now holds 2 runs of 2 points (2027-01-02T14:10:13Z)
