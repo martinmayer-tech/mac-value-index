@@ -14,7 +14,7 @@
 
 ## Stops
 
-- Stops: none.
+- Rework 1: PR 28 failed the CI Lighthouse performance budget at 0.78. The find island props had grown to 543 KB with a fourth profile. Packing the figures cut `/find/` to 61,848 B gzip (ADR-0024).
 
 ## Inherited failures
 
