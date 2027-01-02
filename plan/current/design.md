@@ -66,3 +66,5 @@ None
 | REQ-001 - price-chart | ravintio-implement | Pure library with unit tests |
 | REQ-002 - listing-page | ravintio-implement | Astro page with e2e |
 | REQ-003 - page-links | ravintio-implement | Links with e2e |
+
+Agent confirmed against plan/north-star.md: yes // Date and Time confirmed: 02 Jan 2027 @ 02:08 PM UTC
