@@ -110,3 +110,13 @@ export function changeLabel(summary: {
     }
   }
 }
+
+/**
+ * A model class as readers see it: "Up to 32B", or the smallest class
+ * ("below 7B") with a capital and no "Up to".
+ */
+export function llmClassText(modelClass: string, smallest: string): string {
+  return modelClass === smallest
+    ? `${modelClass.charAt(0).toUpperCase()}${modelClass.slice(1)}`
+    : `Up to ${modelClass}`;
+}

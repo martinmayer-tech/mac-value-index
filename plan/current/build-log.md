@@ -110,3 +110,7 @@ Decision: ADR-0018 records the 4-listing limit, the cmp key, and the Best marks 
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Correction: the real-data panel marked Best in every cell of a fully tied row, read "Up to below 7B", and gave no way to tell 3 Mac mini columns apart. A full tie now marks nothing, llmClassText names the smallest class plainly in the panel and the details row, and each column shows its hardware, memory, and storage (2027-01-02T13:43:35Z)
+
+Tests run: 68 unit tests and 49 e2e tests passed (2027-01-02T13:43:35Z)

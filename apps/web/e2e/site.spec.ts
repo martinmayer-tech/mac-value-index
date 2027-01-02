@@ -492,7 +492,9 @@ test.describe('Find a Mac', () => {
     await expect(detail).toContainText(
       `${first.components.multiCore.weighted.toFixed(1)} of 30`,
     );
-    await expect(detail).toContainText(first.derived.modelClass);
+    await expect(detail).toContainText(first.derived.modelClass, {
+      ignoreCase: true,
+    });
     await expect(detail).toContainText(
       gbp(Math.round(first.derived.gbpPerGbRam * 100) / 100),
     );

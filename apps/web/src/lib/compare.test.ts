@@ -74,6 +74,22 @@ describe('req-002-compare-table: rows and best cells', () => {
     }
   });
 
+  it('marks nothing when every cell ties, and names the smallest LLM class plainly', () => {
+    const [first] = data.rows;
+    const id = first?.id ?? '';
+    const table = compareTable(data, figuresOf(), data.defaultProfileId, [
+      id,
+      id,
+    ]);
+    expect(table.rows.flatMap(row => row.cells).some(cell => cell.best)).toBe(
+      false,
+    );
+    const llm = table.rows.find(row => row.label === 'Local LLMs');
+    expect(llm?.cells.every(cell => !cell.text.startsWith('Up to below'))).toBe(
+      true,
+    );
+  });
+
   it('AC-2: marks nothing for one column', () => {
     const [first] = data.rows;
     const table = compareTable(data, figuresOf(), data.defaultProfileId, [

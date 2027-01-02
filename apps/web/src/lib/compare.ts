@@ -6,6 +6,7 @@ import {
   formatGbp,
   formatNumber,
   formatStorage,
+  llmClassText,
 } from './format.js';
 import {decodePriceHistory, priceSummary} from './price-history.js';
 import type {RankingData, RankingRow} from './ranking-data.js';
@@ -35,7 +36,10 @@ export function cleanCompare(
 
 export interface CompareCell {
   readonly text: string;
-  /** The best value in a numeric row. Ties mark every tied cell. */
+  /**
+   * The best value in a numeric row. Ties mark every tied cell, unless
+   * every cell ties.
+   */
   readonly best: boolean;
 }
 
@@ -74,6 +78,10 @@ function markBest(
     return values.map(() => false);
   }
   const best = better === 'lower' ? Math.min(...known) : Math.max(...known);
+  // When every cell ties, no cell stands out.
+  if (values.every(value => value === best)) {
+    return values.map(() => false);
+  }
   return values.map(value => value === best);
 }
 
@@ -174,7 +182,10 @@ export function compareTable(
       label: 'Local LLMs',
       text: row => {
         const base = row.figures[baseProfileId];
-        return base === undefined ? notRanked : `Up to ${base.modelClass}`;
+        if (base === undefined) {
+          return notRanked;
+        }
+        return llmClassText(base.modelClass, data.modelClasses[0] ?? '');
       },
     },
     {

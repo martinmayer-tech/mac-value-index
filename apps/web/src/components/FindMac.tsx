@@ -18,6 +18,7 @@ import {
   formatGbp,
   formatNumber,
   formatStorage,
+  llmClassText,
   osLabel,
 } from '../lib/format.js';
 import {decodePriceHistory} from '../lib/price-history.js';
@@ -124,6 +125,10 @@ function ComparePanel({
                   <a href={column.sourceUrl} rel="noopener">
                     {column.model}
                   </a>
+                  <span class="cell-note">
+                    {column.chipLabel}, {column.ramGb}GB,{' '}
+                    {formatStorage(column.ssdGb)}
+                  </span>
                   <button
                     type="button"
                     class="button compare-remove"
@@ -259,8 +264,8 @@ function Detail({
             <>
               <dt>Local LLMs</dt>
               <dd>
-                Up to {base.modelClass} ({formatNumber(base.memoryHeadroomGb)}{' '}
-                GB headroom)
+                {llmClassText(base.modelClass, data.modelClasses[0] ?? '')} (
+                {formatNumber(base.memoryHeadroomGb)} GB headroom)
               </dd>
               <dt>Usable storage</dt>
               <dd>{formatNumber(base.usableStorageGb)} GB</dd>
