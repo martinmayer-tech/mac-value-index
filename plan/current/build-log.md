@@ -68,3 +68,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- In progress: REQ-001 test-writer (2027-01-02T15:53:58Z)
+- RED: REQ-001 (2027-01-02T15:54:00Z): saving.test.ts cannot import saving.js
+- GREEN: REQ-001 (2027-01-02T15:54:33Z)
+- Done: REQ-001 (code, primary, low, 2027-01-02T15:54:33Z): newPriceIndex and savingFor, with RankingRow.rrpGbp for refurbished rows. astro check passes

@@ -58,6 +58,8 @@ export interface RankingRow {
   readonly sourceUrl: string;
   readonly retrievedDate: string;
   readonly warrantyMonths: number | null;
+  /** The seller's stated original price. Null for a new listing (ADR-0023). */
+  readonly rrpGbp: number | null;
   readonly stable: boolean;
   readonly agent: boolean;
   /** Figures per profile id; absent when excluded under that profile. */
@@ -179,6 +181,7 @@ export function buildRankingData(
       sourceUrl: listing.sourceUrl,
       retrievedDate: listing.retrievedDate,
       warrantyMonths: listing.warrantyMonths,
+      rrpGbp: listing.condition === 'new' ? null : listing.rrpGbp,
       stable: listing.isStable,
       agent: listing.collectedBy === 'agent',
       figures: perProfile,
