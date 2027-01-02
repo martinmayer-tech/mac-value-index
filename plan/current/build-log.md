@@ -96,11 +96,27 @@ Tests run: ci:local passed, with 366 unit tests and 65 e2e tests (2027-01-02T17:
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T17:46:06Z` |
+| End | `2027-01-02T17:46:31Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `25` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P3 (2027-01-02T17:46:31Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T17:46:31Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
