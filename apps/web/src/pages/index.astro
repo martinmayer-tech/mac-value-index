@@ -15,11 +15,13 @@ import {
   isStale,
 } from '../lib/format.js';
 import {withBase} from '../lib/paths.js';
+import {priceSummary} from '../lib/price-history.js';
 import {
   defaultProfileResult,
   getLatestSnapshot,
   listingLookup,
   listingName,
+  priceSeriesUpTo,
 } from '../lib/snapshots.js';
 
 const snapshot = await getLatestSnapshot();
@@ -33,6 +35,25 @@ const winner = listings.get(
 );
 const winnerEntry = rankOf.get(winner?.id ?? '');
 const top10 = result.ranking.slice(0, 10);
+const history = await priceSeriesUpTo(snapshot);
+const previousDate = history.dates.at(-2) ?? null;
+/** A top 10 entry's price note: a drop, the lowest price seen, or nothing. */
+function priceNote(listingId: string): string | null {
+  const summary = priceSummary(
+    history.dates,
+    history.series.get(listingId) ?? [],
+  );
+  const parts: string[] = [];
+  if (summary.status === 'down' && previousDate !== null) {
+    parts.push(
+      `Down ${formatGbp(-(summary.changeGbp ?? 0))} since ${previousDate}`,
+    );
+  }
+  if (summary.isLowest) {
+    parts.push('Lowest price seen');
+  }
+  return parts.length === 0 ? null : `${parts.join('. ')}.`;
+}
 const ageDays = daysBetween(date, isoDate(new Date()));
 const stale = isStale(date, isoDate(new Date()));
 const unverifiedChips = results.chips.filter(
@@ -139,6 +160,11 @@ const description = `Which Apple silicon Mac gives the most development capabili
                 </p>
                 <div class="top10-figures">
                   <span class="top10-price">{formatGbp(listing.priceGbp)}</span>
+                  {priceNote(listing.id) !== null && (
+                    <span class="top10-change" data-testid="top10-change">
+                      {priceNote(listing.id)}
+                    </span>
+                  )}
                   <span class="top10-value">
                     Value {formatNumber(entry.valueScore, 2)}
                   </span>

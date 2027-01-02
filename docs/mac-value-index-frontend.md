@@ -81,7 +81,8 @@ formatting numbers.
    date in its footer.
 3. **Top 10**: a card or row per entry with rank, model, chip, RAM, SSD,
    condition, price, value score and the backend's plain-English summary
-   line. Each links to its source listing.
+   line. Each links to its source listing. An entry notes a price drop
+   since the previous snapshot and the lowest price seen (ADR-0017).
 4. **Chart**: price against capability score. Pareto frontier
    highlighted, top 10 labelled, conditions distinguished by both shape
    and colour.
@@ -101,12 +102,16 @@ formatting numbers.
 - Custom weights score a PC row with a null bandwidth, so its GPU fills
   the share (ADR-0012).
 - Sort by any column. Default is rank for the selected profile.
+- With two or more snapshots, a Change column shows the change since the
+  previous snapshot, or "New" or "Back". **Price drops only** (`drop=1`)
+  keeps falling prices. Sorting by change puts the largest drop first
+  and rows with no change last (ADR-0017).
 - Rank shown is always the backend's rank for that profile, even when
   filtered, so filtering never implies a new ranking.
 - Indicators for: Pareto frontier, stable across all profiles, collected
-  by agent.
+  by agent, and lowest price seen.
 - Row expansion: score components, unit costs, model class, warranty,
-  source link and retrieved date.
+  source link, retrieved date, and the price in each snapshot.
 - Current profile, filters and sort are stored in the URL query string,
   so a view can be shared and survives a reload.
 - Without JavaScript, the page shows the full default-profile ranking as

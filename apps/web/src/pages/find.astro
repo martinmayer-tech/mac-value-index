@@ -4,11 +4,11 @@ import HiddenClasses from '../components/HiddenClasses.astro';
 import Base from '../layouts/Base.astro';
 import {withBase} from '../lib/paths.js';
 import {buildRankingData} from '../lib/ranking-data.js';
-import {getLatestSnapshot} from '../lib/snapshots.js';
+import {getLatestSnapshot, priceSeriesUpTo} from '../lib/snapshots.js';
 
 const snapshot = await getLatestSnapshot();
 const {results, date} = snapshot.data;
-const data = buildRankingData(results);
+const data = buildRankingData(results, await priceSeriesUpTo(snapshot));
 ---
 
 <Base

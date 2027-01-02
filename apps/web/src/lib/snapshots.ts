@@ -5,6 +5,8 @@ import {getCollection} from 'astro:content';
 import type {CollectionEntry} from 'astro:content';
 
 import type {SiteListing, SiteResults} from './load-results.js';
+import {priceSeries} from './price-history.js';
+import type {PriceSeries} from './price-history.js';
 
 export type SnapshotEntry = CollectionEntry<'snapshots'>;
 
@@ -21,6 +23,21 @@ export async function getLatestSnapshot(): Promise<SnapshotEntry> {
     throw new Error('results/index.json does not mark a latest snapshot.');
   }
   return latest;
+}
+
+/** Price history over every snapshot up to and including `entry`. */
+export async function priceSeriesUpTo(
+  entry: SnapshotEntry,
+): Promise<PriceSeries> {
+  const snapshots = await getSnapshots();
+  return priceSeries(
+    snapshots
+      .filter(candidate => candidate.data.date <= entry.data.date)
+      .map(candidate => ({
+        date: candidate.data.date,
+        listings: candidate.data.results.listings,
+      })),
+  );
 }
 
 /** The default profile's results. */

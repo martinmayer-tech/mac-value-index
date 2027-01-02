@@ -29,6 +29,8 @@ import {
   formatStorage,
   osLabel,
 } from './format.js';
+import {decodePriceHistory, priceSummary} from './price-history.js';
+import type {PriceSummary} from './price-history.js';
 import type {RankingData, RankingRow} from './ranking-data.js';
 
 export const SORT_KEYS = [
@@ -39,6 +41,7 @@ export const SORT_KEYS = [
   'ssd',
   'condition',
   'price',
+  'change',
   'multiCore',
   'capability',
   'value',
@@ -75,6 +78,8 @@ export interface ViewState {
   readonly minMultiCore: number | null;
   readonly minGpu: number | null;
   readonly minYear: number | null;
+  /** Keep only listings whose price fell since the previous snapshot. */
+  readonly priceDropsOnly: boolean;
   readonly sort: SortKey;
   readonly direction: SortDirection;
 }
@@ -113,6 +118,7 @@ export function defaultViewState(data: RankingData): ViewState {
     minMultiCore: null,
     minGpu: null,
     minYear: null,
+    priceDropsOnly: false,
     sort: 'rank',
     direction: 'asc',
   };
@@ -216,6 +222,7 @@ export function decodeViewState(query: string, data: RankingData): ViewState {
     minMultiCore: positiveNumber(params.get('mc')),
     minGpu: positiveNumber(params.get('gpu')),
     minYear: positiveNumber(params.get('year')),
+    priceDropsOnly: hasPriceHistory(data) && params.get('drop') === '1',
     sort: sortKey,
     direction:
       direction === 'asc' || direction === 'desc'
@@ -262,6 +269,9 @@ export function encodeViewState(state: ViewState, data: RankingData): string {
     if (value !== null) {
       params.set(key, String(value));
     }
+  }
+  if (state.priceDropsOnly) {
+    params.set('drop', '1');
   }
   if (state.sort !== 'rank' || state.direction !== 'asc') {
     params.set('sort', state.sort);
@@ -410,15 +420,30 @@ export function filterRows(
       (state.minMultiCore === null ||
         (row.multiCore ?? 0) >= state.minMultiCore) &&
       (state.minGpu === null || (row.gpuScore ?? 0) >= state.minGpu) &&
-      (state.minYear === null || (row.year ?? 0) >= state.minYear),
+      (state.minYear === null || (row.year ?? 0) >= state.minYear) &&
+      (!state.priceDropsOnly || rowPriceSummary(data, row).status === 'down'),
   );
 }
 
+/** Whether the site holds an earlier snapshot to compare prices with. */
+export function hasPriceHistory(data: RankingData): boolean {
+  return data.historyDates.length > 1;
+}
+
+/** One row's price change and lowest price seen (ADR-0017). */
+export function rowPriceSummary(
+  data: RankingData,
+  row: RankingRow,
+): PriceSummary {
+  return priceSummary(data.historyDates, decodePriceHistory(row.priceHistory));
+}
+
 function sortValue(
+  data: RankingData,
   row: RankingRow,
   key: SortKey,
   figures: RankedFigures | undefined,
-): number | string {
+): number | string | null {
   switch (key) {
     case 'rank':
       return figures?.rank ?? Number.MAX_SAFE_INTEGER;
@@ -434,6 +459,8 @@ function sortValue(
       return CONDITIONS.indexOf(row.condition);
     case 'price':
       return row.priceGbp;
+    case 'change':
+      return rowPriceSummary(data, row).changeGbp;
     case 'multiCore':
       return row.multiCore ?? 0;
     case 'capability':
@@ -443,8 +470,12 @@ function sortValue(
   }
 }
 
-/** Orders rows by a column; ties fall back to the rank. */
+/**
+ * Orders rows by a column. Rows with no value, such as a new listing's
+ * price change, go last in either direction. Ties fall back to the rank.
+ */
 export function sortRows(
+  data: RankingData,
   rows: readonly RankingRow[],
   figures: ReadonlyMap<string, RankedFigures>,
   state: Pick<ViewState, 'sort' | 'direction'>,
@@ -453,8 +484,12 @@ export function sortRows(
   const rankOf = (row: RankingRow): number =>
     figures.get(row.id)?.rank ?? Number.MAX_SAFE_INTEGER;
   return [...rows].sort((a, b) => {
-    const left = sortValue(a, state.sort, figures.get(a.id));
-    const right = sortValue(b, state.sort, figures.get(b.id));
+    const left = sortValue(data, a, state.sort, figures.get(a.id));
+    const right = sortValue(data, b, state.sort, figures.get(b.id));
+    if (left === null || right === null) {
+      const missing = Number(left === null) - Number(right === null);
+      return missing !== 0 ? missing : rankOf(a) - rankOf(b);
+    }
     const order =
       typeof left === 'string' && typeof right === 'string'
         ? left.localeCompare(right, 'en-GB', {numeric: true})
@@ -477,10 +512,13 @@ export interface View {
 export function buildView(data: RankingData, state: ViewState): View {
   const figures = rankedFigures(data, state.weighting, state.custom);
   const matching = filterRows(data, figures, state);
-  const byRank = sortRows(matching, figures, {sort: 'rank', direction: 'asc'});
+  const byRank = sortRows(data, matching, figures, {
+    sort: 'rank',
+    direction: 'asc',
+  });
   return {
     figures,
-    rows: sortRows(matching, figures, state),
+    rows: sortRows(data, matching, figures, state),
     best: byRank[0] ?? null,
     total: figures.size,
   };

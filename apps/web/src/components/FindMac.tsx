@@ -10,6 +10,7 @@ import type {JSX} from 'preact';
 import {useEffect, useMemo, useState} from 'preact/hooks';
 
 import {
+  changeLabel,
   conditionLabel,
   deviceClassLabel,
   formatGbp,
@@ -17,6 +18,7 @@ import {
   formatStorage,
   osLabel,
 } from '../lib/format.js';
+import {decodePriceHistory} from '../lib/price-history.js';
 import {METRIC_LABELS} from '../lib/ranking-data.js';
 import type {RankingData, RankingRow} from '../lib/ranking-data.js';
 import {
@@ -26,8 +28,10 @@ import {
   defaultViewState,
   encodeViewState,
   filterOptions,
+  hasPriceHistory,
   initialDirection,
   MAX_IMPORTANCE,
+  rowPriceSummary,
   SORT_KEYS,
   weightsInUse,
 } from '../lib/view-state.js';
@@ -51,12 +55,18 @@ const COLUMNS: readonly Column[] = [
   {key: 'ssd', label: 'SSD', numeric: true},
   {key: 'condition', label: 'Condition', numeric: false},
   {key: 'price', label: 'Price', numeric: true},
+  {key: 'change', label: 'Change', numeric: true},
   {key: 'multiCore', label: 'Multi-core', numeric: true},
   {key: 'capability', label: 'Capability', numeric: true},
   {key: 'value', label: 'Value score', numeric: true},
 ];
 
-const COLUMN_COUNT = COLUMNS.length + 2;
+/** The columns for this data: Change needs an earlier snapshot. */
+function columnsFor(data: RankingData): readonly Column[] {
+  return hasPriceHistory(data)
+    ? COLUMNS
+    : COLUMNS.filter(column => column.key !== 'change');
+}
 
 /** Rows shown at first once the page is interactive. */
 const PAGE_SIZE = 50;
@@ -82,13 +92,16 @@ function Detail({
   weights,
   base,
   gpuLabel,
+  data,
 }: {
   readonly row: RankingRow;
   readonly figures: RankedFigures;
   readonly weights: readonly number[];
   readonly base: RankingRow['figures'][string] | undefined;
   readonly gpuLabel: string;
+  readonly data: RankingData;
 }): JSX.Element {
+  const summary = rowPriceSummary(data, row);
   const money = (value: number): string =>
     formatGbp(Math.round(value * 100) / 100);
   return (
@@ -140,6 +153,29 @@ function Detail({
           )}
         </dl>
       </div>
+      {hasPriceHistory(data) && (
+        <div data-testid="price-history">
+          <h4>Price history</h4>
+          <dl class="facts">
+            {data.historyDates.map((date, index) => {
+              const price = decodePriceHistory(row.priceHistory)[index] ?? null;
+              return (
+                <>
+                  <dt>
+                    <time datetime={date}>{date}</time>
+                  </dt>
+                  <dd>{price === null ? 'Not listed' : formatGbp(price)}</dd>
+                </>
+              );
+            })}
+            <dt>Lowest seen</dt>
+            <dd>
+              {formatGbp(summary.lowestPriceGbp)} on{' '}
+              <time datetime={summary.lowestDate}>{summary.lowestDate}</time>
+            </dd>
+          </dl>
+        </div>
+      )}
       <div>
         <h4>Capacity and source</h4>
         <dl class="facts">
@@ -227,6 +263,8 @@ export function FindMac({data}: Props): JSX.Element {
   const [showAll, setShowAll] = useState(false);
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
   const options = useMemo(() => filterOptions(data), [data]);
+  const columns = useMemo(() => columnsFor(data), [data]);
+  const columnCount = columns.length + 2;
   const view = useMemo(() => buildView(data, state), [data, state]);
   const weights = weightsInUse(data, state);
   const customWeights = weightsInUse(data, {
@@ -299,7 +337,8 @@ export function FindMac({data}: Props): JSX.Element {
       state.minYear,
     ].filter(value => value !== null).length +
     (state.conditions.length > 0 ? 1 : 0) +
-    (state.sellers.length > 0 ? 1 : 0);
+    (state.sellers.length > 0 ? 1 : 0) +
+    (state.priceDropsOnly ? 1 : 0);
   const advancedActive = advancedCount > 0;
 
   // Without JavaScript every row is shown; once interactive, the first page.
@@ -588,6 +627,21 @@ export function FindMac({data}: Props): JSX.Element {
                 ))}
               </select>
             </div>
+            {hasPriceHistory(data) && (
+              <div class="field">
+                <label class="check">
+                  <input
+                    type="checkbox"
+                    id="find-drops"
+                    checked={state.priceDropsOnly}
+                    onChange={event => {
+                      update({priceDropsOnly: event.currentTarget.checked});
+                    }}
+                  />
+                  Price drops only
+                </label>
+              </div>
+            )}
             <fieldset class="field">
               <legend>Condition</legend>
               <div class="checks">
@@ -682,7 +736,7 @@ export function FindMac({data}: Props): JSX.Element {
               }
             }}
           >
-            {COLUMNS.map(column => (
+            {columns.map(column => (
               <option key={column.key} value={column.key}>
                 {column.label}
               </option>
@@ -716,7 +770,7 @@ export function FindMac({data}: Props): JSX.Element {
         </caption>
         <thead>
           <tr>
-            {COLUMNS.map(column => (
+            {columns.map(column => (
               <th
                 key={column.key}
                 scope="col"
@@ -757,7 +811,7 @@ export function FindMac({data}: Props): JSX.Element {
         <tbody>
           {shown.length === 0 ? (
             <tr>
-              <td colSpan={COLUMN_COUNT}>No listing matches.</td>
+              <td colSpan={columnCount}>No listing matches.</td>
             </tr>
           ) : null}
           {shown.map(row => {
@@ -769,6 +823,7 @@ export function FindMac({data}: Props): JSX.Element {
             const pareto =
               !isCustom && row.figures[state.weighting]?.pareto === true;
             const open = expanded.has(row.id);
+            const summary = rowPriceSummary(data, row);
             const detailId = `detail-${row.id}`;
             return (
               <>
@@ -795,6 +850,14 @@ export function FindMac({data}: Props): JSX.Element {
                   <td class="num" data-label="Price">
                     {formatGbp(row.priceGbp)}
                   </td>
+                  {hasPriceHistory(data) && (
+                    <td
+                      class={`num change change-${summary.status}`}
+                      data-label="Change"
+                    >
+                      {changeLabel(summary)}
+                    </td>
+                  )}
                   <td class="num" data-label="Multi-core">
                     {row.multiCore === null ? '' : formatNumber(row.multiCore)}
                   </td>
@@ -805,6 +868,9 @@ export function FindMac({data}: Props): JSX.Element {
                     {formatNumber(figures.valueScore, 2)}
                   </td>
                   <td data-label="Notes">
+                    {summary.isLowest ? (
+                      <span class="flag flag-lowest">Lowest seen</span>
+                    ) : null}{' '}
                     {pareto ? <span class="flag">Pareto</span> : null}{' '}
                     {row.stable ? <span class="flag">Stable</span> : null}{' '}
                     {row.agent ? (
@@ -832,13 +898,14 @@ export function FindMac({data}: Props): JSX.Element {
                 </tr>
                 {open ? (
                   <tr key={detailId} class="detail" id={detailId}>
-                    <td colSpan={COLUMN_COUNT}>
+                    <td colSpan={columnCount}>
                       <Detail
                         row={row}
                         figures={figures}
                         weights={weights}
                         base={base}
                         gpuLabel={data.gpuLabel}
+                        data={data}
                       />
                     </td>
                   </tr>
