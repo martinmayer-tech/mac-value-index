@@ -56,6 +56,19 @@ export function priceSeries(
   return {dates: ordered.map(snapshot => snapshot.date), series};
 }
 
+/**
+ * Writes a series as comma-separated prices, empty where not listed. The
+ * island receives this string: Astro tags every array item, so an array
+ * costs about three times as many bytes.
+ */
+export function encodePriceHistory(prices: readonly (number | null)[]): string {
+  return prices.map(price => (price === null ? '' : String(price))).join(',');
+}
+
+export function decodePriceHistory(text: string): readonly (number | null)[] {
+  return text.split(',').map(part => (part === '' ? null : Number(part)));
+}
+
 /** Summarises one listing's series. It must be listed in the latest snapshot. */
 export function priceSummary(
   dates: readonly string[],

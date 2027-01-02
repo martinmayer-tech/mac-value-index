@@ -29,7 +29,7 @@ The site loads every snapshot at build time but shows only the latest prices.
 
 | ID | Category | Requirement | Target | Measurement |
 |----|----------|------------|--------|-------------|
-| NFR-001 | Performance | Find page growth | Under 20 KB | Build output |
+| NFR-001 | Performance | Find page growth, gzip | Under 20 KB | Build output |
 | NFR-002 | Accessibility | Change in text, not colour alone | axe passes | e2e |
 
 ## API Summary

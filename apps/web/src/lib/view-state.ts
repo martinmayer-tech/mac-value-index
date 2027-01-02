@@ -29,7 +29,7 @@ import {
   formatStorage,
   osLabel,
 } from './format.js';
-import {priceSummary} from './price-history.js';
+import {decodePriceHistory, priceSummary} from './price-history.js';
 import type {PriceSummary} from './price-history.js';
 import type {RankingData, RankingRow} from './ranking-data.js';
 
@@ -435,7 +435,7 @@ export function rowPriceSummary(
   data: RankingData,
   row: RankingRow,
 ): PriceSummary {
-  return priceSummary(data.historyDates, row.priceHistory);
+  return priceSummary(data.historyDates, decodePriceHistory(row.priceHistory));
 }
 
 function sortValue(

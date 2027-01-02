@@ -1,6 +1,11 @@
 import {describe, expect, it} from 'vitest';
 
-import {priceSeries, priceSummary} from './price-history.js';
+import {
+  decodePriceHistory,
+  encodePriceHistory,
+  priceSeries,
+  priceSummary,
+} from './price-history.js';
 import type {HistorySnapshot} from './price-history.js';
 
 function snapshot(
@@ -91,5 +96,14 @@ describe('req-001-price-summary: summary', () => {
     expect(() => priceSummary(dates, [900, 900, null])).toThrow(
       'not listed in the latest snapshot',
     );
+  });
+});
+
+describe('price history encoding', () => {
+  it('round-trips prices and gaps', () => {
+    const prices = [1000, null, 900];
+    expect(encodePriceHistory(prices)).toBe('1000,,900');
+    expect(decodePriceHistory('1000,,900')).toEqual(prices);
+    expect(decodePriceHistory(encodePriceHistory([800]))).toEqual([800]);
   });
 });

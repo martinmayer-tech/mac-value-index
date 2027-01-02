@@ -55,7 +55,7 @@ No change.
 
 | NFR | Target | Measurement |
 |-----|--------|-------------|
-| Page weight | The find page grows by under 20 KB | Build output size |
+| Page weight | The find page grows by under 20 KB with gzip | Build output size |
 | Accessibility | axe passes, and a change never relies on colour alone | e2e axe |
 
 ## Scenario Paths

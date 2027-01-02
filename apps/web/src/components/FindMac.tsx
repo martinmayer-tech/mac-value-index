@@ -18,6 +18,7 @@ import {
   formatStorage,
   osLabel,
 } from '../lib/format.js';
+import {decodePriceHistory} from '../lib/price-history.js';
 import {METRIC_LABELS} from '../lib/ranking-data.js';
 import type {RankingData, RankingRow} from '../lib/ranking-data.js';
 import {
@@ -157,7 +158,7 @@ function Detail({
           <h4>Price history</h4>
           <dl class="facts">
             {data.historyDates.map((date, index) => {
-              const price = row.priceHistory[index] ?? null;
+              const price = decodePriceHistory(row.priceHistory)[index] ?? null;
               return (
                 <>
                   <dt>
@@ -850,10 +851,11 @@ export function FindMac({data}: Props): JSX.Element {
                     {formatGbp(row.priceGbp)}
                   </td>
                   {hasPriceHistory(data) && (
-                    <td class="num" data-label="Change">
-                      <span class={`change change-${summary.status}`}>
-                        {changeLabel(summary)}
-                      </span>
+                    <td
+                      class={`num change change-${summary.status}`}
+                      data-label="Change"
+                    >
+                      {changeLabel(summary)}
                     </td>
                   )}
                   <td class="num" data-label="Multi-core">

@@ -119,3 +119,9 @@ Decision: ADR-0017 records deriving price history in the site build (2027-01-02T
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Correction: the find page grew by 41.3 KB, over NFR-001. Astro tags each array item in island props, so the history is now a comma-separated string, and the Change cell lost its span. Growth is 32.9 KB, or 2.4 KB with gzip (2027-01-02T08:16:13Z)
+
+Deviation: NFR-001 now measures gzip size, as GitHub Pages serves it. The frontend spec budget (Lighthouse 90 or above) still passes (2027-01-02T08:16:13Z)
+
+Correction: restoring the baseline source for a size check discarded the uncommitted encoding change. The agent reapplied it, and the sizes match the first measurement (2027-01-02T08:16:13Z)

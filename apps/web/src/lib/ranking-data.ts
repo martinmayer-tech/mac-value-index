@@ -14,6 +14,7 @@ import {GPU_BENCHMARK_LABELS} from '@mvi/contracts';
 import {METRIC_KEYS} from '@mvi/contracts/constants';
 
 import type {SiteResults} from './load-results.js';
+import {encodePriceHistory} from './price-history.js';
 import type {PriceSeries} from './price-history.js';
 
 /** One listing's pre-calculated figures under one profile. */
@@ -61,8 +62,11 @@ export interface RankingRow {
   readonly agent: boolean;
   /** Figures per profile id; absent when excluded under that profile. */
   readonly figures: Readonly<Record<string, ProfileFigures>>;
-  /** Price in each snapshot of `RankingData.historyDates`, or null. */
-  readonly priceHistory: readonly (number | null)[];
+  /**
+   * Price in each snapshot of `RankingData.historyDates`, written by
+   * `encodePriceHistory`: comma-separated, empty where not listed.
+   */
+  readonly priceHistory: string;
 }
 
 export interface ProfileOption {
@@ -178,7 +182,9 @@ export function buildRankingData(
       stable: listing.isStable,
       agent: listing.collectedBy === 'agent',
       figures: perProfile,
-      priceHistory: history?.series.get(listing.id) ?? [listing.priceGbp],
+      priceHistory: encodePriceHistory(
+        history?.series.get(listing.id) ?? [listing.priceGbp],
+      ),
     });
   }
   const defaultProfile = results.profiles.find(
