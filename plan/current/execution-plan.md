@@ -81,7 +81,7 @@ flowchart LR
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 | none | `apps/web/src/lib/price-history*` | 1 | none | none |
+| U1 | none | `apps/web/src/lib/price-history*` | 1 | Every later unit needs its types | none |
 | U2 | U1 | `apps/web/src/lib/`, `apps/web/src/components/` | 2 | Needs U1 types | `FindMac.tsx` |
 | U3 | U2 | `apps/web/src/components/FindMac.tsx` | 3 | Same file as U2 | `FindMac.tsx` |
 | U4 | U3 | `apps/web/src/pages/index.astro`, `FindMac.tsx` | 4 | Same file as U3 | `FindMac.tsx` |

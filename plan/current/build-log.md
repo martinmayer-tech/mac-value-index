@@ -68,3 +68,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Correction: the plan commit landed with two consistency findings on the concurrency table. The agent fixed both (2027-01-02T08:02:20Z)
