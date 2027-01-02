@@ -68,3 +68,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Deviation: the workflow test lives in apps/backend/src/cli/, so apps/backend/ joins the design paths (2027-01-02T07:12:40Z)

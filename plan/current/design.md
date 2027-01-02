@@ -38,6 +38,7 @@
 
 ## Component Paths
 - .github/workflows/
+- apps/backend/
 - apps/web/
 - data/
 - results/
