@@ -10,6 +10,7 @@ import {
   savingLabel,
   savingReference,
 } from '../../lib/format.js';
+import {offerIndex, offersFor} from '../../lib/offers.js';
 import {withBase} from '../../lib/paths.js';
 import {renderPriceChart} from '../../lib/price-chart.js';
 import {decodePriceHistory} from '../../lib/price-history.js';
@@ -26,15 +27,26 @@ export async function getStaticPaths() {
     snapshot.data.results,
     await priceSeriesUpTo(snapshot),
   );
-  return data.rows.map(row => ({params: {id: row.id}, props: {row, data}}));
+  const offers = offerIndex(data.rows);
+  return data.rows.map(row => ({
+    params: {id: row.id},
+    props: {row, data, offers: offersFor(row, offers)},
+  }));
 }
 
 interface Props {
   row: RankingRow;
   data: RankingData;
+  /** Every ranked offer for this configuration, or [] (ADR-0027). */
+  offers: readonly RankingRow[];
 }
 
-const {row, data} = Astro.props;
+const {row, data, offers} = Astro.props;
+const difference = (price: number): string => {
+  const gap = price - row.priceGbp;
+  if (gap === 0) return 'Same price';
+  return `${formatGbp(Math.abs(gap))} ${gap > 0 ? 'more' : 'less'}`;
+};
 const date = data.snapshotDate;
 const prices = decodePriceHistory(row.priceHistory);
 const summary = rowPriceSummary(data, row);
@@ -98,6 +110,61 @@ const changeText =
       <a href={withBase(`find/?cmp=${row.id}`)}>Compare on Find a Mac</a>
     </p>
   </section>
+
+  {offers.length > 0 && (
+    <section aria-labelledby="offers-heading">
+      <h2 id="offers-heading">Offers for this configuration</h2>
+      <div class="table-scroll">
+        <table data-testid="listing-offers">
+          <caption>
+            {`Every ranked offer for the ${row.model} with ${hardware} on ${date}, cheapest first.`}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" class="num">
+                Price
+              </th>
+              <th scope="col">Against this offer</th>
+              <th scope="col">Seller</th>
+              <th scope="col">Condition</th>
+              <th scope="col">Warranty</th>
+              <th scope="col">Offer</th>
+            </tr>
+          </thead>
+          <tbody>
+            {offers.map(offer => (
+              <tr>
+                <td class="num">{formatGbp(offer.priceGbp)}</td>
+                <td>{offer.id === row.id ? '' : difference(offer.priceGbp)}</td>
+                <td>{offer.seller}</td>
+                <td>
+                  {conditionLabel(offer.condition)}
+                  {offer.grade !== null && ` (${offer.grade})`}
+                </td>
+                <td>
+                  {offer.warrantyMonths === null
+                    ? 'Not stated'
+                    : `${offer.warrantyMonths} months`}
+                </td>
+                <td>
+                  {offer.id === row.id ? (
+                    'This offer'
+                  ) : (
+                    <a href={withBase(`listing/${offer.id}/`)}>
+                      {`Listing page`}
+                      <span class="visually-hidden">
+                        {`, ${offer.seller}, ${formatGbp(offer.priceGbp)}`}
+                      </span>
+                    </a>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
 
   <section aria-labelledby="history-heading">
     <h2 id="history-heading">Price history</h2>

@@ -73,3 +73,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-001 (2027-01-02T17:38:58Z): offers.test.ts cannot import offers.js
 - GREEN: REQ-001 (2027-01-02T17:39:43Z)
 - Done: REQ-001 (code, primary, low, 2027-01-02T17:39:43Z): offerIndex and offersFor. saving.ts now imports configurationKey from offers.ts. astro check passes
+
+- In progress: REQ-002 test-writer (2027-01-02T17:40:24Z)
+- RED: REQ-002 (2027-01-02T17:40:38Z): the 2 offer comparison e2e tests fail with no offers table
+- GREEN: REQ-002 (2027-01-02T17:41:59Z)
+- Done: REQ-002 (code, primary, low, 2027-01-02T17:41:59Z): the listing page lists every ranked offer for its configuration, cheapest first. 75 real listing pages show the table
+
+Note: AC-2 passed before the change, since it asserts an absent table. AC-1 gave the RED (2027-01-02T17:41:59Z)
+
+Tests run: 65 e2e tests passed (2027-01-02T17:41:59Z)
