@@ -45,6 +45,8 @@
 - docs/
 - README.md
 - product.yml
+- pnpm-workspace.yaml
+- pnpm-lock.yaml
 
 ## Scope
 - In: workflow message, data age, two snapshots.

@@ -84,3 +84,5 @@ Tests run: REQ-001: research-workflow.test.ts 2 passed (2027-01-02T07:13:08Z)
 - Done: REQ-002 (code, primary, low, 2027-01-02T07:14:26Z): the footer states the collection date on every page with a snapshot. `isStale` warns after 8 days
 
 Tests run: REQ-002: apps/web 52 passed (2027-01-02T07:14:26Z)
+
+Deviation: a new high advisory in ws (through @lhci/cli) failed pre-push. A ws override to 8.23.2 joins the run, so pnpm-workspace.yaml and pnpm-lock.yaml join the design paths (2027-01-02T07:25:01Z)
