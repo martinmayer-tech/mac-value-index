@@ -59,9 +59,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T08:01:17Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T08:09:09Z` |
+| Wall clock | `7` |
+| Wall clock (s) | `472` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -103,3 +103,19 @@ Decision: ADR-0017 records deriving price history in the site build (2027-01-02T
 - RED: U5 (2027-01-02T08:09:08Z): the frontend spec and README describe no price history
 - GREEN: U5 (2027-01-02T08:09:08Z)
 - Done: U5 (docs, primary, low, 2027-01-02T08:09:08Z): ADR-0017, the decisions index, the frontend spec, the README, and apps/web/component.yml 0.8.0
+- Complete: P2 (2027-01-02T08:09:09Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T08:09:09Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
