@@ -25,12 +25,13 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 11 | 0000008-profiles-and-methodology | New profiles and methodology page | A homelab profile ships. The methodology page explains cross-platform comparison, and no copy claims the index covers Macs alone. | shipped | [#27](https://github.com/martinmayer-tech/mac-value-index/pull/27) |
 | 12 | 0000019-saving-vs-new | Saving against new | Each refurbished listing shows its saving against the same configuration new from Apple UK, where one exists. | shipped | [#28](https://github.com/martinmayer-tech/mac-value-index/pull/28) |
 | 13 | 0000020-watchlist | Watchlist | The find island keeps a watchlist in local storage, with a filter and the watched price drops. | shipped | [#29](https://github.com/martinmayer-tech/mac-value-index/pull/29) |
-| 14 | 0000021-market-trend | Market trend | A build-time chart shows the median price of ranked listings per form factor across snapshots. | active | - |
-| 15 | 0000003-pc-laptop-first-source | PC laptops from a first source | One vetted UK source feeds Windows and Linux laptops end to end into scored results. | planned | - |
-| 16 | 0000018-discrete-gpu-llm-profile | Discrete-GPU LLM profile | PC GPUs carry vendor VRAM figures, and a local-LLM profile counts VRAM as model headroom. | planned | - |
-| 17 | 0000005-pc-laptop-second-source | Second PC laptop source | A second vetted UK source covers laptops, so the class meets the two-source bar. | planned | - |
-| 18 | 0000006-desktop-mini-pc-class | Desktop and mini PCs | Two vetted UK sources feed desktop and mini PC listings into the index. | planned | - |
-| 19 | 0000007-server-class | Servers with server metrics | Server listings carry cores, threads, ECC, memory channels, and maximum RAM, from two vetted UK sources. | planned | - |
+| 14 | 0000021-market-trend | Market trend | A build-time chart shows a like-for-like price index per form factor across snapshots (ADR-0026). | shipped | [#30](https://github.com/martinmayer-tech/mac-value-index/pull/30) |
+| 15 | 0000022-offer-comparison | Offer comparison | Each listing page lists every ranked offer for the same configuration, cheapest first, with seller, condition, warranty, and price. | active | - |
+| 16 | 0000003-pc-laptop-first-source | PC laptops from a first source | One vetted UK source feeds Windows and Linux laptops end to end into scored results. | planned | - |
+| 17 | 0000018-discrete-gpu-llm-profile | Discrete-GPU LLM profile | PC GPUs carry vendor VRAM figures, and a local-LLM profile counts VRAM as model headroom. | planned | - |
+| 18 | 0000005-pc-laptop-second-source | Second PC laptop source | A second vetted UK source covers laptops, so the class meets the two-source bar. | planned | - |
+| 19 | 0000006-desktop-mini-pc-class | Desktop and mini PCs | Two vetted UK sources feed desktop and mini PC listings into the index. | planned | - |
+| 20 | 0000007-server-class | Servers with server metrics | Server listings carry cores, threads, ECC, memory channels, and maximum RAM, from two vetted UK sources. | planned | - |
 
 ## Change log
 
@@ -72,3 +73,6 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-02T16:37:03Z: 0000020-watchlist set to active (first planned row).
 - 2027-01-02T17:13:19Z: 0000020-watchlist set to shipped (PR 29 squashed into main).
 - 2027-01-02T17:14:20Z: 0000021-market-trend set to active (first planned row).
+- 2027-01-02T17:36:09Z: 0000021-market-trend set to shipped (PR 30 squashed into main).
+- 2027-01-02T17:37:36Z: row 14 text updated to the shipped like-for-like index (ADR-0026). 0000022-offer-comparison added before the PC source rows (ADR-0027).
+- 2027-01-02T17:37:43Z: 0000022-offer-comparison set to active (first planned row).

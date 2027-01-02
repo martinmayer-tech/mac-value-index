@@ -255,6 +255,41 @@ test.describe('Listing pages', () => {
   });
 });
 
+test.describe('Offer comparison', () => {
+  const TWIN = '2523bdf66f2f5832';
+  const NEW_TWIN = 'cf3e7e3dd5c105af';
+  const LONE = '9d880928fe9c85c8';
+
+  test('req-002-offer-table AC-1: twin offers, cheapest first', async ({
+    page,
+  }) => {
+    await page.goto(`listing/${TWIN}/`);
+    const rows = page.getByTestId('listing-offers').locator('tbody tr');
+    await expect(rows).toHaveCount(2);
+    await expect(rows.nth(0)).toContainText('£1,269');
+    await expect(rows.nth(0)).toContainText('This offer');
+    await expect(rows.nth(1)).toContainText('£1,499');
+    await expect(rows.nth(1)).toContainText('£230 more');
+    await expect(rows.nth(1).getByRole('link')).toHaveAttribute(
+      'href',
+      new RegExp(`listing/${NEW_TWIN}/$`),
+    );
+  });
+
+  test('req-002-offer-table AC-2: no table for a lone offer, and axe', async ({
+    page,
+  }) => {
+    await page.goto(`listing/${LONE}/`);
+    await expect(page.getByTestId('listing-price')).toBeVisible();
+    await expect(page.getByTestId('listing-offers')).toHaveCount(0);
+    await page.goto(`listing/${TWIN}/`);
+    const {violations} = await new AxeBuilder({page})
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(violations.map(violation => violation.id)).toEqual([]);
+  });
+});
+
 test.describe('Market trend', () => {
   function rankedForms(snapshot: typeof results): string[] {
     const ranked = new Set(
