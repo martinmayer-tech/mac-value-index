@@ -125,3 +125,5 @@ Correction: the find page grew by 41.3 KB, over NFR-001. Astro tags each array i
 Deviation: NFR-001 now measures gzip size, as GitHub Pages serves it. The frontend spec budget (Lighthouse 90 or above) still passes (2027-01-02T08:16:13Z)
 
 Correction: restoring the baseline source for a size check discarded the uncommitted encoding change. The agent reapplied it, and the sizes match the first measurement (2027-01-02T08:16:13Z)
+
+Correction: one ci:local Lighthouse run scored /find/ at 0.88. Five runs each gave a median of 0.93 on this branch (0.91 to 0.93) and 0.93 on main (0.90 to 0.95). Median blocking time rose by about 40 ms. The agent reran ci:local (2027-01-02T08:23:21Z)
