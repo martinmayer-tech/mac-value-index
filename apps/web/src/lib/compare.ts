@@ -7,9 +7,11 @@ import {
   formatNumber,
   formatStorage,
   llmClassText,
+  savingLabel,
 } from './format.js';
 import {decodePriceHistory, priceSummary} from './price-history.js';
 import type {RankingData, RankingRow} from './ranking-data.js';
+import {newPriceIndex, savingFor} from './saving.js';
 import type {RankedFigures} from './view-state.js';
 
 /** Most listings one comparison holds. */
@@ -118,6 +120,18 @@ export function compareTable(
         changeLabel(
           priceSummary(data.historyDates, decodePriceHistory(row.priceHistory)),
         ),
+    });
+  }
+  const newPrices = newPriceIndex(data.rows);
+  if (columns.some(row => savingFor(row, newPrices) !== null)) {
+    attributes.push({
+      label: 'Against new',
+      text: row => {
+        const saving = savingFor(row, newPrices);
+        return saving === null ? 'No reference' : savingLabel(saving);
+      },
+      value: row => savingFor(row, newPrices)?.savingGbp ?? null,
+      better: 'higher',
     });
   }
   attributes.push(

@@ -73,3 +73,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-001 (2027-01-02T15:54:00Z): saving.test.ts cannot import saving.js
 - GREEN: REQ-001 (2027-01-02T15:54:33Z)
 - Done: REQ-001 (code, primary, low, 2027-01-02T15:54:33Z): newPriceIndex and savingFor, with RankingRow.rrpGbp for refurbished rows. astro check passes
+
+- In progress: REQ-002 test-writer (2027-01-02T15:54:57Z)
+- RED: REQ-002 (2027-01-02T15:55:10Z): the compare test finds no Against new row, and the saving e2e test finds no saving text
+- GREEN: REQ-002 (2027-01-02T15:57:49Z)
+- Done: REQ-002 (code, primary, low, 2027-01-02T15:57:49Z): an Against new line in the details row and the listing page, and an Against new compare row. The real build shows a saving on 20 listing pages
+
+Tests run: 59 e2e tests and 78 web unit tests passed (2027-01-02T15:57:49Z)
+
+Observation: /find/ reads 74,821 B with gzip -9, against 62,042 B before 0000008. rrpGbp adds about 300 B. The rest comes from 0000008: a fourth profile's figures and 261 ranked rows instead of 240. Lighthouse /find/ median stays 0.95 over 5 runs (2027-01-02T15:57:49Z)

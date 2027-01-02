@@ -20,11 +20,14 @@ import {
   formatStorage,
   llmClassText,
   osLabel,
+  savingLabel,
+  savingReference,
 } from '../lib/format.js';
 import {withBase} from '../lib/paths.js';
 import {decodePriceHistory} from '../lib/price-history.js';
 import {METRIC_LABELS} from '../lib/ranking-data.js';
 import type {RankingData, RankingRow} from '../lib/ranking-data.js';
+import {newPriceIndex, savingFor} from '../lib/saving.js';
 import {
   buildView,
   CUSTOM,
@@ -195,6 +198,7 @@ function Detail({
   readonly data: RankingData;
 }): JSX.Element {
   const summary = rowPriceSummary(data, row);
+  const saving = savingFor(row, newPriceIndex(data.rows));
   const money = (value: number): string =>
     formatGbp(Math.round(value * 100) / 100);
   return (
@@ -291,6 +295,14 @@ function Detail({
               ? 'Not stated'
               : `${row.warrantyMonths} months`}
           </dd>
+          {saving !== null && (
+            <>
+              <dt>Against new</dt>
+              <dd>
+                {savingLabel(saving)}, {savingReference(saving)}
+              </dd>
+            </>
+          )}
           <dt>Source</dt>
           <dd>
             <a href={row.sourceUrl} rel="noopener">

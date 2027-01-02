@@ -120,3 +120,25 @@ export function llmClassText(modelClass: string, smallest: string): string {
     ? `${modelClass.charAt(0).toUpperCase()}${modelClass.slice(1)}`
     : `Up to ${modelClass}`;
 }
+
+/** "£230 less than new (15%)", or "£40 more than new (3%)". */
+export function savingLabel(saving: {
+  readonly savingGbp: number;
+  readonly savingPercent: number;
+}): string {
+  const amount = formatGbp(Math.abs(saving.savingGbp));
+  const percent = `${Math.round(Math.abs(saving.savingPercent))}%`;
+  return saving.savingGbp >= 0
+    ? `${amount} less than new (${percent})`
+    : `${amount} more than new (${percent})`;
+}
+
+/** Names the reference price behind a saving. */
+export function savingReference(saving: {
+  readonly referenceGbp: number;
+  readonly source: 'new-listing' | 'stated-original';
+}): string {
+  return saving.source === 'new-listing'
+    ? `against the cheapest new listing at ${formatGbp(saving.referenceGbp)} in this snapshot`
+    : `against the seller's stated original price of ${formatGbp(saving.referenceGbp)}`;
+}
