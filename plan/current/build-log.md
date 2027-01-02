@@ -75,3 +75,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-001 (code, primary, low, 2027-01-02T15:31:49Z): profiles/homelab.yaml, and the 2027-01-02 results re-scored. Homelab ranks 261 listings. The 3 existing profiles keep every score, rank, and pick. Only the cross-profile stability text and isStable flags change, from 4 stable listings to 3
 
 Correction: mac-regression.test.ts rebuilt 2026-12-06 with every profile, so a new profile failed it. It now rebuilds with the baseline's profiles, as the north star limit reads (2027-01-02T15:31:49Z)
+
+- In progress: REQ-002 test-writer (2027-01-02T15:32:06Z)
+- RED: REQ-002 (2027-01-02T15:32:16Z): the 2 methodology e2e tests fail with no cross-platform section and Mac-only copy
+- GREEN: REQ-002 (2027-01-02T15:33:30Z)
+- Done: REQ-002 (code, primary, low, 2027-01-02T15:33:30Z): a Comparing Macs and PCs section with the classes shown, and intro and home copy that name PCs. The real build lists Homelab on the find page
+
+Tests run: 58 e2e tests passed (2027-01-02T15:33:30Z)
