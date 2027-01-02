@@ -105,11 +105,27 @@ Correction: pre-push found two new high advisories, in ws 8.23.0 and js-yaml 4.3
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T07:27:29Z` |
+| End | `2027-01-02T07:32:08Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `279` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P3 (2027-01-02T07:32:08Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T07:32:08Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
