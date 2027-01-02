@@ -25,8 +25,12 @@ import {
 } from '../lib/format.js';
 import {withBase} from '../lib/paths.js';
 import {decodePriceHistory} from '../lib/price-history.js';
-import {METRIC_LABELS} from '../lib/ranking-data.js';
-import type {RankingData, RankingRow} from '../lib/ranking-data.js';
+import {decodeRankingData, METRIC_LABELS} from '../lib/ranking-data.js';
+import type {
+  RankingData,
+  RankingRow,
+  RankingWire,
+} from '../lib/ranking-data.js';
 import {newPriceIndex, savingFor} from '../lib/saving.js';
 import {
   buildView,
@@ -45,7 +49,8 @@ import {
 import type {RankedFigures, SortKey, ViewState} from '../lib/view-state.js';
 
 interface Props {
-  readonly data: RankingData;
+  /** Figures arrive packed, to keep the props small (ADR-0024). */
+  readonly wire: RankingWire;
 }
 
 interface Column {
@@ -369,7 +374,8 @@ function BestMatch({
   );
 }
 
-export function FindMac({data}: Props): JSX.Element {
+export function FindMac({wire}: Props): JSX.Element {
+  const data = useMemo(() => decodeRankingData(wire), [wire]);
   const [state, setState] = useState<ViewState>(() => defaultViewState(data));
   const [hydrated, setHydrated] = useState(false);
   const [showAll, setShowAll] = useState(false);

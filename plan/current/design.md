@@ -34,6 +34,9 @@
 - Deployment: unchanged
 - API versioning: no contract change
 
+## Deviations
+- 2027-01-02T16:13:40Z: the find island receives each row's figures packed into one string, to bring Lighthouse back within budget (ADR-0024).
+
 ## Component Paths
 - apps/web/
 - docs/

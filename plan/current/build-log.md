@@ -124,6 +124,11 @@ Observation: /find/ reads 74,821 B with gzip -9, against 62,042 B before 0000008
 
 ---
 
+
+Rework: PR 28 Site checks failed. Lighthouse performance read 0.78 against the 0.9 budget. The find island props hold 543 KB, since 0000008 added a fourth profile. The fix packs each row's figures into one string (ADR-0024) (2027-01-02T16:13:40Z)
+- RED: REWORK-1 (2027-01-02T16:13:54Z): ranking-wire.test.ts finds no encodeRankingData
+- GREEN: REWORK-1 (2027-01-02T16:16:26Z): the wire format round-trips, and /find/ reads 61,848 B with gzip -9 and 697,464 B raw
+
 ## Summary
 
 | Metric | Value |
