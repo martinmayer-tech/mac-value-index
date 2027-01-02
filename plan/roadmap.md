@@ -16,12 +16,17 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 2 | 0000002-cross-platform-benchmarks | Cross-platform benchmark data | A CPU and GPU benchmark table covers Mac and PC parts from one Geekbench 6 family, with an ADR for the GPU API. | shipped | [#17](https://github.com/martinmayer-tech/mac-value-index/pull/17) |
 | 3 | 0000010-opencl-gpu-metric | One GPU API for every class | Mac chips carry Geekbench 6 OpenCL scores, and the GPU metric uses OpenCL for every class. An ADR records the Mac score change. | shipped | [#18](https://github.com/martinmayer-tech/mac-value-index/pull/18) |
 | 4 | 0000011-pc-listing-model | PC listings in the device model | A listing can name a PC CPU and GPU from the parts table. Scoring ranks it beside Macs. The site build refuses PC rows until row 5. | shipped | [#19](https://github.com/martinmayer-tech/mac-value-index/pull/19) |
-| 5 | 0000004-site-class-filter | Device class and OS filter | The site filters rankings by device class and OS, and shows a class only once it has 20 scored listings. | active | - |
-| 6 | 0000003-pc-laptop-first-source | PC laptops from a first source | One vetted UK source feeds Windows and Linux laptops end to end into scored results. | planned | - |
-| 7 | 0000005-pc-laptop-second-source | Second PC laptop source | A second vetted UK source covers laptops, so the class meets the two-source bar. | planned | - |
-| 8 | 0000006-desktop-mini-pc-class | Desktop and mini PCs | Two vetted UK sources feed desktop and mini PC listings into the index. | planned | - |
-| 9 | 0000007-server-class | Servers with server metrics | Server listings carry cores, threads, ECC, memory channels, and maximum RAM, from two vetted UK sources. | planned | - |
-| 10 | 0000008-profiles-and-methodology | New profiles and methodology page | Homelab and discrete-GPU LLM profiles ship. The site explains cross-platform comparison and drops "Mac only" copy. | planned | - |
+| 5 | 0000004-site-class-filter | Device class and OS filter | The site filters rankings by device class and OS, and shows a class only once it has 20 scored listings. | shipped | [#20](https://github.com/martinmayer-tech/mac-value-index/pull/20) |
+| 6 | 0000013-fresh-data | Fresh data and data age | The weekly run publishes its snapshot even when Actions cannot open a pull request. Every page shows the age of its data, and a real snapshot from 2027 ships. | active | - |
+| 7 | 0000014-price-history | Price history | Each configuration carries its price in every snapshot, the lowest price seen, and the change since the last snapshot. The find table and report show them. | planned | - |
+| 8 | 0000015-compare-listings | Compare listings | The find island compares up to four listings side by side, and the URL keeps the set. | planned | - |
+| 9 | 0000016-configuration-pages | Configuration pages | A static page per configuration shows its price history, benchmarks, scores, and sources. | planned | - |
+| 10 | 0000017-price-drop-feed | Price-drop feed | A static Atom feed and JSON file list price drops and new best-value picks per profile. | planned | - |
+| 11 | 0000008-profiles-and-methodology | New profiles and methodology page | Homelab and discrete-GPU LLM profiles ship. The site explains cross-platform comparison and drops "Mac only" copy. | planned | - |
+| 12 | 0000003-pc-laptop-first-source | PC laptops from a first source | One vetted UK source feeds Windows and Linux laptops end to end into scored results. | planned | - |
+| 13 | 0000005-pc-laptop-second-source | Second PC laptop source | A second vetted UK source covers laptops, so the class meets the two-source bar. | planned | - |
+| 14 | 0000006-desktop-mini-pc-class | Desktop and mini PCs | Two vetted UK sources feed desktop and mini PC listings into the index. | planned | - |
+| 15 | 0000007-server-class | Servers with server metrics | Server listings carry cores, threads, ECC, memory channels, and maximum RAM, from two vetted UK sources. | planned | - |
 
 ## Change log
 
@@ -41,3 +46,7 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-26T16:05:00Z: 0000004-site-class-filter moved before 0000003-pc-laptop-first-source, so the site can show or hide PC rows before a real snapshot holds them (ADR-0011).
 - 2026-12-26T16:42:58Z: 0000011-pc-listing-model set to shipped (PR 19 squashed into main).
 - 2026-12-26T16:44:20Z: 0000004-site-class-filter set to active (first planned row).
+- 2026-12-26T17:18:12Z: 0000004-site-class-filter set to shipped (PR 20 squashed into main).
+- 2026-12-26T17:21:01Z: 0000003-pc-laptop-first-source set to active (first planned row).
+- 2027-01-02T07:09:28Z: 0000003-pc-laptop-first-source parked. Rows 0000013 to 0000017 added, and PC source rows moved after 0000008 (ADR-0016).
+- 2027-01-02T07:10:05Z: 0000013-fresh-data set to active (first planned row).

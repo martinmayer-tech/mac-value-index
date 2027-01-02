@@ -76,6 +76,14 @@ export function daysBetween(from: string, to: string): number {
   return Math.round(milliseconds / 86_400_000);
 }
 
+/** Days after collection before the home page warns: one weekly cycle plus a day. */
+export const STALE_AFTER_DAYS = 8;
+
+/** Whether a snapshot collected on `date` is stale on `today` (both YYYY-MM-DD). */
+export function isStale(date: string, today: string): boolean {
+  return daysBetween(date, today) > STALE_AFTER_DAYS;
+}
+
 /** Today's date as YYYY-MM-DD, in UTC. Used at build time only. */
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);

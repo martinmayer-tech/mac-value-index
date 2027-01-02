@@ -76,8 +76,9 @@ formatting numbers.
 1. **Conclusion**: the backend's conclusion text for the default
    profile, and the winning configuration with its price.
 2. **Snapshot date**, with a link to sources. If the snapshot is more
-   than 14 days old at build time, show a visible "prices may be out of
-   date" notice.
+   than 8 days old at build time, show a visible "prices may be out of
+   date" notice. Every page with a snapshot also states the collection
+   date in its footer.
 3. **Top 10**: a card or row per entry with rank, model, chip, RAM, SSD,
    condition, price, value score and the backend's plain-English summary
    line. Each links to its source listing.

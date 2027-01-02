@@ -19,6 +19,7 @@ At the end, the product does the following:
 - **Server-relevant metrics.** Server listings also carry core and thread count, ECC support, memory channels, and maximum RAM. Profiles can weight these metrics.
 - **Profiles per use case.** The existing profiles still work. New profiles cover a homelab or build server, and a local-LLM box with a discrete GPU, where VRAM counts as model headroom.
 - **UK sources.** Each new class has at least two vetted UK price sources read from machine-readable data, recorded in `docs/source-proposal.md`.
+- **Commercial parity.** The index matches the core features of commercial price trackers (ADR-0016). These are fresh weekly data, price history, compare, a page per configuration, and a static price-drop feed.
 - **Site.** The site lets the reader filter by device class and operating system. It explains how the index compares scores across platforms and where the comparison is weak. The site name and copy no longer say "Mac only".
 
 ## Limits

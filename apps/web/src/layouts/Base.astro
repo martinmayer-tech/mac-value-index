@@ -87,6 +87,13 @@ const nav = [
     </main>
     <footer class="site-footer">
       <div class="container">
+        {snapshotDate !== undefined && (
+          <p data-testid="footer-data-age">
+            Prices and stock as collected on{' '}
+            <time datetime={snapshotDate}>{snapshotDate}</time>. A listing can
+            sell out before the next weekly collection.
+          </p>
+        )}
         <p>
           All prices are GBP including VAT. Prices and stock change; check the
           source listing before buying. Not affiliated with Apple.

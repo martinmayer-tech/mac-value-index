@@ -156,9 +156,9 @@ Tests run: verification on mixed roots with 22 and 19 ranked PCs passed (2026-12
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-26T17:06:21Z` |
-| End | `2026-12-26T17:06:39Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `18` |
+| End | `2026-12-26T17:17:15Z` |
+| Wall clock | `10` |
+| Wall clock (s) | `654` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -168,6 +168,7 @@ Tests run: verification on mixed roots with 22 and 19 ranked PCs passed (2026-12
 - Self-corrections: 1 (2026-12-26T17:06:39Z)
 - Complete: P4 (2026-12-26T17:06:39Z)
 
+- P4 closed: 2026-12-26T17:17:15Z
 ---
 
 ## Summary
@@ -175,8 +176,8 @@ Tests run: verification on mixed roots with 22 and 19 ranked PCs passed (2026-12
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `22` |
-| Total wall clock (s) | `1339` |
+| Total wall clock | `32` |
+| Total wall clock (s) | `1975` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -184,3 +185,5 @@ Tests run: verification on mixed roots with 22 and 19 ranked PCs passed (2026-12
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `1` |
 | Phases skipped | `none` |
+- CI duration: 33s (run 51980214540, 2026-12-26T17:18:12Z)
+- Merged: PR #20 (2026-12-26T17:17:15Z)
