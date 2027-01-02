@@ -59,9 +59,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T07:12:10Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T07:27:29Z` |
+| Wall clock | `15` |
+| Wall clock (s) | `919` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -93,3 +93,24 @@ Correction: pre-push found two new high advisories, in ws 8.23.0 and js-yaml 4.3
 - RED: REQ-003 (2027-01-02T07:27:20Z): the site's latest snapshot is 2026-12-06
 - GREEN: REQ-003 (2027-01-02T07:27:20Z)
 - Done: REQ-003 (data, primary, low, 2027-01-02T07:27:20Z): 2026-12-28 copied byte-identical from research/2026-12-28. 2027-01-02 collected with 811 listings from 4 sources, no guard failure, no failed source. Validation passed on 26 files. Re-scoring 2027-01-02 gives identical results
+
+- In progress: U4 living docs (2027-01-02T07:27:29Z)
+- RED: U4 (2027-01-02T07:27:29Z): README and frontend spec name the old 14-day threshold and no Actions setting
+- GREEN: U4 (2027-01-02T07:27:29Z)
+- Done: U4 (docs, primary, low, 2027-01-02T07:27:29Z): README names the Actions setting. The frontend spec states the 8-day threshold and the footer date
+- Complete: P2 (2027-01-02T07:27:29Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T07:27:29Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
