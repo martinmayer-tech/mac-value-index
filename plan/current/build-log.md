@@ -70,3 +70,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 
 Deviation: the workflow test lives in apps/backend/src/cli/, so apps/backend/ joins the design paths (2027-01-02T07:12:40Z)
+
+- In progress: REQ-001 test-writer (2027-01-02T07:13:08Z)
+- RED: REQ-001 (2027-01-02T07:13:08Z): AC-1 fails against the old workflow step
+- GREEN: REQ-001 (2027-01-02T07:13:08Z)
+- Done: REQ-001 (code, primary, low, 2027-01-02T07:13:08Z): the pull request step names the setting, writes a compare link to the job summary, and exits 1. The tracking issue note points at the summary
+
+Tests run: REQ-001: research-workflow.test.ts 2 passed (2027-01-02T07:13:08Z)

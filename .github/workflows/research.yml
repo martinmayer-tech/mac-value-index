@@ -103,10 +103,19 @@ jobs:
           fi
           if gh pr view "$branch" --json number >/dev/null 2>&1; then
             gh pr edit "$branch" --body-file "$body" "${labels[@]}"
-          else
-            gh pr create --base main --head "$branch" \
+          elif ! gh pr create --base main --head "$branch" \
               --title "feat(data): add snapshot and results for $DATE" \
-              --body-file "$body" "${labels[@]}"
+              --body-file "$body" "${labels[@]}"; then
+            compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+            echo "::error::Could not open the pull request. An admin can turn on Settings > Actions > General > Allow GitHub Actions to create and approve pull requests. The data is on $branch: $compare"
+            {
+              echo "## Pull request not opened"
+              echo
+              echo "The snapshot is on \`$branch\`. [Open the pull request]($compare)."
+              echo
+              echo "To let the weekly run open it, an admin turns on **Settings > Actions > General > Allow GitHub Actions to create and approve pull requests**."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
 
   report-failure:
@@ -125,7 +134,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           title="Research run failed"
-          note="The research workflow failed on $(date -u +%Y-%m-%d). See $RUN_URL"
+          note="The research workflow failed on $(date -u +%Y-%m-%d). The job summary names the cause and any ready research branch. See $RUN_URL"
           number=$(gh issue list --state open --search "in:title \"$title\"" \
             --json number --jq '.[0].number // empty')
           if [ -n "$number" ]; then
