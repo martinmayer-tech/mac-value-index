@@ -115,6 +115,10 @@ formatting numbers.
 - A **Compare** checkbox per row adds the listing to a compare panel
   above the table, at most 4 (`cmp`). Each numeric row marks its best
   cell with the word "Best" (ADR-0018).
+- The build writes `/feed.xml` (Atom 1.0) and `/price-drops.json`
+  (`version: 1`) with each price drop, largest first, and each new top 10
+  pick per profile (ADR-0020). Each page head links the feed, and the
+  footer links both files.
 - Each ranked listing has a static page at `/listing/{id}/` (ADR-0019).
   It shows the price, the change, a build-time SVG price chart spaced by
   calendar date, a price table, scores per profile, and benchmarks. The

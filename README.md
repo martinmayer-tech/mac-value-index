@@ -195,6 +195,9 @@ Deviations, recorded as the specification asks:
   JavaScript. The frontend imports `@mvi/scoring` for one feature only:
   re-ranking with the reader's own weights. Those ranks are labelled as
   calculated in the browser; published rankings and reports are unchanged.
+- **Price drop feed** (ADR-0020). `/feed.xml` (Atom) and
+  `/price-drops.json` list each price drop and each new top 10 pick per
+  profile since the previous snapshot.
 - **Listing pages** (ADR-0019). Each ranked listing has a page at
   `/listing/{id}/` with its price chart, price table, scores per profile,
   and benchmarks.

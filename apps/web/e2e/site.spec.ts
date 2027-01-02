@@ -117,9 +117,15 @@ test.describe('home page', () => {
     await page.getByLabel('Budget up to (£)').fill('1500');
     await page.getByLabel('Type').selectOption('desktop');
     await page.getByRole('button', {name: 'Find', exact: true}).click();
-    await expect(page).toHaveURL(
-      /\/mac-value-index\/find\/\?price=1500.*form=desktop/,
-    );
+    // The island can rewrite the query in its own key order once it loads.
+    await expect(page).toHaveURL(url => {
+      const params = new URL(url).searchParams;
+      return (
+        url.pathname === '/mac-value-index/find/' &&
+        params.get('price') === '1500' &&
+        params.get('form') === 'desktop'
+      );
+    });
     await waitForIsland(page);
     await expect(page.getByLabel('Maximum price (£)')).toHaveValue('1500');
     const ids = await shownIds(page);
@@ -244,6 +250,46 @@ test.describe('Listing pages', () => {
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(violations.map(violation => violation.id)).toEqual([]);
+  });
+});
+
+test.describe('Price drop feed', () => {
+  test('req-003-feed-files AC-1: the build writes the feed and the JSON file', async ({
+    request,
+  }) => {
+    const feedResponse = await request.get('feed.xml');
+    expect(feedResponse.ok()).toBe(true);
+    const feed = await feedResponse.text();
+    const feedIds = [
+      ...feed.matchAll(/<entry>\s*<id>[^<#]*#([^<]+)<\/id>/g),
+    ].map(match => match[1]);
+    const jsonResponse = await request.get('price-drops.json');
+    expect(jsonResponse.ok()).toBe(true);
+    const text = await jsonResponse.text();
+    expect(JSON.parse(text)).toMatchObject({version: 1, snapshotDate: LATEST});
+    const jsonIds = [...text.matchAll(/"id": ?"([^"]+)"/g)].map(
+      match => match[1],
+    );
+    expect(jsonIds).toEqual(feedIds);
+    expect(jsonIds.filter(id => id?.startsWith('drop:'))).toHaveLength(10);
+    expect(text).toMatch(/"url": ?"[^"]*\/listing\/[0-9a-f]{16}\/"/);
+  });
+
+  test('req-003-feed-files AC-2: the head and footer link the feed', async ({
+    page,
+  }) => {
+    await page.goto('');
+    await expect(
+      page.locator('link[rel="alternate"][type="application/atom+xml"]'),
+    ).toHaveAttribute('href', /feed\.xml$/);
+    const footer = page.locator('.site-footer');
+    await expect(
+      footer.getByRole('link', {name: /price drop feed/i}),
+    ).toHaveAttribute('href', /feed\.xml$/);
+    await expect(footer.getByRole('link', {name: /JSON/})).toHaveAttribute(
+      'href',
+      /price-drops\.json$/,
+    );
   });
 });
 

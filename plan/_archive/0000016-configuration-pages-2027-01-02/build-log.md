@@ -121,9 +121,9 @@ Correction: U4 closed without its RED and GREEN lines. build-log-check caught it
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T14:24:18Z` |
-| End | `2027-01-02T14:24:20Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `2` |
+| End | `2027-01-02T14:38:45Z` |
+| Wall clock | `14` |
+| Wall clock (s) | `867` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -133,6 +133,7 @@ Correction: U4 closed without its RED and GREEN lines. build-log-check caught it
 - Self-corrections: 3 (2027-01-02T14:24:20Z)
 - Complete: P4 (2027-01-02T14:24:20Z)
 
+- P4 closed: 2027-01-02T14:38:45Z
 ---
 
 ## Summary
@@ -140,8 +141,8 @@ Correction: U4 closed without its RED and GREEN lines. build-log-check caught it
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `16` |
-| Total wall clock (s) | `973` |
+| Total wall clock | `30` |
+| Total wall clock (s) | `1838` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -149,3 +150,5 @@ Correction: U4 closed without its RED and GREEN lines. build-log-check caught it
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `3` |
 | Phases skipped | `none` |
+- CI duration: 25s (run 53310373022, 2027-01-02T14:39:39Z)
+- Merged: PR #25 (2027-01-02T14:38:45Z)

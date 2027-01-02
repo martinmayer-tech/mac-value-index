@@ -2,7 +2,7 @@
 
 **Feature:** Listing pages
 **Version:** 0.10.0
-**PR:** pending
+**PR:** [#25](https://github.com/martinmayer-tech/mac-value-index/pull/25)
 
 ## What changed
 
