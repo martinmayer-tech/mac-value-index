@@ -111,7 +111,7 @@ Decision: ADR-0018 records the 4-listing limit, the cmp key, and the Best marks 
 | Parallel task batches | `0` |
 | Notes | `none` |
 
-Correction: the real-data panel marked Best in every cell of a fully tied row, read "Up to below 7B", and gave no way to tell 3 Mac mini columns apart. A full tie now marks nothing, llmClassText names the smallest class plainly in the panel and the details row, and each column shows its hardware, memory, and storage (2027-01-02T13:43:35Z)
+Correction: the real-data panel showed 3 faults. It marked Best in every cell of a fully tied row. It read "Up to below 7B". Its 3 Mac mini columns looked the same. A full tie now marks nothing. llmClassText names the smallest class plainly in the panel and details row. Each column shows its hardware, memory, and storage (2027-01-02T13:43:35Z)
 
 Tests run: 68 unit tests and 49 e2e tests passed (2027-01-02T13:43:35Z)
 - Complete: P3 (2027-01-02T13:47:45Z)
@@ -121,12 +121,31 @@ Tests run: 68 unit tests and 49 e2e tests passed (2027-01-02T13:43:35Z)
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T13:47:45Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T13:47:47Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-corrections: 2 (2027-01-02T13:47:47Z)
+- Complete: P4 (2027-01-02T13:47:47Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `16` |
+| Total wall clock (s) | `998` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `2` |
+| Phases skipped | `none` |
