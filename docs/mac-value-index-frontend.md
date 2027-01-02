@@ -122,6 +122,9 @@ formatting numbers.
   (`version: 1`) with each price drop, largest first, and each new top 10
   pick per profile (ADR-0020). Each page head links the feed, and the
   footer links both files.
+- Each row has a **Watch** toggle (ADR-0025). The watchlist lives in local
+  storage under `mvi-watchlist-v1`, never in the URL. A watch bar counts
+  watched listings and their price drops, and offers a Watched only filter.
 - A refurbished listing shows its saving against new, such as "£230 less
   than new (15%)" (ADR-0023). The details row, the listing page, and an
   "Against new" compare row show it.

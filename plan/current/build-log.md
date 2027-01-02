@@ -82,3 +82,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 Correction: the CSS star joined the toggle's accessible name, so the test's /^Watch/ found no button. The star now carries empty alternative text, and the test matches /Watch rank/ (2027-01-02T16:42:23Z)
 
 Tests run: 61 e2e tests passed (2027-01-02T16:42:23Z)
+
+- In progress: U3 living docs (2027-01-02T16:42:47Z)
+- RED: U3 (2027-01-02T16:42:47Z): the README and frontend spec name no watchlist (0 mentions)
+- GREEN: U3 (2027-01-02T16:42:47Z): the README and frontend spec name the watchlist (3 mentions)
+- Done: U3 (docs, primary, low, 2027-01-02T16:42:47Z): ADR-0025, decisions index, frontend spec, README, and component.yml 0.14.0
