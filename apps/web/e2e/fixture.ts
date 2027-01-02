@@ -59,7 +59,7 @@ const olderFile = path.join(
   'results.json',
 );
 
-const older: Results = parseContract(
+export const older: Results = parseContract(
   resultsSchema,
   JSON.parse(readFileSync(olderFile, 'utf8')),
   olderFile,

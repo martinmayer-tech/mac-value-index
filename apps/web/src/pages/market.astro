@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import {formatGbp} from '../lib/format.js';
+import {marketTrend} from '../lib/market-trend.js';
+import {defaultProfileResult, getSnapshots} from '../lib/snapshots.js';
+import {formClass, formLabel, renderTrendChart} from '../lib/trend-chart.js';
+
+const snapshots = [...(await getSnapshots())].reverse();
+const trend = marketTrend(
+  snapshots.map(entry => ({
+    date: entry.data.date,
+    listings: entry.data.results.listings,
+    rankedIds: defaultProfileResult(entry.data.results).ranking.map(
+      row => row.listingId,
+    ),
+  })),
+);
+const hasTrend = snapshots.length > 1;
+const first = snapshots[0]?.data.date ?? '';
+const latest = snapshots.at(-1)?.data.date ?? '';
+const rows = trend.flatMap(series =>
+  series.points.map(point => ({...point, formFactor: series.formFactor})),
+);
+---
+
+<Base
+  title="Market trend"
+  description={`Whether Mac prices are rising or falling: a like-for-like price index per form factor, from ${first} to ${latest}.`}
+  path="market/"
+>
+  <h1>Market trend</h1>
+  <p>
+    Are prices rising or falling? The index follows the same listings from one
+    snapshot to the next, per form factor. It reads 100 on each form factor's
+    first snapshot.
+  </p>
+
+  {hasTrend ? (
+    <figure class="trend-figure">
+      <ul class="trend-legend" data-testid="trend-legend">
+        {trend.map(series => (
+          <li class={formClass(series.formFactor)}>
+            {formLabel(series.formFactor)}
+          </li>
+        ))}
+      </ul>
+      {/* The narrow chart keeps labels readable on small screens. */}
+      <Fragment set:html={renderTrendChart(trend, {variant: 'wide'})} />
+      <Fragment set:html={renderTrendChart(trend, {variant: 'narrow'})} />
+      <figcaption>
+        {`Like-for-like price index, ${first} to ${latest}. Below 100 means the same listings cost less than at the start.`}
+      </figcaption>
+    </figure>
+  ) : (
+    <p>A trend needs at least 2 snapshots.</p>
+  )}
+
+  <section aria-labelledby="trend-method-heading" data-testid="trend-method">
+    <h2 id="trend-method-heading">How the index works</h2>
+    <ul>
+      <li>
+        Each step compares the same listing in 2 snapshots in a row. The index
+        moves by the geometric mean of those price changes.
+      </li>
+      <li>
+        A step with no listing in both snapshots keeps the index where it was.
+      </li>
+      <li>
+        The median asking price follows the mix of models and sellers. New
+        sources and cheaper models move it even when no price changes, so the
+        chart does not plot it.
+      </li>
+      <li>The figures cover the ranked listings of the default profile.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="trend-table-heading">
+    <h2 id="trend-table-heading">Figures per snapshot</h2>
+    <div class="table-scroll">
+      <table data-testid="trend-table">
+        <thead>
+          <tr>
+            <th scope="col">Form factor</th>
+            <th scope="col">Snapshot</th>
+            <th scope="col">Index</th>
+            <th scope="col">Matched</th>
+            <th scope="col">Drops</th>
+            <th scope="col">Rises</th>
+            <th scope="col">Ranked listings</th>
+            <th scope="col">Median asking price</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(row => (
+            <tr>
+              <th scope="row">{formLabel(row.formFactor)}</th>
+              <td>{row.date}</td>
+              <td>{row.index.toFixed(1)}</td>
+              <td>{row.matched}</td>
+              <td>{row.drops}</td>
+              <td>{row.rises}</td>
+              <td>{row.listed}</td>
+              <td>{formatGbp(row.medianGbp)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

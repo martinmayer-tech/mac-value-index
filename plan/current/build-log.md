@@ -75,3 +75,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-001 (code, primary, low, 2027-01-02T17:16:31Z): marketTrend chains the geometric mean of matched ratios per form factor. astro check passes
 
 Correction: the AC-1 test asked for 99.611 to 3 places. 94.86833 x 1.05 gives 99.61175, so the test now asks for 99.612 (2027-01-02T17:16:31Z)
+
+- In progress: REQ-002 test-writer (2027-01-02T17:16:48Z)
+- RED: REQ-002 (2027-01-02T17:16:58Z): the 2 market trend e2e tests fail with no /market/ page
+- GREEN: REQ-002 (2027-01-02T17:25:00Z)
+- Done: REQ-002 (code, primary, low, 2027-01-02T17:25:00Z): trend-chart.ts draws the index with end labels. /market/ adds a legend, the method note, and a table, with a Market nav link
+
+Correction: at 390 px the 720-unit chart shrank its labels to about 5 px. A scroll region failed the no-noninteractive-tabindex lint, so the page now carries a wide and a narrow build-time chart, and CSS shows one (2027-01-02T17:25:00Z)
+
+Tests run: ci:local passed, with 364 unit tests and 63 e2e tests (2027-01-02T17:25:00Z)
