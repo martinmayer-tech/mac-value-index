@@ -4,7 +4,7 @@ Which Apple silicon Mac gives the most development capability per £ in the UK? 
 
 ## Conclusion
 
-Mac mini M4 10/10-core 16GB 512GB (third-party refurbished) at £775 from Hoxton Macs is the best value for the "Secondary development machine with local LLMs" profile, with a value score of 36.18 and a capability score of 28.0 out of 100. It scores 14,605 multi-core, runs only models below 7B and keeps 362 GB of usable storage. It is in the top 10 under all 3 profiles.
+Mac mini M4 10/10-core 16GB 512GB (third-party refurbished) at £775 from Hoxton Macs is the best value for the "Secondary development machine with local LLMs" profile, with a value score of 36.18 and a capability score of 28.0 out of 100. It scores 14,605 multi-core, runs only models below 7B and keeps 362 GB of usable storage. It is in the top 10 under all 4 profiles.
 
 > **Needs a human check**: 1 chip benchmark records and 0 listings were collected by a research agent and have not been verified against their sources.
 
@@ -98,8 +98,7 @@ Adding a 2TB external SSD (£699.95) to every desktop changes the best option to
 
 ### Stability across profiles
 
-4 listings are in the top 10 under all 3 profiles.
-- [Mac mini M6 12/12-core 24GB 512GB](https://www.apple.com/uk/shop/buy-mac/mac-mini/m6-chip-12-core-cpu-12-core-gpu-24gb-memory-512gb-storage) (new, £1,299)
+3 listings are in the top 10 under all 4 profiles.
 - [Mac mini M6 12/12-core 16GB 512GB](https://www.apple.com/uk/shop/buy-mac/mac-mini/m6-chip-12-core-cpu-12-core-gpu-16gb-memory-512gb-storage) (new, £1,099)
 - [Mac mini M4 10/10-core 24GB 512GB](https://www.hoxtonmacs.co.uk/products/mac-mini-m4-10-core-2024-excellent?variant=53381369397634) (third-party refurbished, £945)
 - [Mac mini M4 10/10-core 16GB 512GB](https://www.hoxtonmacs.co.uk/products/mac-mini-m4-10-core-2024-good?variant=53385950069122) (third-party refurbished, £775)
@@ -127,6 +126,7 @@ Weights by profile:
 | --- | --- | --- | --- | --- | --- |
 | `secondary-dev-llm` (default) | 30 | 35 | 15 | 10 | 10 |
 | `cpu-heavy` | 50 | 15 | 5 | 20 | 10 |
+| `homelab` | 35 | 30 | 5 | 10 | 20 |
 | `memory-heavy` | 15 | 55 | 15 | 5 | 10 |
 
 ## Caveats

@@ -24,11 +24,21 @@ const DATE = '2026-12-06';
 const ROOT = path.resolve(import.meta.dirname, '..', '..', '..', '..');
 const repository = new Repository(ROOT);
 
+// The north star holds the same snapshot and the same profiles to
+// byte-identical results, so the rebuild uses the baseline's profiles only.
+// A profile added later, such as homelab (ADR-0021), is not in the baseline.
 async function buildCurrentResults() {
+  const baseline = new Set(
+    (await readResults(repository, DATE)).profiles.map(
+      result => result.profile.id,
+    ),
+  );
   return buildResults(
     await readSnapshot(repository, DATE),
     await readChips(repository),
-    await readProfiles(repository),
+    (await readProfiles(repository)).filter(profile =>
+      baseline.has(profile.id),
+    ),
   );
 }
 

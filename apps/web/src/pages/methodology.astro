@@ -2,7 +2,7 @@
 import {GPU_BENCHMARK_LABELS} from '@mvi/contracts';
 
 import Base from '../layouts/Base.astro';
-import {formatGbp, formatStorage} from '../lib/format.js';
+import {deviceClassLabel, formatGbp, formatStorage} from '../lib/format.js';
 import {withBase} from '../lib/paths.js';
 import {defaultProfileResult, getLatestSnapshot} from '../lib/snapshots.js';
 
@@ -11,6 +11,9 @@ const {results, date} = snapshot.data;
 const {profile} = defaultProfileResult(results);
 const gpuLabel = GPU_BENCHMARK_LABELS[results.gpuBenchmark];
 const external = profile.externalStorage;
+const shownClasses = [
+  ...new Set(results.listings.map(listing => listing.deviceClass)),
+].map(deviceClassLabel);
 ---
 
 <Base
@@ -20,11 +23,12 @@ const external = profile.externalStorage;
 >
   <h1>Methodology</h1>
   <p>
-    The index answers one question: which Apple silicon Mac gives the most
-    development capability per £ in the UK right now, new or refurbished? Every
-    figure on this site is calculated in advance from the{' '}
-    <a href={withBase('sources/')}>sources</a>. The description below is for the
-    snapshot of {date}.
+    The index answers one question: which computer gives the most development
+    capability per £ in the UK right now, new or refurbished? It covers Apple
+    silicon Macs today. Windows and Linux PCs join a class once it has enough
+    scored listings, as described below. Every figure on this site is calculated
+    in advance from the <a href={withBase('sources/')}>sources</a>. The
+    description below is for the snapshot of {date}.
   </p>
 
   <section aria-labelledby="formulas">
@@ -156,6 +160,41 @@ const external = profile.externalStorage;
       multi-core and {gpuLabel} scores. One Geekbench version is used
       throughout; versions are never mixed. Chip notation such as "12/16-core"
       means a 12-core CPU and a 16-core GPU.
+    </p>
+  </section>
+
+  <section aria-labelledby="cross-platform">
+    <h2 id="cross-platform">Comparing Macs and PCs</h2>
+    <p>
+      Every class uses one benchmark family and one formula, so a PC and a Mac
+      sit in one ranking.
+    </p>
+    <ul>
+      <li>
+        CPU figures are Geekbench {results.geekbenchVersion} single-core and
+        multi-core scores for every chip.
+      </li>
+      <li>
+        From the 2026-12-06 snapshot on, the GPU figure is Geekbench OpenCL for
+        every class, since Metal runs on Macs only (ADR-0010). This snapshot
+        uses {gpuLabel}.
+      </li>
+      <li>
+        A Mac's GPU shares memory with its CPU, so the GPU metric blends the GPU
+        score with memory bandwidth. A PC's graphics card has its own memory, so
+        its GPU score fills the whole share (ADR-0012).
+      </li>
+      <li>
+        Memory headroom counts system RAM for every class. On a Mac, that RAM is
+        also the GPU's memory.
+      </li>
+      <li>
+        The site shows a class only once it has 20 scored listings in a
+        snapshot.
+      </li>
+    </ul>
+    <p data-testid="shown-classes">
+      {`Classes shown for ${date}: ${shownClasses.join(', ')}.`}
     </p>
   </section>
 

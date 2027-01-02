@@ -725,6 +725,37 @@ test.describe('other pages', () => {
     );
   });
 
+  test('req-002-cross-platform-methodology AC-1: explains how a PC compares with a Mac', async ({
+    page,
+  }) => {
+    await page.goto('methodology/');
+    const section = page.locator('section[aria-labelledby="cross-platform"]');
+    await expect(section.locator('h2')).toHaveText('Comparing Macs and PCs');
+    await expect(section).toContainText(
+      `Geekbench ${results.geekbenchVersion}`,
+    );
+    await expect(section).toContainText('OpenCL');
+    await expect(section).toContainText('memory bandwidth');
+    await expect(section).toContainText('20 scored listings');
+    await expect(section.getByTestId('shown-classes')).toContainText('Mac');
+  });
+
+  test('req-002-cross-platform-methodology AC-2: no copy claims Macs alone', async ({
+    page,
+  }) => {
+    await page.goto('methodology/');
+    const intro = page.locator('main > p').first();
+    await expect(intro).not.toContainText('Apple silicon Mac gives');
+    await expect(intro).toContainText('PC');
+    await page.goto('');
+    const description = page.locator('meta[name="description"]');
+    await expect(description).not.toHaveAttribute(
+      'content',
+      /Apple silicon Mac gives/,
+    );
+    await expect(description).toHaveAttribute('content', /PC/);
+  });
+
   test('sources lists every source with status and retrieval date', async ({
     page,
   }) => {

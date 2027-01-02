@@ -119,9 +119,9 @@ Correction: ci:local failed the home quick search e2e test once. The island rewr
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T14:56:21Z` |
-| End | `2027-01-02T14:56:32Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `11` |
+| End | `2027-01-02T15:25:15Z` |
+| Wall clock | `28` |
+| Wall clock (s) | `1734` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -131,6 +131,7 @@ Correction: ci:local failed the home quick search e2e test once. The island rewr
 - Self-corrections: 3 (2027-01-02T14:56:32Z)
 - Complete: P4 (2027-01-02T14:56:32Z)
 
+- P4 closed: 2027-01-02T15:25:15Z
 ---
 
 ## Summary
@@ -138,8 +139,8 @@ Correction: ci:local failed the home quick search e2e test once. The island rewr
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `15` |
-| Total wall clock (s) | `954` |
+| Total wall clock | `44` |
+| Total wall clock (s) | `2677` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -147,3 +148,5 @@ Correction: ci:local failed the home quick search e2e test once. The island rewr
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `3` |
 | Phases skipped | `none` |
+- CI duration: 329s (run 53313980800, 2027-01-02T15:26:18Z)
+- Merged: PR #26 (2027-01-02T15:25:15Z)
