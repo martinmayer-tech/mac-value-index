@@ -77,6 +77,6 @@ No change.
 
 ## Acceptance Criteria
 
-- [ ] A reader ticks up to 4 listings, and the fifth box is disabled.
+- [ ] A reader ticks up to 4 listings, and the site then disables the other boxes.
 - [ ] The panel shows one column per listing and marks the best in each numeric row.
 - [ ] `cmp` round-trips, drops unknown ids, and keeps at most 4.

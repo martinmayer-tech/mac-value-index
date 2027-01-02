@@ -50,7 +50,7 @@
 - Four columns fit at 1024 px wide. Impact if wrong: the panel scrolls sideways.
 
 ## Risks
-- The panel adds layout work to `/find/`. Likelihood low, impact medium. It renders only when a listing is ticked.
+- The panel adds layout work to `/find/`. Likelihood low, impact medium. It renders only once the reader ticks a listing.
 
 ## Dependencies
 - Upstream: 0000014-price-history
