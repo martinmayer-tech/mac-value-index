@@ -24,11 +24,15 @@ export function renderPriceChart(
   const span = high - low || 1;
   const plotWidth = WIDTH - MARGIN.left - MARGIN.right;
   const plotHeight = HEIGHT - MARGIN.top - MARGIN.bottom;
+  // Snapshots are not evenly spaced, so x follows the calendar.
+  const days = dates.map(date => Date.parse(`${date}T00:00:00Z`) / 86_400_000);
+  const first = days[0] ?? 0;
+  const range = (days.at(-1) ?? first) - first;
   const x = (index: number): number =>
     MARGIN.left +
-    (dates.length === 1
+    (range === 0
       ? plotWidth / 2
-      : (index / (dates.length - 1)) * plotWidth);
+      : (((days[index] ?? first) - first) / range) * plotWidth);
   const y = (price: number): number =>
     high === low
       ? MARGIN.top + plotHeight / 2

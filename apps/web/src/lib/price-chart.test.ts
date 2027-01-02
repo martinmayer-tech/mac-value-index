@@ -29,3 +29,18 @@ describe('req-001-price-chart: SVG price chart', () => {
     expect(count(svg, /<circle /g)).toBe(1);
   });
 });
+
+describe('req-001-price-chart: calendar spacing', () => {
+  it('AC-1: spaces points by date, not by index', () => {
+    const svg = renderPriceChart(
+      ['2026-12-01', '2026-12-02', '2026-12-31'],
+      [900, 900, 900],
+    );
+    const xs = [...svg.matchAll(/<circle [^>]*cx="([\d.]+)"/g)].map(m =>
+      Number(m[1]),
+    );
+    expect(xs).toHaveLength(3);
+    const [a = 0, b = 0, c = 0] = xs;
+    expect((b - a) / (c - a)).toBeCloseTo(1 / 30, 2);
+  });
+});

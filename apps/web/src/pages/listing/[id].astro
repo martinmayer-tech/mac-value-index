@@ -83,7 +83,9 @@ const changeText =
       <a href={row.sourceUrl} rel="noopener">
         Open the seller listing at {row.seller}
       </a>
-      · retrieved <time datetime={row.retrievedDate}>{row.retrievedDate}</time>·{' '}
+      {' · retrieved '}
+      <time datetime={row.retrievedDate}>{row.retrievedDate}</time>
+      {' · '}
       <a href={withBase(`find/?cmp=${row.id}`)}>Compare on Find a Mac</a>
     </p>
   </section>
@@ -96,9 +98,7 @@ const changeText =
     <div class="table-scroll">
       <table data-testid="listing-history">
         <caption>
-          Price in each snapshot. Lowest seen:
-          {formatGbp(summary.lowestPriceGbp)}
-          on{summary.lowestDate}.
+          {`Price in each snapshot. Lowest seen: ${formatGbp(summary.lowestPriceGbp)} on ${summary.lowestDate}.`}
         </caption>
         <thead>
           <tr>
@@ -131,8 +131,7 @@ const changeText =
     <div class="table-scroll">
       <table data-testid="listing-scores">
         <caption>
-          Rank among all{data.rows.length}ranked listings, and scores, under
-          each published profile. See the
+          {`Rank among all ${data.rows.length} ranked listings, and scores, under each published profile. See the `}
           <a href={withBase('methodology/')}>methodology</a>.
         </caption>
         <thead>

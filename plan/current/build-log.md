@@ -89,3 +89,5 @@ Correction: AC-1 expected 2 lines from [£1,000, gap, £900, £950], but a lone 
 Correction: axe flagged target-size on the compare header links. Each link now takes its own 24 px line. Two existing tests now name the link they check (2027-01-02T14:15:45Z)
 
 Tests run: 54 e2e tests passed (2027-01-02T14:15:45Z)
+
+Correction: the real-data screenshot spaced uneven snapshots evenly and showed captions with missing spaces. The x axis now follows the calendar, and the captions use template strings (2027-01-02T14:17:09Z)
