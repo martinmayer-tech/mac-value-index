@@ -68,3 +68,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- In progress: REQ-001 test-writer (2027-01-02T15:30:29Z)
+- RED: REQ-001 (2027-01-02T15:30:30Z): profiles.test.ts fails with no homelab profile and 3 profiles in the latest results
+- GREEN: REQ-001 (2027-01-02T15:31:49Z)
+- Done: REQ-001 (code, primary, low, 2027-01-02T15:31:49Z): profiles/homelab.yaml, and the 2027-01-02 results re-scored. Homelab ranks 261 listings. The 3 existing profiles keep every score, rank, and pick. Only the cross-profile stability text and isStable flags change, from 4 stable listings to 3
+
+Correction: mac-regression.test.ts rebuilt 2026-12-06 with every profile, so a new profile failed it. It now rebuilds with the baseline's profiles, as the north star limit reads (2027-01-02T15:31:49Z)
