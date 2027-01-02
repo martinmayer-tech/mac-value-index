@@ -68,3 +68,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- In progress: REQ-001 test-writer (2027-01-02T16:38:16Z)
+- RED: REQ-001 (2027-01-02T16:38:17Z): watchlist.test.ts cannot import watchlist.js
+- GREEN: REQ-001 (2027-01-02T16:38:43Z)
+- Done: REQ-001 (code, primary, low, 2027-01-02T16:38:43Z): parseWatchlist, toggleWatch, and watchSummary, with a 50-id cap. astro check passes
