@@ -20,11 +20,18 @@ import {
   formatStorage,
   llmClassText,
   osLabel,
+  savingLabel,
+  savingReference,
 } from '../lib/format.js';
 import {withBase} from '../lib/paths.js';
 import {decodePriceHistory} from '../lib/price-history.js';
-import {METRIC_LABELS} from '../lib/ranking-data.js';
-import type {RankingData, RankingRow} from '../lib/ranking-data.js';
+import {decodeRankingData, METRIC_LABELS} from '../lib/ranking-data.js';
+import type {
+  RankingData,
+  RankingRow,
+  RankingWire,
+} from '../lib/ranking-data.js';
+import {newPriceIndex, savingFor} from '../lib/saving.js';
 import {
   buildView,
   CUSTOM,
@@ -42,7 +49,8 @@ import {
 import type {RankedFigures, SortKey, ViewState} from '../lib/view-state.js';
 
 interface Props {
-  readonly data: RankingData;
+  /** Figures arrive packed, to keep the props small (ADR-0024). */
+  readonly wire: RankingWire;
 }
 
 interface Column {
@@ -195,6 +203,7 @@ function Detail({
   readonly data: RankingData;
 }): JSX.Element {
   const summary = rowPriceSummary(data, row);
+  const saving = savingFor(row, newPriceIndex(data.rows));
   const money = (value: number): string =>
     formatGbp(Math.round(value * 100) / 100);
   return (
@@ -291,6 +300,14 @@ function Detail({
               ? 'Not stated'
               : `${row.warrantyMonths} months`}
           </dd>
+          {saving !== null && (
+            <>
+              <dt>Against new</dt>
+              <dd>
+                {savingLabel(saving)}, {savingReference(saving)}
+              </dd>
+            </>
+          )}
           <dt>Source</dt>
           <dd>
             <a href={row.sourceUrl} rel="noopener">
@@ -357,7 +374,8 @@ function BestMatch({
   );
 }
 
-export function FindMac({data}: Props): JSX.Element {
+export function FindMac({wire}: Props): JSX.Element {
+  const data = useMemo(() => decodeRankingData(wire), [wire]);
   const [state, setState] = useState<ViewState>(() => defaultViewState(data));
   const [hydrated, setHydrated] = useState(false);
   const [showAll, setShowAll] = useState(false);

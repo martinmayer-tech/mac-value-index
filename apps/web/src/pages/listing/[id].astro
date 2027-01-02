@@ -7,12 +7,15 @@ import {
   formatNumber,
   formatStorage,
   llmClassText,
+  savingLabel,
+  savingReference,
 } from '../../lib/format.js';
 import {withBase} from '../../lib/paths.js';
 import {renderPriceChart} from '../../lib/price-chart.js';
 import {decodePriceHistory} from '../../lib/price-history.js';
 import {buildRankingData} from '../../lib/ranking-data.js';
 import type {RankingData, RankingRow} from '../../lib/ranking-data.js';
+import {newPriceIndex, savingFor} from '../../lib/saving.js';
 import {getLatestSnapshot, priceSeriesUpTo} from '../../lib/snapshots.js';
 import {rowPriceSummary} from '../../lib/view-state.js';
 
@@ -36,6 +39,7 @@ const date = data.snapshotDate;
 const prices = decodePriceHistory(row.priceHistory);
 const summary = rowPriceSummary(data, row);
 const previousDate = data.historyDates.at(-2) ?? null;
+const saving = savingFor(row, newPriceIndex(data.rows));
 const smallestClass = data.modelClasses[0] ?? '';
 const hardware = `${row.chipLabel}, ${row.ramGb}GB, ${formatStorage(row.ssdGb)}`;
 const verified = (value: number | null, unit = ''): string =>
@@ -79,6 +83,11 @@ const changeText =
         </span>
       )}
     </p>
+    {saving !== null && (
+      <p data-testid="listing-saving">
+        {`${savingLabel(saving)}, ${savingReference(saving)}.`}
+      </p>
+    )}
     <p>
       <a href={row.sourceUrl} rel="noopener">
         Open the seller listing at {row.seller}

@@ -253,6 +253,26 @@ test.describe('Listing pages', () => {
   });
 });
 
+test.describe('Saving against new', () => {
+  // Apple refurbished at £1,269. The same configuration sells new for £1,499.
+  const TWIN = '2523bdf66f2f5832';
+
+  test('req-002-saving-display AC-1: the details row and listing page show the saving', async ({
+    page,
+  }) => {
+    await openFind(page);
+    const row = page.locator(`tr.row[data-listing-id="${TWIN}"]`);
+    await row.getByRole('button', {name: /Details/}).click();
+    const detail = page.locator(`#detail-${TWIN}`);
+    await expect(detail).toContainText('£230 less than new (15%)');
+    await expect(detail).toContainText('the cheapest new listing at £1,499');
+    await page.goto(`listing/${TWIN}/`);
+    const saving = page.getByTestId('listing-saving');
+    await expect(saving).toContainText('£230 less than new (15%)');
+    await expect(saving).toContainText('the cheapest new listing at £1,499');
+  });
+});
+
 test.describe('Price drop feed', () => {
   test('req-003-feed-files AC-1: the build writes the feed and the JSON file', async ({
     request,

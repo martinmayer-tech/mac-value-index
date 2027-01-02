@@ -58,6 +58,8 @@ export interface RankingRow {
   readonly sourceUrl: string;
   readonly retrievedDate: string;
   readonly warrantyMonths: number | null;
+  /** The seller's stated original price. Null for a new listing (ADR-0023). */
+  readonly rrpGbp: number | null;
   readonly stable: boolean;
   readonly agent: boolean;
   /** Figures per profile id; absent when excluded under that profile. */
@@ -179,6 +181,7 @@ export function buildRankingData(
       sourceUrl: listing.sourceUrl,
       retrievedDate: listing.retrievedDate,
       warrantyMonths: listing.warrantyMonths,
+      rrpGbp: listing.condition === 'new' ? null : listing.rrpGbp,
       stable: listing.isStable,
       agent: listing.collectedBy === 'agent',
       figures: perProfile,
@@ -213,5 +216,104 @@ export function buildRankingData(
       weights: METRIC_KEYS.map(key => result.profile.weights[key]),
     })),
     rows,
+  };
+}
+
+/** A row as the find island receives it: figures packed into one string. */
+export type WireRow = Omit<RankingRow, 'figures'> & {readonly figures: string};
+
+/**
+ * RankingData as island props. Astro tags every value in props, so the
+ * figures travel packed (ADR-0024).
+ */
+export type RankingWire = Omit<RankingData, 'rows'> & {
+  readonly rows: readonly WireRow[];
+};
+
+const FIELD = ',';
+const PROFILE = ';';
+
+function packFigures(figures: ProfileFigures): string {
+  if (
+    figures.modelClass.includes(FIELD) ||
+    figures.modelClass.includes(PROFILE)
+  ) {
+    throw new Error(`Model class "${figures.modelClass}" holds a separator.`);
+  }
+  return [
+    figures.rank,
+    figures.capabilityScore,
+    figures.valueScore,
+    figures.pareto ? 1 : 0,
+    figures.memoryHeadroomGb,
+    figures.modelClass,
+    figures.usableStorageGb,
+    figures.gbpPer1000MultiCore,
+    figures.gbpPerGbRam,
+    figures.gbpPerGbUsableStorage ?? '',
+    ...figures.components,
+  ].join(FIELD);
+}
+
+function unpackFigures(text: string): ProfileFigures {
+  const [
+    rank = '',
+    capabilityScore = '',
+    valueScore = '',
+    pareto = '',
+    memoryHeadroomGb = '',
+    modelClass = '',
+    usableStorageGb = '',
+    gbpPer1000MultiCore = '',
+    gbpPerGbRam = '',
+    gbpPerGbUsableStorage = '',
+    ...components
+  ] = text.split(FIELD);
+  return {
+    rank: Number(rank),
+    capabilityScore: Number(capabilityScore),
+    valueScore: Number(valueScore),
+    pareto: pareto === '1',
+    memoryHeadroomGb: Number(memoryHeadroomGb),
+    modelClass,
+    usableStorageGb: Number(usableStorageGb),
+    components: components.map(Number),
+    gbpPer1000MultiCore: Number(gbpPer1000MultiCore),
+    gbpPerGbRam: Number(gbpPerGbRam),
+    gbpPerGbUsableStorage:
+      gbpPerGbUsableStorage === '' ? null : Number(gbpPerGbUsableStorage),
+  };
+}
+
+/** Packs each row's figures in profile order. A missing profile is empty. */
+export function encodeRankingData(data: RankingData): RankingWire {
+  const ids = data.profiles.map(profile => profile.id);
+  return {
+    ...data,
+    rows: data.rows.map(row => ({
+      ...row,
+      figures: ids
+        .map(id => {
+          const figures = row.figures[id];
+          return figures === undefined ? '' : packFigures(figures);
+        })
+        .join(PROFILE),
+    })),
+  };
+}
+
+export function decodeRankingData(wire: RankingWire): RankingData {
+  const ids = wire.profiles.map(profile => profile.id);
+  return {
+    ...wire,
+    rows: wire.rows.map(row => {
+      const parts = row.figures.split(PROFILE);
+      const figures: Record<string, ProfileFigures> = {};
+      ids.forEach((id, index) => {
+        const part = parts[index] ?? '';
+        if (part !== '') figures[id] = unpackFigures(part);
+      });
+      return {...row, figures};
+    }),
   };
 }

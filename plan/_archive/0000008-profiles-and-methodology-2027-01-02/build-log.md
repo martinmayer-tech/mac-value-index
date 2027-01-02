@@ -110,9 +110,9 @@ Tests run: 58 e2e tests passed (2027-01-02T15:33:30Z)
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T15:38:54Z` |
-| End | `2027-01-02T15:38:56Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `2` |
+| End | `2027-01-02T15:48:42Z` |
+| Wall clock | `9` |
+| Wall clock (s) | `588` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -122,6 +122,7 @@ Tests run: 58 e2e tests passed (2027-01-02T15:33:30Z)
 - Self-corrections: 1 (2027-01-02T15:38:56Z)
 - Complete: P4 (2027-01-02T15:38:56Z)
 
+- P4 closed: 2027-01-02T15:48:42Z
 ---
 
 ## Summary
@@ -129,8 +130,8 @@ Tests run: 58 e2e tests passed (2027-01-02T15:33:30Z)
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `10` |
-| Total wall clock (s) | `652` |
+| Total wall clock | `20` |
+| Total wall clock (s) | `1238` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -138,3 +139,5 @@ Tests run: 58 e2e tests passed (2027-01-02T15:33:30Z)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `1` |
 | Phases skipped | `none` |
+- CI duration: 23s (run 53318953493, 2027-01-02T15:49:40Z)
+- Merged: PR #27 (2027-01-02T15:48:42Z)

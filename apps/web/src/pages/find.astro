@@ -3,7 +3,7 @@ import {FindMac} from '../components/FindMac.tsx';
 import HiddenClasses from '../components/HiddenClasses.astro';
 import Base from '../layouts/Base.astro';
 import {withBase} from '../lib/paths.js';
-import {buildRankingData} from '../lib/ranking-data.js';
+import {buildRankingData, encodeRankingData} from '../lib/ranking-data.js';
 import {getLatestSnapshot, priceSeriesUpTo} from '../lib/snapshots.js';
 
 const snapshot = await getLatestSnapshot();
@@ -24,5 +24,5 @@ const data = buildRankingData(results, await priceSeriesUpTo(snapshot));
     <a href={withBase('methodology/')}>methodology</a>.
   </p>
   <HiddenClasses hidden={results.hiddenClasses} />
-  <FindMac client:load data={data} />
+  <FindMac client:load wire={encodeRankingData(data)} />
 </Base>

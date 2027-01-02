@@ -99,4 +99,25 @@ describe('req-002-compare-table: rows and best cells', () => {
       false,
     );
   });
+
+  it('req-002-saving-display AC-2: adds an Against new row', () => {
+    const fresh = data.rows.find(row => row.condition === 'new');
+    const ids = ['2523bdf66f2f5832', fresh?.id ?? ''];
+    const table = compareTable(data, figuresOf(), data.defaultProfileId, ids);
+    expect(rowOf(table, 'Against new').cells.map(cell => cell.text)).toEqual([
+      '£230 less than new (15%)',
+      'No reference',
+    ]);
+    const others = data.rows
+      .filter(row => row.condition === 'new')
+      .slice(0, 2)
+      .map(row => row.id);
+    const plain = compareTable(
+      data,
+      figuresOf(),
+      data.defaultProfileId,
+      others,
+    );
+    expect(plain.rows.some(row => row.label === 'Against new')).toBe(false);
+  });
 });

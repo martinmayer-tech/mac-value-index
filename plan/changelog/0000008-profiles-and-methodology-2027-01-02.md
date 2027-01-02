@@ -2,7 +2,7 @@
 
 **Feature:** Homelab profile and cross-platform methodology
 **Version:** 0.12.0
-**PR:** pending
+**PR:** [#27](https://github.com/martinmayer-tech/mac-value-index/pull/27)
 
 ## What changed
 

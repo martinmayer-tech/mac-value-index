@@ -27,6 +27,9 @@
 | [ADR-0019](adr/0019-one-static-page-per-ranked-listing.md)              | One static page per ranked listing                                 | accepted |
 | [ADR-0020](adr/0020-publish-price-drops-as-atom-and-json.md)            | Publish price drops as Atom and JSON                               | accepted |
 | [ADR-0021](adr/0021-add-a-homelab-profile-and-defer-the-gpu-profile.md) | Add a homelab profile and defer the discrete-GPU profile           | accepted |
+| [ADR-0022](adr/0022-add-watchlist-saving-and-market-trend-rows.md)      | Add saving, watchlist, and market trend rows                       | accepted |
+| [ADR-0023](adr/0023-show-the-saving-against-new.md)                     | Show the saving against new                                        | accepted |
+| [ADR-0024](adr/0024-pack-find-island-figures.md)                        | Pack find island figures into strings                              | accepted |
 
 ## Status key
 
