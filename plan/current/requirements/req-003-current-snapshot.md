@@ -17,7 +17,7 @@ As a reader, I see prices from this week, so that the picks are still on sale.
 ## Functional Requirements
 - `data/listings/2026-12-28.json` and its results come from `research/2026-12-28` as the workflow wrote them.
 - `pnpm backend run --date 2027-01-02` collects, scores, reports, and validates the new snapshot.
-- Each guard message from the run is recorded in the verification report.
+- The verification report records each guard message from the run.
 
 ## Acceptance Criteria
 - [ ] AC-1: Validation
