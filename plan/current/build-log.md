@@ -94,9 +94,9 @@ Tests run: 61 e2e tests passed (2027-01-02T16:42:23Z)
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T16:46:40Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T16:55:07Z` |
+| Wall clock | `8` |
+| Wall clock (s) | `507` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -105,3 +105,19 @@ Tests run: 61 e2e tests passed (2027-01-02T16:42:23Z)
 | Notes | `none` |
 
 Correction: 240 server-rendered Watch buttons grew /find/ to 63,082 B gzip, and local Lighthouse fell to a 0.92 median. The Watch and Compare controls now render after hydration only, since both need the island. /find/ reads 60,561 B, and the median is 0.95 over 5 runs (2027-01-02T16:50:55Z)
+- Complete: P3 (2027-01-02T16:55:07Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T16:55:07Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
