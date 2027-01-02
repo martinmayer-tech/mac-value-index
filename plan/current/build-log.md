@@ -59,9 +59,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T15:53:44Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T16:02:22Z` |
+| Wall clock | `8` |
+| Wall clock (s) | `518` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -87,3 +87,19 @@ Observation: /find/ reads 74,821 B with gzip -9, against 62,042 B before 0000008
 - RED: U3 (2027-01-02T15:58:11Z): the README and frontend spec name no saving against new (0 mentions)
 - GREEN: U3 (2027-01-02T15:58:12Z): the README and frontend spec name the saving (3 mentions)
 - Done: U3 (docs, primary, low, 2027-01-02T15:58:12Z): ADR-0023, decisions index, frontend spec, README, and component.yml 0.13.0
+- Complete: P2 (2027-01-02T16:02:22Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T16:02:22Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
