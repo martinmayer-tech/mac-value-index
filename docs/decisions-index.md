@@ -32,6 +32,7 @@
 | [ADR-0024](adr/0024-pack-find-island-figures.md)                        | Pack find island figures into strings                              | accepted |
 | [ADR-0025](adr/0025-keep-the-watchlist-in-local-storage.md)             | Keep the watchlist in local storage                                | accepted |
 | [ADR-0026](adr/0026-chart-a-like-for-like-market-index.md)              | Chart a like-for-like market index                                 | accepted |
+| [ADR-0027](adr/0027-add-an-offer-comparison-row.md)                     | Add an offer comparison row                                        | accepted |
 
 ## Status key
 
