@@ -122,9 +122,9 @@ formatting numbers.
   (`version: 1`) with each price drop, largest first, and each new top 10
   pick per profile (ADR-0020). Each page head links the feed, and the
   footer links both files.
-- A refurbished listing shows its saving against new, for example "£230
-  less than new (15%)", in the details row, the listing page, and an
-  "Against new" compare row (ADR-0023).
+- A refurbished listing shows its saving against new, such as "£230 less
+  than new (15%)" (ADR-0023). The details row, the listing page, and an
+  "Against new" compare row show it.
 - Each ranked listing has a static page at `/listing/{id}/` (ADR-0019).
   It shows the price, the change, a build-time SVG price chart spaced by
   calendar date, a price table, scores per profile, and benchmarks. The
