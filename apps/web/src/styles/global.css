@@ -1100,3 +1100,25 @@ code {
 abbr[title] {
   text-decoration: none;
 }
+
+/* Listing page price chart: one series, so no legend. */
+.price-chart .price-line {
+  fill: none;
+  stroke: var(--series-new);
+  stroke-width: 2;
+}
+
+.price-chart .price-point {
+  fill: var(--series-new);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.price-chart .price-axis {
+  stroke: var(--line-strong);
+}
+
+.price-chart .price-label {
+  fill: var(--ink-secondary);
+  font-size: 0.8125rem;
+}

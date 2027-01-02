@@ -1,3 +1,6 @@
+import {readdirSync} from 'node:fs';
+import path from 'node:path';
+
 import AxeBuilder from '@axe-core/playwright';
 import {expect, test} from '@playwright/test';
 import type {Locator, Page} from '@playwright/test';
@@ -193,6 +196,51 @@ test.describe('Price history', () => {
     await expect(page.getByTestId('top10-change')).toHaveText(
       `Down £50 since ${OLDER}. Lowest price seen.`,
     );
+  });
+});
+
+test.describe('Listing pages', () => {
+  // Default rank 8. Its price fell from £1,659 to £1,609 between snapshots.
+  const DROPPED = '929b0237a33eb2ef';
+
+  test('req-002-listing-page AC-1: shows price, change, chart, history and scores', async ({
+    page,
+  }) => {
+    await page.goto(`listing/${DROPPED}/`);
+    const item = listing(DROPPED);
+    await expect(page.locator('h1')).toHaveText(item.model);
+    await expect(page.getByTestId('listing-price')).toHaveText('£1,609');
+    await expect(page.getByTestId('listing-change')).toContainText('-£50');
+    await expect(page.locator('svg.price-chart circle')).toHaveCount(2);
+    const history = page.getByTestId('listing-history');
+    await expect(history).toContainText('£1,659');
+    await expect(history).toContainText('£1,609');
+    await expect(
+      page.getByTestId('listing-scores').locator('tbody tr'),
+    ).toHaveCount(results.profiles.length);
+    await expect(
+      page.getByRole('link', {name: /seller listing/i}),
+    ).toHaveAttribute('href', item.sourceUrl);
+    await expect(page.getByTestId('footer-data-age')).toContainText(LATEST);
+  });
+
+  test('req-002-listing-page AC-2: one page per ranked listing, with no axe violation', async ({
+    page,
+  }) => {
+    const ranked = new Set(
+      results.profiles.flatMap(result =>
+        result.ranking.map(entry => entry.listingId),
+      ),
+    );
+    const built = readdirSync(
+      path.join(import.meta.dirname, '..', 'dist', 'listing'),
+    );
+    expect(new Set(built)).toEqual(ranked);
+    await page.goto(`listing/${DROPPED}/`);
+    const {violations} = await new AxeBuilder({page})
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(violations.map(violation => violation.id)).toEqual([]);
   });
 });
 

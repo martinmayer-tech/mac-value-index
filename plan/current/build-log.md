@@ -75,3 +75,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-001 (code, primary, low, 2027-01-02T14:10:13Z): renderPriceChart draws line runs, titled 8 px markers, and axis labels
 
 Correction: AC-1 expected 2 lines from [£1,000, gap, £900, £950], but a lone point has no line. The data now holds 2 runs of 2 points (2027-01-02T14:10:13Z)
+
+- In progress: REQ-002 test-writer (2027-01-02T14:10:35Z)
+- RED: REQ-002 (2027-01-02T14:10:49Z): the 2 listing page e2e tests fail with no listing pages
+- GREEN: REQ-002 (2027-01-02T14:12:04Z)
+- Done: REQ-002 (code, primary, low, 2027-01-02T14:12:04Z): /listing/{id}/ for each ranked row, with price, change, chart, history table, scores per profile, and benchmarks. The real build holds 240 pages in 3.6 s, and HTML and link checks pass
