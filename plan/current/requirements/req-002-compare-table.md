@@ -26,7 +26,7 @@ As a buyer, I see price, hardware, and scores in columns, with the best in each 
 - [ ] AC-2: Single column
   - Given 1 listing
   - When `compareTable` runs
-  - Then no cell is marked best
+  - Then it marks no cell best
 
 ## Dependencies
 - REQ-001

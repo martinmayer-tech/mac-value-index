@@ -16,7 +16,7 @@ As a buyer, I share a link that opens the same comparison.
 
 ## Functional Requirements
 - `ViewState.compare` holds listing ids in the order the reader ticked them.
-- `toggleCompare` adds an id when fewer than 4 are set and removes it when present.
+- `toggleCompare` adds an id when the set holds fewer than 4, and removes it when present.
 - `cmp` holds the ids, comma-separated. The decoder drops unknown and repeated ids and keeps the first 4.
 
 ## Acceptance Criteria

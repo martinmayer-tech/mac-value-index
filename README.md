@@ -195,6 +195,8 @@ Deviations, recorded as the specification asks:
   JavaScript. The frontend imports `@mvi/scoring` for one feature only:
   re-ranking with the reader's own weights. Those ranks are labelled as
   calculated in the browser; published rankings and reports are unchanged.
+- **Compare** (ADR-0018). The find island sets up to 4 listings side by
+  side and keeps the set in the URL.
 - **Price history** (ADR-0017). The site build links each listing id
   across the committed snapshots. It shows the change since the previous
   snapshot and the lowest price seen. The results contract does not change.

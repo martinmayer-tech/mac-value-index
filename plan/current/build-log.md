@@ -75,7 +75,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-001 (code, primary, low, 2027-01-02T13:33:00Z): toggleCompare, cleanCompare, ViewState.compare, and the cmp URL key
 
 - In progress: REQ-002 test-writer (2027-01-02T13:33:21Z)
-- RED: REQ-002 (2027-01-02T13:33:21Z): compareTable is not exported
+- RED: REQ-002 (2027-01-02T13:33:21Z): compare.js exports no compareTable
 - GREEN: REQ-002 (2027-01-02T13:33:54Z)
 - Done: REQ-002 (code, primary, low, 2027-01-02T13:33:54Z): compareTable with 16 attribute rows and best-cell marks
 
@@ -87,3 +87,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 Correction: jsx-a11y refused tabIndex on the scroll box. Its links and buttons already take focus, and axe passes without it (2027-01-02T13:36:20Z)
 
 Tests run: REQ-003: 49 e2e tests passed (2027-01-02T13:36:20Z)
+
+- In progress: U4 living docs (2027-01-02T13:37:36Z)
+- RED: U4 (2027-01-02T13:37:54Z): the frontend spec and README describe no compare panel
+- GREEN: U4 (2027-01-02T13:37:54Z)
+- Done: U4 (docs, primary, low, 2027-01-02T13:37:54Z): ADR-0018, the decisions index, the frontend spec, the README, and apps/web/component.yml 0.9.0
+
+Decision: ADR-0018 records the 4-listing limit, the cmp key, and the Best marks (2027-01-02T13:37:54Z)

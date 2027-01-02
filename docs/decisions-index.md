@@ -23,6 +23,7 @@
 | [ADR-0015](adr/0015-hide-a-class-below-20-listings.md)                | Hide a new device class below 20 ranked listings                   | accepted |
 | [ADR-0016](adr/0016-park-pc-sources-and-aim-for-commercial-parity.md) | Park PC sources and aim for commercial parity                      | accepted |
 | [ADR-0017](adr/0017-derive-price-history-in-the-site-build.md)        | Derive price history in the site build                             | accepted |
+| [ADR-0018](adr/0018-compare-up-to-four-listings.md)                   | Compare up to four listings                                        | accepted |
 
 ## Status key
 
