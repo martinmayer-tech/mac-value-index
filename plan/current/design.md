@@ -64,3 +64,5 @@ None
 |-------------|----------------|-----------|
 | REQ-001 - offer-grouping | ravintio-implement | Pure library with unit tests |
 | REQ-002 - offer-table | ravintio-implement | Build-time page with e2e |
+
+Agent confirmed against plan/north-star.md: yes // Date and Time confirmed: 02 Jan 2027 @ 05:38 PM UTC
