@@ -9,6 +9,8 @@ import {METRIC_KEYS} from '@mvi/contracts/constants';
 import type {JSX} from 'preact';
 import {useEffect, useMemo, useState} from 'preact/hooks';
 
+import {compareTable, MAX_COMPARE, toggleCompare} from '../lib/compare.js';
+import type {CompareTable} from '../lib/compare.js';
 import {
   changeLabel,
   conditionLabel,
@@ -84,6 +86,80 @@ function numberOrNull(value: string): number | null {
 
 function sellerText(row: RankingRow): string {
   return row.grade === null ? row.seller : `${row.seller}, ${row.grade}`;
+}
+
+function ComparePanel({
+  table,
+  onRemove,
+  onClear,
+}: {
+  readonly table: CompareTable;
+  readonly onRemove: (id: string) => void;
+  readonly onClear: () => void;
+}): JSX.Element {
+  const count = table.columns.length;
+  return (
+    <section
+      class="compare"
+      data-testid="compare"
+      aria-labelledby="compare-heading"
+    >
+      <div class="compare-head">
+        <h2 id="compare-heading">
+          Compare {count} {count === 1 ? 'listing' : 'listings'}
+        </h2>
+        <button type="button" class="button" onClick={onClear}>
+          Clear comparison
+        </button>
+      </div>
+      <div class="compare-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">
+                <span class="visually-hidden">Attribute</span>
+              </th>
+              {table.columns.map(column => (
+                <th key={column.id} scope="col" data-listing-id={column.id}>
+                  <a href={column.sourceUrl} rel="noopener">
+                    {column.model}
+                  </a>
+                  <button
+                    type="button"
+                    class="button compare-remove"
+                    onClick={() => {
+                      onRemove(column.id);
+                    }}
+                  >
+                    Remove
+                    <span class="visually-hidden"> {column.model}</span>
+                  </button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map(row => (
+              <tr key={row.label}>
+                <th scope="row">{row.label}</th>
+                {row.cells.map((cell, index) => (
+                  <td key={table.columns[index]?.id ?? index}>
+                    {cell.best ? (
+                      <strong>
+                        {cell.text} <span class="flag">Best</span>
+                      </strong>
+                    ) : (
+                      cell.text
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
 }
 
 function Detail({
@@ -755,6 +831,23 @@ export function FindMac({data}: Props): JSX.Element {
         </button>
       </div>
 
+      {state.compare.length > 0 && (
+        <ComparePanel
+          table={compareTable(
+            data,
+            view.figures,
+            isCustom ? data.defaultProfileId : state.weighting,
+            state.compare,
+          )}
+          onRemove={id => {
+            update({compare: toggleCompare(state.compare, id)});
+          }}
+          onClear={() => {
+            update({compare: []});
+          }}
+        />
+      )}
+
       <p class="ranking-status" role="status" aria-live="polite">
         {view.rows.length} of {view.total} listings match, ranked by{' '}
         <strong>{weightingName}</strong>. Rank is always among all {view.total}{' '}
@@ -824,6 +917,7 @@ export function FindMac({data}: Props): JSX.Element {
               !isCustom && row.figures[state.weighting]?.pareto === true;
             const open = expanded.has(row.id);
             const summary = rowPriceSummary(data, row);
+            const inCompare = state.compare.includes(row.id);
             const detailId = `detail-${row.id}`;
             return (
               <>
@@ -878,6 +972,26 @@ export function FindMac({data}: Props): JSX.Element {
                     ) : null}
                   </td>
                   <td data-label="Details">
+                    <label class="compare-check">
+                      <input
+                        type="checkbox"
+                        checked={inCompare}
+                        disabled={
+                          !hydrated ||
+                          (!inCompare && state.compare.length >= MAX_COMPARE)
+                        }
+                        onChange={() => {
+                          update({
+                            compare: toggleCompare(state.compare, row.id),
+                          });
+                        }}
+                      />
+                      Compare
+                      <span class="visually-hidden">
+                        {' '}
+                        rank {figures.rank}, {row.model}
+                      </span>
+                    </label>
                     <button
                       type="button"
                       class="button expand-button"

@@ -78,3 +78,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-002 (2027-01-02T13:33:21Z): compareTable is not exported
 - GREEN: REQ-002 (2027-01-02T13:33:54Z)
 - Done: REQ-002 (code, primary, low, 2027-01-02T13:33:54Z): compareTable with 16 attribute rows and best-cell marks
+
+- In progress: REQ-003 test-writer (2027-01-02T13:34:14Z)
+- RED: REQ-003 (2027-01-02T13:34:55Z): the 3 compare e2e tests fail with no compare checkbox
+- GREEN: REQ-003 (2027-01-02T13:36:20Z)
+- Done: REQ-003 (code, primary, low, 2027-01-02T13:36:20Z): a Compare checkbox per row, the compare panel with Best marks, Remove, and Clear comparison
+
+Correction: jsx-a11y refused tabIndex on the scroll box. Its links and buttons already take focus, and axe passes without it (2027-01-02T13:36:20Z)
+
+Tests run: REQ-003: 49 e2e tests passed (2027-01-02T13:36:20Z)

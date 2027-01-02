@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import {expect, test} from '@playwright/test';
-import type {Page} from '@playwright/test';
+import type {Locator, Page} from '@playwright/test';
 
 import {
   LATEST,
@@ -193,6 +193,63 @@ test.describe('Price history', () => {
     await expect(page.getByTestId('top10-change')).toHaveText(
       `Down £50 since ${OLDER}. Lowest price seen.`,
     );
+  });
+});
+
+test.describe('Compare listings', () => {
+  const compareBox = (page: Page, index: number): Locator =>
+    page
+      .locator('.ranking-table tr.row')
+      .nth(index)
+      .getByRole('checkbox', {name: /Compare/});
+  const panelColumns = (page: Page): Locator =>
+    page.getByTestId('compare').locator('thead th[data-listing-id]');
+
+  test('req-003-compare-panel AC-1: ticks up to four and disables the rest', async ({
+    page,
+  }) => {
+    await openFind(page);
+    await expect(page.getByTestId('compare')).toHaveCount(0);
+    for (const index of [0, 1, 2, 3]) {
+      await compareBox(page, index).check();
+    }
+    await expect(panelColumns(page)).toHaveCount(4);
+    const ids = rankedIds(DEFAULT).slice(0, 4);
+    await expect(page).toHaveURL(new RegExp(`cmp=${ids.join('%2C')}`));
+    await expect(compareBox(page, 4)).toBeDisabled();
+    await expect(compareBox(page, 0)).toBeEnabled();
+  });
+
+  test('req-003-compare-panel AC-2: a shared link opens the comparison', async ({
+    page,
+  }) => {
+    const ids = rankedIds(DEFAULT).slice(0, 2);
+    await openFind(page, `?cmp=${ids.join(',')}`);
+    await expect(panelColumns(page)).toHaveCount(2);
+    const panel = page.getByTestId('compare');
+    await expect(panel.locator('tbody tr').first()).toContainText('Price');
+    await expect(panel.getByText('Best').first()).toBeVisible();
+    const {violations} = await new AxeBuilder({page})
+      .include('[data-testid="compare"]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(violations.map(violation => violation.id)).toEqual([]);
+  });
+
+  test('req-003-compare-panel AC-3: remove and clear close the panel', async ({
+    page,
+  }) => {
+    const ids = rankedIds(DEFAULT).slice(0, 2);
+    await openFind(page, `?cmp=${ids.join(',')}`);
+    await page
+      .getByTestId('compare')
+      .getByRole('button', {name: /Remove/})
+      .first()
+      .click();
+    await expect(panelColumns(page)).toHaveCount(1);
+    await page.getByRole('button', {name: 'Clear comparison'}).click();
+    await expect(page.getByTestId('compare')).toHaveCount(0);
+    await expect(page).not.toHaveURL(/cmp=/);
   });
 });
 
