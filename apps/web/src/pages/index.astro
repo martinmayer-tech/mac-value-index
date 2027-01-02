@@ -169,7 +169,13 @@ const description = `Which Apple silicon Mac gives the most development capabili
                     Value {formatNumber(entry.valueScore, 2)}
                   </span>
                 </div>
-                <p class="top10-summary">{entry.summary}</p>
+                <p class="top10-summary">
+                  {entry.summary}{' '}
+                  <a href={withBase(`listing/${listing.id}/`)}>
+                    Listing page
+                    <span class="visually-hidden"> for {listing.model}</span>
+                  </a>
+                </p>
               </li>
             )
           );

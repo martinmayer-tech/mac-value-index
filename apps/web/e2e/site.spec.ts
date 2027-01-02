@@ -71,7 +71,10 @@ test.describe('home page', () => {
       await expect(item).toContainText(entry.summary);
       await expect(item).toContainText(gbp(source.priceGbp));
       await expect(item).toContainText(entry.valueScore.toFixed(2));
-      await expect(item.locator('a')).toHaveAttribute('href', source.sourceUrl);
+      await expect(item.locator('a.top10-name')).toHaveAttribute(
+        'href',
+        source.sourceUrl,
+      );
     }
   });
 
@@ -241,6 +244,48 @@ test.describe('Listing pages', () => {
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(violations.map(violation => violation.id)).toEqual([]);
+  });
+});
+
+test.describe('Links to listing pages', () => {
+  const DROPPED = '929b0237a33eb2ef';
+
+  test('req-003-page-links AC-1: the details row links to the page', async ({
+    page,
+  }) => {
+    await openFind(page);
+    const row = page.locator(`tr.row[data-listing-id="${DROPPED}"]`);
+    await row.getByRole('button', {name: /Details/}).click();
+    await page
+      .locator(`#detail-${DROPPED}`)
+      .getByRole('link', {name: /Listing page/})
+      .click();
+    await expect(page).toHaveURL(new RegExp(`listing/${DROPPED}/$`));
+  });
+
+  test('req-003-page-links AC-1: a compare column links to the page', async ({
+    page,
+  }) => {
+    await openFind(page, `?cmp=${DROPPED}`);
+    await page
+      .getByTestId('compare')
+      .getByRole('link', {name: /Listing page/})
+      .click();
+    await expect(page).toHaveURL(new RegExp(`listing/${DROPPED}/$`));
+  });
+
+  test('req-003-page-links AC-1: a top 10 entry links to the page', async ({
+    page,
+  }) => {
+    const first = rankedIds(DEFAULT)[0] ?? '';
+    await page.goto('');
+    await page
+      .getByTestId('top10')
+      .locator('li')
+      .first()
+      .getByRole('link', {name: /Listing page/})
+      .click();
+    await expect(page).toHaveURL(new RegExp(`listing/${first}/$`));
   });
 });
 
@@ -547,10 +592,9 @@ test.describe('Find a Mac', () => {
       gbp(Math.round(first.derived.gbpPerGbRam * 100) / 100),
     );
     await expect(detail).toContainText(source.retrievedDate);
-    await expect(detail.getByRole('link')).toHaveAttribute(
-      'href',
-      source.sourceUrl,
-    );
+    await expect(
+      detail.getByRole('link', {name: `${source.seller} listing`}),
+    ).toHaveAttribute('href', source.sourceUrl);
     await button.click();
     await expect(page.locator('.ranking-table tr.detail')).toHaveCount(0);
   });

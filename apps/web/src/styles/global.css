@@ -505,6 +505,17 @@ thead th {
   text-align: left;
 }
 
+.compare-model,
+.compare-page {
+  display: block;
+  min-height: 1.5rem;
+  line-height: 1.5rem;
+}
+
+.compare-page {
+  font-size: 0.8125rem;
+}
+
 .compare-remove {
   display: block;
   margin-top: 0.25rem;

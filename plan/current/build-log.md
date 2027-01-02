@@ -80,3 +80,12 @@ Correction: AC-1 expected 2 lines from [£1,000, gap, £900, £950], but a lone 
 - RED: REQ-002 (2027-01-02T14:10:49Z): the 2 listing page e2e tests fail with no listing pages
 - GREEN: REQ-002 (2027-01-02T14:12:04Z)
 - Done: REQ-002 (code, primary, low, 2027-01-02T14:12:04Z): /listing/{id}/ for each ranked row, with price, change, chart, history table, scores per profile, and benchmarks. The real build holds 240 pages in 3.6 s, and HTML and link checks pass
+
+- In progress: REQ-003 test-writer (2027-01-02T14:12:28Z)
+- RED: REQ-003 (2027-01-02T14:13:30Z): the 3 link e2e tests fail with no Listing page links
+- GREEN: REQ-003 (2027-01-02T14:15:45Z)
+- Done: REQ-003 (code, primary, low, 2027-01-02T14:15:45Z): Listing page links in the details row, each compare column, and each top 10 entry
+
+Correction: axe flagged target-size on the compare header links. Each link now takes its own 24 px line. Two existing tests now name the link they check (2027-01-02T14:15:45Z)
+
+Tests run: 54 e2e tests passed (2027-01-02T14:15:45Z)

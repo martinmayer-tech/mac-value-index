@@ -21,6 +21,7 @@ import {
   llmClassText,
   osLabel,
 } from '../lib/format.js';
+import {withBase} from '../lib/paths.js';
 import {decodePriceHistory} from '../lib/price-history.js';
 import {METRIC_LABELS} from '../lib/ranking-data.js';
 import type {RankingData, RankingRow} from '../lib/ranking-data.js';
@@ -122,8 +123,19 @@ function ComparePanel({
               </th>
               {table.columns.map(column => (
                 <th key={column.id} scope="col" data-listing-id={column.id}>
-                  <a href={column.sourceUrl} rel="noopener">
+                  <a
+                    class="compare-model"
+                    href={column.sourceUrl}
+                    rel="noopener"
+                  >
                     {column.model}
+                  </a>
+                  <a
+                    class="compare-page"
+                    href={withBase(`listing/${column.id}/`)}
+                  >
+                    Listing page
+                    <span class="visually-hidden"> for {column.model}</span>
                   </a>
                   <span class="cell-note">
                     {column.chipLabel}, {column.ramGb}GB,{' '}
@@ -285,6 +297,13 @@ function Detail({
               {row.seller} listing
             </a>
             , retrieved {row.retrievedDate}
+          </dd>
+          <dt>Price chart and scores</dt>
+          <dd>
+            <a href={withBase(`listing/${row.id}/`)}>
+              Listing page
+              <span class="visually-hidden"> for {row.model}</span>
+            </a>
           </dd>
         </dl>
       </div>
