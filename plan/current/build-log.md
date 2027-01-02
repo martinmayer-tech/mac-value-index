@@ -59,9 +59,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T13:32:20Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T13:37:55Z` |
+| Wall clock | `5` |
+| Wall clock (s) | `335` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -94,3 +94,19 @@ Tests run: REQ-003: 49 e2e tests passed (2027-01-02T13:36:20Z)
 - Done: U4 (docs, primary, low, 2027-01-02T13:37:54Z): ADR-0018, the decisions index, the frontend spec, the README, and apps/web/component.yml 0.9.0
 
 Decision: ADR-0018 records the 4-listing limit, the cmp key, and the Best marks (2027-01-02T13:37:54Z)
+- Complete: P2 (2027-01-02T13:37:55Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T13:37:55Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
