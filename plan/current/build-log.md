@@ -75,7 +75,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-001 (code, primary, low, 2027-01-02T14:42:48Z): feedEntries lists drops largest first, then new top 10 picks per profile, with stable ids
 
 - In progress: REQ-002 test-writer (2027-01-02T14:43:08Z)
-- RED: REQ-002 (2027-01-02T14:43:09Z): renderAtom is not exported from price-feed.js
+- RED: REQ-002 (2027-01-02T14:43:09Z): price-feed.js exports no renderAtom
 - GREEN: REQ-002 (2027-01-02T14:43:32Z)
 - Done: REQ-002 (code, primary, low, 2027-01-02T14:43:32Z): renderAtom writes Atom 1.0 with absolute links and escaped text. jsdom parses it in the test
 
