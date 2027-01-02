@@ -94,11 +94,27 @@ Observation: /find/ reads 74,821 B with gzip -9, against 62,042 B before 0000008
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T16:02:22Z` |
+| End | `2027-01-02T16:03:18Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `56` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P3 (2027-01-02T16:03:18Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T16:03:18Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
