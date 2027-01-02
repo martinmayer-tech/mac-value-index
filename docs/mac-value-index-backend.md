@@ -233,15 +233,17 @@ from the data, never from the system time.
 ### Profiles: `profiles/*.yaml`
 
 Each profile defines weights (summing to 100), reservations, floors and
-the model-class mapping. Three profiles ship:
+the model-class mapping. Four profiles ship:
 
 | Profile | Multi-core | Memory headroom | GPU and bandwidth | Single-core | Usable storage |
 |---|---|---|---|---|---|
 | `secondary-dev-llm` (default) | 30 | 35 | 15 | 10 | 10 |
 | `cpu-heavy` | 50 | 15 | 5 | 20 | 10 |
 | `memory-heavy` | 15 | 55 | 15 | 5 | 10 |
+| `homelab` | 35 | 30 | 5 | 10 | 20 |
 
-Default floors: minimum 16 GB RAM and 512 GB SSD. Listings below a floor
+Default floors: minimum 16 GB RAM and 512 GB SSD. The homelab profile
+uses 256 GB SSD and reserves 8 GB RAM and 100 GB SSD (ADR-0021). Listings below a floor
 are excluded and recorded with the reason.
 
 ### Also calculate

@@ -93,7 +93,10 @@ formatting numbers.
 
 ### Ranking table (Preact island)
 
-- Profile switcher: `secondary-dev-llm`, `cpu-heavy`, `memory-heavy`.
+- Profile switcher: `secondary-dev-llm`, `cpu-heavy`, `memory-heavy`,
+  `homelab` (ADR-0021).
+- The methodology page explains how a PC compares with a Mac, and lists
+  the classes the site shows.
   Switching shows that profile's pre-calculated ranking. It does not
   recalculate anything.
 - Filters: condition, form factor, minimum RAM, minimum SSD, maximum

@@ -82,3 +82,8 @@ Correction: mac-regression.test.ts rebuilt 2026-12-06 with every profile, so a n
 - Done: REQ-002 (code, primary, low, 2027-01-02T15:33:30Z): a Comparing Macs and PCs section with the classes shown, and intro and home copy that name PCs. The real build lists Homelab on the find page
 
 Tests run: 58 e2e tests passed (2027-01-02T15:33:30Z)
+
+- In progress: U3 living docs (2027-01-02T15:33:35Z)
+- RED: U3 (2027-01-02T15:33:35Z): the README and frontend spec name no homelab profile (0 mentions)
+- GREEN: U3 (2027-01-02T15:34:06Z): the README and frontend spec name the homelab profile (2 mentions)
+- Done: U3 (docs, primary, low, 2027-01-02T15:34:06Z): ADR-0021, decisions index, backend and frontend specs, README, and both component.yml files at 0.12.0
