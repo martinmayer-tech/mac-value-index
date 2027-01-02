@@ -112,9 +112,9 @@ Correction: 240 server-rendered Watch buttons grew /find/ to 63,082 B gzip, and 
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T16:55:07Z` |
-| End | `2027-01-02T16:55:19Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `12` |
+| End | `2027-01-02T17:12:18Z` |
+| Wall clock | `17` |
+| Wall clock (s) | `1031` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -124,6 +124,7 @@ Correction: 240 server-rendered Watch buttons grew /find/ to 63,082 B gzip, and 
 - Self-corrections: 2 (2027-01-02T16:55:19Z)
 - Complete: P4 (2027-01-02T16:55:19Z)
 
+- P4 closed: 2027-01-02T17:12:18Z
 ---
 
 ## Summary
@@ -131,8 +132,8 @@ Correction: 240 server-rendered Watch buttons grew /find/ to 63,082 B gzip, and 
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `18` |
-| Total wall clock (s) | `1096` |
+| Total wall clock | `35` |
+| Total wall clock (s) | `2115` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -140,3 +141,5 @@ Correction: 240 server-rendered Watch buttons grew /find/ to 63,082 B gzip, and 
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `2` |
 | Phases skipped | `none` |
+- CI duration: 33s (run 53328132165, 2027-01-02T17:13:19Z)
+- Merged: PR #29 (2027-01-02T17:12:18Z)

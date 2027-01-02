@@ -24,7 +24,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 10 | 0000017-price-drop-feed | Price-drop feed | A static Atom feed and JSON file list price drops and new best-value picks per profile. | shipped | [#26](https://github.com/martinmayer-tech/mac-value-index/pull/26) |
 | 11 | 0000008-profiles-and-methodology | New profiles and methodology page | A homelab profile ships. The methodology page explains cross-platform comparison, and no copy claims the index covers Macs alone. | shipped | [#27](https://github.com/martinmayer-tech/mac-value-index/pull/27) |
 | 12 | 0000019-saving-vs-new | Saving against new | Each refurbished listing shows its saving against the same configuration new from Apple UK, where one exists. | shipped | [#28](https://github.com/martinmayer-tech/mac-value-index/pull/28) |
-| 13 | 0000020-watchlist | Watchlist | The find island keeps a watchlist in local storage, with a filter and the watched price drops. | active | - |
+| 13 | 0000020-watchlist | Watchlist | The find island keeps a watchlist in local storage, with a filter and the watched price drops. | shipped | [#29](https://github.com/martinmayer-tech/mac-value-index/pull/29) |
 | 14 | 0000021-market-trend | Market trend | A build-time chart shows the median price of ranked listings per form factor across snapshots. | planned | - |
 | 15 | 0000003-pc-laptop-first-source | PC laptops from a first source | One vetted UK source feeds Windows and Linux laptops end to end into scored results. | planned | - |
 | 16 | 0000018-discrete-gpu-llm-profile | Discrete-GPU LLM profile | PC GPUs carry vendor VRAM figures, and a local-LLM profile counts VRAM as model headroom. | planned | - |
@@ -70,3 +70,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-02T15:52:25Z: 0000019-saving-vs-new set to active (first planned row).
 - 2027-01-02T16:36:04Z: 0000019-saving-vs-new set to shipped (PR 28 squashed into main).
 - 2027-01-02T16:37:03Z: 0000020-watchlist set to active (first planned row).
+- 2027-01-02T17:13:19Z: 0000020-watchlist set to shipped (PR 29 squashed into main).
