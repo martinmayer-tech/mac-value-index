@@ -21,7 +21,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 7 | 0000014-price-history | Price history | Each configuration carries its price in every snapshot, the lowest price seen, and the change since the last snapshot. The find table and report show them. | shipped | [#23](https://github.com/martinmayer-tech/mac-value-index/pull/23) |
 | 8 | 0000015-compare-listings | Compare listings | The find island compares up to four listings side by side, and the URL keeps the set. | shipped | [#24](https://github.com/martinmayer-tech/mac-value-index/pull/24) |
 | 9 | 0000016-configuration-pages | Configuration pages | A static page per configuration shows its price history, benchmarks, scores, and sources. | shipped | [#25](https://github.com/martinmayer-tech/mac-value-index/pull/25) |
-| 10 | 0000017-price-drop-feed | Price-drop feed | A static Atom feed and JSON file list price drops and new best-value picks per profile. | planned | - |
+| 10 | 0000017-price-drop-feed | Price-drop feed | A static Atom feed and JSON file list price drops and new best-value picks per profile. | active | - |
 | 11 | 0000008-profiles-and-methodology | New profiles and methodology page | Homelab and discrete-GPU LLM profiles ship. The site explains cross-platform comparison and drops "Mac only" copy. | planned | - |
 | 12 | 0000003-pc-laptop-first-source | PC laptops from a first source | One vetted UK source feeds Windows and Linux laptops end to end into scored results. | planned | - |
 | 13 | 0000005-pc-laptop-second-source | Second PC laptop source | A second vetted UK source covers laptops, so the class meets the two-source bar. | planned | - |
@@ -57,3 +57,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-02T14:07:07Z: 0000015-compare-listings set to shipped (PR 24 squashed into main).
 - 2027-01-02T14:08:07Z: 0000016-configuration-pages set to active (first planned row).
 - 2027-01-02T14:39:39Z: 0000016-configuration-pages set to shipped (PR 25 squashed into main).
+- 2027-01-02T14:40:38Z: 0000017-price-drop-feed set to active (first planned row).
