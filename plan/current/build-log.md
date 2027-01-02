@@ -59,9 +59,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T17:38:45Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T17:46:06Z` |
+| Wall clock | `7` |
+| Wall clock (s) | `441` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -87,3 +87,21 @@ Tests run: 65 e2e tests passed (2027-01-02T17:41:59Z)
 - RED: U3 (2027-01-02T17:42:03Z): the README and frontend spec name no offer comparison (0 mentions)
 - GREEN: U3 (2027-01-02T17:42:03Z): the README and frontend spec name the offer comparison (2 mentions)
 - Done: U3 (docs, primary, low, 2027-01-02T17:42:03Z): frontend spec, README, and component.yml 0.16.0. ADR-0027 already records the decision
+
+Tests run: ci:local passed, with 366 unit tests and 65 e2e tests (2027-01-02T17:46:06Z)
+- Complete: P2 (2027-01-02T17:46:06Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T17:46:06Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
