@@ -86,3 +86,5 @@ Tests run: REQ-001: research-workflow.test.ts 2 passed (2027-01-02T07:13:08Z)
 Tests run: REQ-002: apps/web 52 passed (2027-01-02T07:14:26Z)
 
 Deviation: a new high advisory in ws (through @lhci/cli) failed pre-push. A ws override to 8.23.2 joins the run, so pnpm-workspace.yaml and pnpm-lock.yaml join the design paths (2027-01-02T07:25:01Z)
+
+Correction: pre-push found two new high advisories, in ws 8.23.0 and js-yaml 4.3.2. Overrides move them to ws 8.23.4 and js-yaml 4.4.1. The audit now shows only the two accepted domutils ids (2027-01-02T07:25:44Z)
