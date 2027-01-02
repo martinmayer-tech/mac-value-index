@@ -110,9 +110,9 @@ Observation: /find/ reads 74,821 B with gzip -9, against 62,042 B before 0000008
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T16:03:18Z` |
-| End | `2027-01-02T16:03:20Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `2` |
+| End | `2027-01-02T16:35:12Z` |
+| Wall clock | `31` |
+| Wall clock (s) | `1914` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -128,14 +128,15 @@ Observation: /find/ reads 74,821 B with gzip -9, against 62,042 B before 0000008
 Rework: PR 28 Site checks failed. Lighthouse performance read 0.78 against the 0.9 budget. The find island props hold 543 KB, since 0000008 added a fourth profile. The fix packs each row's figures into one string (ADR-0024) (2027-01-02T16:13:40Z)
 - RED: REWORK-1 (2027-01-02T16:13:54Z): ranking-wire.test.ts finds no encodeRankingData
 - GREEN: REWORK-1 (2027-01-02T16:16:26Z): the wire format round-trips, and /find/ reads 61,848 B with gzip -9 and 697,464 B raw
+- P4 closed: 2027-01-02T16:35:12Z
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `10` |
-| Total wall clock (s) | `655` |
+| Total wall clock | `42` |
+| Total wall clock (s) | `2567` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -143,3 +144,5 @@ Rework: PR 28 Site checks failed. Lighthouse performance read 0.78 against the 0
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | `none` |
+- CI duration: 23s (run 53324492232, 2027-01-02T16:36:04Z)
+- Merged: PR #28 (2027-01-02T16:35:12Z)

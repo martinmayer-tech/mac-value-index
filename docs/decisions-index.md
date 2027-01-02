@@ -30,6 +30,7 @@
 | [ADR-0022](adr/0022-add-watchlist-saving-and-market-trend-rows.md)      | Add saving, watchlist, and market trend rows                       | accepted |
 | [ADR-0023](adr/0023-show-the-saving-against-new.md)                     | Show the saving against new                                        | accepted |
 | [ADR-0024](adr/0024-pack-find-island-figures.md)                        | Pack find island figures into strings                              | accepted |
+| [ADR-0025](adr/0025-keep-the-watchlist-in-local-storage.md)             | Keep the watchlist in local storage                                | accepted |
 
 ## Status key
 

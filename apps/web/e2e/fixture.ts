@@ -47,3 +47,25 @@ export function listing(id: string): ResultListing {
 export function rankedIds(profileId: string): readonly string[] {
   return profile(profileId).ranking.map(entry => entry.listingId);
 }
+
+const olderFile = path.join(
+  import.meta.dirname,
+  '..',
+  'test',
+  'fixtures',
+  'site',
+  'results',
+  OLDER,
+  'results.json',
+);
+
+const older: Results = parseContract(
+  resultsSchema,
+  JSON.parse(readFileSync(olderFile, 'utf8')),
+  olderFile,
+);
+
+/** The listing in the earlier snapshot, if it was listed then. */
+export function previousListing(id: string): ResultListing | undefined {
+  return older.listings.find(candidate => candidate.id === id);
+}
