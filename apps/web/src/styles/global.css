@@ -482,6 +482,42 @@ thead th {
   align-items: center;
 }
 
+/* Compare panel */
+.compare {
+  margin: 1rem 0;
+}
+
+.compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.compare-scroll {
+  overflow-x: auto;
+}
+
+.compare-table th[scope='col'] {
+  min-width: 10rem;
+  vertical-align: top;
+  text-align: left;
+}
+
+.compare-remove {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.compare-check {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  margin-right: 0.5rem;
+  white-space: nowrap;
+}
+
 /* Chart */
 
 .chart figure {

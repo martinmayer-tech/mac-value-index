@@ -134,9 +134,9 @@ Correction: one ci:local Lighthouse run scored /find/ at 0.88. Five runs each ga
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T08:27:42Z` |
-| End | `2027-01-02T08:28:42Z` |
-| Wall clock | `1` |
-| Wall clock (s) | `60` |
+| End | `2027-01-02T13:29:34Z` |
+| Wall clock | `301` |
+| Wall clock (s) | `18112` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -147,6 +147,7 @@ Correction: REQ-002 to REQ-004 markers first carried the commit time. They now c
 - Self-corrections: 4 (2027-01-02T08:28:42Z)
 - Complete: P4 (2027-01-02T08:28:42Z)
 
+- P4 closed: 2027-01-02T13:29:34Z
 ---
 
 ## Summary
@@ -154,8 +155,8 @@ Correction: REQ-002 to REQ-004 markers first carried the commit time. They now c
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `29` |
-| Total wall clock (s) | `1799` |
+| Total wall clock | `330` |
+| Total wall clock (s) | `19851` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -163,3 +164,5 @@ Correction: REQ-002 to REQ-004 markers first carried the commit time. They now c
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `4` |
 | Phases skipped | `none` |
+- CI duration: 92s (run 53302210662, 2027-01-02T13:30:21Z)
+- Merged: PR #23 (2027-01-02T13:29:34Z)
