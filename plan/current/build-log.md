@@ -73,3 +73,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-001 (2027-01-02T13:32:31Z): compare.test.ts cannot import compare.js
 - GREEN: REQ-001 (2027-01-02T13:33:00Z)
 - Done: REQ-001 (code, primary, low, 2027-01-02T13:33:00Z): toggleCompare, cleanCompare, ViewState.compare, and the cmp URL key
+
+- In progress: REQ-002 test-writer (2027-01-02T13:33:21Z)
+- RED: REQ-002 (2027-01-02T13:33:21Z): compareTable is not exported
+- GREEN: REQ-002 (2027-01-02T13:33:54Z)
+- Done: REQ-002 (code, primary, low, 2027-01-02T13:33:54Z): compareTable with 16 attribute rows and best-cell marks

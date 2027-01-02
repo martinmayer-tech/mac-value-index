@@ -1,10 +1,15 @@
 import {beforeAll, describe, expect, it} from 'vitest';
 
-import {MAX_COMPARE, toggleCompare} from './compare.js';
+import {compareTable, MAX_COMPARE, toggleCompare} from './compare.js';
 import {buildRankingData} from './ranking-data.js';
 import type {RankingData} from './ranking-data.js';
 import {fixtureHistory, fixtureResults} from './test-fixture.js';
-import {decodeViewState, encodeViewState} from './view-state.js';
+import {
+  decodeViewState,
+  defaultViewState,
+  encodeViewState,
+  rankedFigures,
+} from './view-state.js';
 
 let data: RankingData;
 
@@ -29,5 +34,53 @@ describe('req-001-compare-state: compare set', () => {
     expect(
       decodeViewState(`cmp=${[a, b, c, d, e].join(',')}`, data).compare,
     ).toEqual([a, b, c, d]);
+  });
+});
+
+describe('req-002-compare-table: rows and best cells', () => {
+  const figuresOf = () => {
+    const state = defaultViewState(data);
+    return rankedFigures(data, state.weighting, state.custom);
+  };
+  const rowOf = (table: ReturnType<typeof compareTable>, label: string) => {
+    const row = table.rows.find(candidate => candidate.label === label);
+    if (row === undefined) {
+      throw new Error(`No ${label} row`);
+    }
+    return row;
+  };
+
+  it('AC-1: marks the cheapest price and the highest value score', () => {
+    const ids = data.rows.slice(0, 3).map(row => row.id);
+    const table = compareTable(data, figuresOf(), data.defaultProfileId, ids);
+    expect(table.columns.map(column => column.id)).toEqual(ids);
+    const prices = table.columns.map(column => column.priceGbp);
+    const price = rowOf(table, 'Price');
+    const cheapest = Math.min(...prices);
+    expect(price.cells.map(cell => cell.best)).toEqual(
+      prices.map(value => value === cheapest),
+    );
+    const figures = figuresOf();
+    const values = ids.map(id => figures.get(id)?.valueScore ?? 0);
+    const top = Math.max(...values);
+    expect(rowOf(table, 'Value score').cells.map(cell => cell.best)).toEqual(
+      values.map(value => value === top),
+    );
+    expect(rowOf(table, 'Rank').cells.map(cell => cell.text)).toEqual(
+      ids.map(id => String(figures.get(id)?.rank)),
+    );
+    for (const label of ['Change', 'Memory', 'Storage', 'Seller']) {
+      expect(rowOf(table, label).cells).toHaveLength(3);
+    }
+  });
+
+  it('AC-2: marks nothing for one column', () => {
+    const [first] = data.rows;
+    const table = compareTable(data, figuresOf(), data.defaultProfileId, [
+      first?.id ?? '',
+    ]);
+    expect(table.rows.flatMap(row => row.cells).some(cell => cell.best)).toBe(
+      false,
+    );
   });
 });
