@@ -77,7 +77,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: REQ-002 test-writer (2027-01-02T16:39:00Z)
 - RED: REQ-002 (2027-01-02T16:39:44Z): the 2 watchlist e2e tests fail with no Watch toggle or status
 - GREEN: REQ-002 (2027-01-02T16:42:23Z)
-- Done: REQ-002 (code, primary, low, 2027-01-02T16:42:23Z): a Watch toggle per row with aria-pressed, a watch bar with the status line and a Watched only checkbox, and a note when storage fails
+- Done: REQ-002 (code, primary, low, 2027-01-02T16:42:23Z): a Watch toggle per row and a watch bar. The bar holds the status line, a Watched only checkbox, and a storage note
 
 Correction: the CSS star joined the toggle's accessible name, so the test's /^Watch/ found no button. The star now carries empty alternative text, and the test matches /Watch rank/ (2027-01-02T16:42:23Z)
 
