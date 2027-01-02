@@ -101,11 +101,27 @@ Correction: the real-data screenshot spaced uneven snapshots evenly and showed c
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T14:21:19Z` |
+| End | `2027-01-02T14:24:18Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `179` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P3 (2027-01-02T14:24:18Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T14:24:18Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
