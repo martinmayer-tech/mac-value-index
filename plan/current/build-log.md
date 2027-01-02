@@ -89,3 +89,8 @@ Correction: the first REQ-003 RED run failed on a missing zod import, not on the
 Correction: astro check found profileId on a profile result, which does not exist. Every top 10 entry counted as a pick, and the test oracle shared the fault. Both now read profile.id, and a bound check catches the old count (2027-01-02T14:46:12Z)
 
 Tests run: 56 e2e tests and 4 feed unit tests passed (2027-01-02T14:46:12Z)
+
+- In progress: U4 living docs (2027-01-02T14:46:21Z)
+- RED: U4 (2027-01-02T14:46:21Z): the frontend spec and README name no feed file (0 mentions)
+- GREEN: U4 (2027-01-02T14:46:38Z): the spec and README name both feed files (2 mentions)
+- Done: U4 (docs, primary, low, 2027-01-02T14:46:38Z): ADR-0020, decisions index, frontend spec, README, and component.yml 0.11.0
