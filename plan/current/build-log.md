@@ -82,3 +82,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 Tests run: 59 e2e tests and 78 web unit tests passed (2027-01-02T15:57:49Z)
 
 Observation: /find/ reads 74,821 B with gzip -9, against 62,042 B before 0000008. rrpGbp adds about 300 B. The rest comes from 0000008: a fourth profile's figures and 261 ranked rows instead of 240. Lighthouse /find/ median stays 0.95 over 5 runs (2027-01-02T15:57:49Z)
+
+- In progress: U3 living docs (2027-01-02T15:58:11Z)
+- RED: U3 (2027-01-02T15:58:11Z): the README and frontend spec name no saving against new (0 mentions)
+- GREEN: U3 (2027-01-02T15:58:12Z): the README and frontend spec name the saving (3 mentions)
+- Done: U3 (docs, primary, low, 2027-01-02T15:58:12Z): ADR-0023, decisions index, frontend spec, README, and component.yml 0.13.0

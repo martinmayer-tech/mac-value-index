@@ -195,6 +195,8 @@ Deviations, recorded as the specification asks:
   JavaScript. The frontend imports `@mvi/scoring` for one feature only:
   re-ranking with the reader's own weights. Those ranks are labelled as
   calculated in the browser; published rankings and reports are unchanged.
+- **Saving against new** (ADR-0023). A refurbished listing shows its
+  saving against the same configuration new, where a reference exists.
 - **Profiles** (ADR-0021). Four profiles rank each snapshot, including a
   homelab profile for an always-on container and VM host.
 - **Price drop feed** (ADR-0020). `/feed.xml` (Atom) and
