@@ -59,9 +59,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T14:09:20Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T14:21:19Z` |
+| Wall clock | `11` |
+| Wall clock (s) | `719` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -94,3 +94,19 @@ Correction: the real-data screenshot spaced uneven snapshots evenly and showed c
 
 - In progress: U4 living docs (2027-01-02T14:21:04Z)
 - Done: U4 (docs, primary, low, 2027-01-02T14:21:18Z): ADR-0019, decisions index, frontend spec, README, and component.yml 0.10.0
+- Complete: P2 (2027-01-02T14:21:19Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T14:21:19Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
