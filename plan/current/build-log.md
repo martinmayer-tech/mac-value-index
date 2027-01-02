@@ -88,3 +88,8 @@ Tests run: REQ-002: apps/web 52 passed (2027-01-02T07:14:26Z)
 Deviation: a new high advisory in ws (through @lhci/cli) failed pre-push. A ws override to 8.23.2 joins the run, so pnpm-workspace.yaml and pnpm-lock.yaml join the design paths (2027-01-02T07:25:01Z)
 
 Correction: pre-push found two new high advisories, in ws 8.23.0 and js-yaml 4.3.2. Overrides move them to ws 8.23.4 and js-yaml 4.4.1. The audit now shows only the two accepted domutils ids (2027-01-02T07:25:44Z)
+
+- In progress: REQ-003 data run (2027-01-02T07:27:20Z)
+- RED: REQ-003 (2027-01-02T07:27:20Z): the site's latest snapshot is 2026-12-06
+- GREEN: REQ-003 (2027-01-02T07:27:20Z)
+- Done: REQ-003 (data, primary, low, 2027-01-02T07:27:20Z): 2026-12-28 copied byte-identical from research/2026-12-28. 2027-01-02 collected with 811 listings from 4 sources, no guard failure, no failed source. Validation passed on 26 files. Re-scoring 2027-01-02 gives identical results
