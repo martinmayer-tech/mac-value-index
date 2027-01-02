@@ -68,3 +68,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- In progress: REQ-001 test-writer (2027-01-02T13:32:30Z)
+- RED: REQ-001 (2027-01-02T13:32:31Z): compare.test.ts cannot import compare.js
+- GREEN: REQ-001 (2027-01-02T13:33:00Z)
+- Done: REQ-001 (code, primary, low, 2027-01-02T13:33:00Z): toggleCompare, cleanCompare, ViewState.compare, and the cmp URL key

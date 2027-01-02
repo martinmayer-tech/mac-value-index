@@ -23,6 +23,7 @@ import {
 import {compareScored, scoreListings} from '@mvi/scoring';
 import type {ScoreInput} from '@mvi/scoring';
 
+import {cleanCompare} from './compare.js';
 import {
   conditionLabel,
   deviceClassLabel,
@@ -80,6 +81,8 @@ export interface ViewState {
   readonly minYear: number | null;
   /** Keep only listings whose price fell since the previous snapshot. */
   readonly priceDropsOnly: boolean;
+  /** Listing ids in the compare panel, in the order ticked. */
+  readonly compare: readonly string[];
   readonly sort: SortKey;
   readonly direction: SortDirection;
 }
@@ -119,6 +122,7 @@ export function defaultViewState(data: RankingData): ViewState {
     minGpu: null,
     minYear: null,
     priceDropsOnly: false,
+    compare: [],
     sort: 'rank',
     direction: 'asc',
   };
@@ -223,6 +227,10 @@ export function decodeViewState(query: string, data: RankingData): ViewState {
     minGpu: positiveNumber(params.get('gpu')),
     minYear: positiveNumber(params.get('year')),
     priceDropsOnly: hasPriceHistory(data) && params.get('drop') === '1',
+    compare: cleanCompare(
+      list(params.get('cmp')),
+      new Set(data.rows.map(row => row.id)),
+    ),
     sort: sortKey,
     direction:
       direction === 'asc' || direction === 'desc'
@@ -272,6 +280,9 @@ export function encodeViewState(state: ViewState, data: RankingData): string {
   }
   if (state.priceDropsOnly) {
     params.set('drop', '1');
+  }
+  if (state.compare.length > 0) {
+    params.set('cmp', state.compare.join(','));
   }
   if (state.sort !== 'rank' || state.direction !== 'asc') {
     params.set('sort', state.sort);
