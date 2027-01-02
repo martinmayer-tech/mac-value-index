@@ -101,9 +101,9 @@ Decision: ADR-0018 records the 4-listing limit, the cmp key, and the Best marks 
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T13:37:55Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T13:47:45Z` |
+| Wall clock | `9` |
+| Wall clock (s) | `590` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -114,3 +114,19 @@ Decision: ADR-0018 records the 4-listing limit, the cmp key, and the Best marks 
 Correction: the real-data panel marked Best in every cell of a fully tied row, read "Up to below 7B", and gave no way to tell 3 Mac mini columns apart. A full tie now marks nothing, llmClassText names the smallest class plainly in the panel and the details row, and each column shows its hardware, memory, and storage (2027-01-02T13:43:35Z)
 
 Tests run: 68 unit tests and 49 e2e tests passed (2027-01-02T13:43:35Z)
+- Complete: P3 (2027-01-02T13:47:45Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T13:47:45Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
