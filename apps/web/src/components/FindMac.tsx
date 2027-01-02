@@ -47,6 +47,12 @@ import {
   weightsInUse,
 } from '../lib/view-state.js';
 import type {RankedFigures, SortKey, ViewState} from '../lib/view-state.js';
+import {
+  parseWatchlist,
+  toggleWatch,
+  WATCHLIST_KEY,
+  watchSummary,
+} from '../lib/watchlist.js';
 
 interface Props {
   /** Figures arrive packed, to keep the props small (ADR-0024). */
@@ -380,6 +386,28 @@ export function FindMac({wire}: Props): JSX.Element {
   const [hydrated, setHydrated] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+  // The watchlist stays in this browser and out of the URL (ADR-0025).
+  const [watched, setWatched] = useState<readonly string[]>([]);
+  const [watchedOnly, setWatchedOnly] = useState(false);
+  const [storageFailed, setStorageFailed] = useState(false);
+  useEffect(() => {
+    try {
+      setWatched(parseWatchlist(window.localStorage.getItem(WATCHLIST_KEY)));
+    } catch {
+      setStorageFailed(true);
+    }
+  }, []);
+  const toggleWatched = (id: string): void => {
+    const next = toggleWatch(watched, id);
+    setWatched(next);
+    try {
+      window.localStorage.setItem(WATCHLIST_KEY, JSON.stringify(next));
+    } catch {
+      setStorageFailed(true);
+    }
+  };
+  const watchedSet = new Set(watched);
+  const watch = watchSummary(data, watched);
   const options = useMemo(() => filterOptions(data), [data]);
   const columns = useMemo(() => columnsFor(data), [data]);
   const columnCount = columns.length + 2;
@@ -459,9 +487,12 @@ export function FindMac({wire}: Props): JSX.Element {
     (state.priceDropsOnly ? 1 : 0);
   const advancedActive = advancedCount > 0;
 
+  const matching =
+    watchedOnly && watched.length > 0
+      ? view.rows.filter(row => watchedSet.has(row.id))
+      : view.rows;
   // Without JavaScript every row is shown; once interactive, the first page.
-  const shown =
-    !hydrated || showAll ? view.rows : view.rows.slice(0, PAGE_SIZE);
+  const shown = !hydrated || showAll ? matching : matching.slice(0, PAGE_SIZE);
 
   return (
     <div class="find" data-hydrated={hydrated ? 'true' : 'false'}>
@@ -890,8 +921,41 @@ export function FindMac({wire}: Props): JSX.Element {
         />
       )}
 
+      {hydrated && (watched.length > 0 || storageFailed) && (
+        <div class="watch-bar">
+          {watched.length > 0 && (
+            <p data-testid="watch-status">
+              {watch.listed} watched{' '}
+              {watch.listed === 1 ? 'listing' : 'listings'}
+              {hasPriceHistory(data) && `, ${watch.drops} with a price drop`}
+              {watch.listed < watched.length &&
+                `. ${watched.length - watch.listed} no longer listed`}
+              .
+            </p>
+          )}
+          {watched.length > 0 && (
+            <label class="check">
+              <input
+                type="checkbox"
+                id="find-watched"
+                checked={watchedOnly}
+                onChange={event => {
+                  setWatchedOnly(event.currentTarget.checked);
+                }}
+              />
+              Watched only
+            </label>
+          )}
+          {storageFailed && (
+            <p>
+              This browser does not let the site save the watchlist, so it lasts
+              for this visit only.
+            </p>
+          )}
+        </div>
+      )}
       <p class="ranking-status" role="status" aria-live="polite">
-        {view.rows.length} of {view.total} listings match, ranked by{' '}
+        {matching.length} of {view.total} listings match, ranked by{' '}
         <strong>{weightingName}</strong>. Rank is always among all {view.total}{' '}
         listings, even when filtered.
         {isCustom &&
@@ -1050,6 +1114,21 @@ export function FindMac({wire}: Props): JSX.Element {
                         for rank {figures.rank}, {row.model}
                       </span>
                     </button>
+                    <button
+                      type="button"
+                      class="watch-toggle"
+                      disabled={!hydrated}
+                      aria-pressed={watchedSet.has(row.id)}
+                      onClick={() => {
+                        toggleWatched(row.id);
+                      }}
+                    >
+                      Watch
+                      <span class="visually-hidden">
+                        {' '}
+                        rank {figures.rank}, {row.model}
+                      </span>
+                    </button>
                   </td>
                 </tr>
                 {open ? (
@@ -1071,7 +1150,7 @@ export function FindMac({wire}: Props): JSX.Element {
           })}
         </tbody>
       </table>
-      {hydrated && !showAll && view.rows.length > PAGE_SIZE && (
+      {hydrated && !showAll && matching.length > PAGE_SIZE && (
         <p>
           <button
             type="button"
@@ -1080,7 +1159,7 @@ export function FindMac({wire}: Props): JSX.Element {
               setShowAll(true);
             }}
           >
-            Show all {view.rows.length} matches
+            Show all {matching.length} matches
           </button>
         </p>
       )}

@@ -11,6 +11,7 @@ import {
   OLDER,
   profile,
   rankedIds,
+  previousListing,
   results,
 } from './fixture.js';
 
@@ -246,6 +247,59 @@ test.describe('Listing pages', () => {
     );
     expect(new Set(built)).toEqual(ranked);
     await page.goto(`listing/${DROPPED}/`);
+    const {violations} = await new AxeBuilder({page})
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(violations.map(violation => violation.id)).toEqual([]);
+  });
+});
+
+test.describe('Watchlist', () => {
+  const DROPPED = '929b0237a33eb2ef';
+
+  test('req-002-watch-controls AC-1: watched rows persist and filter', async ({
+    page,
+  }) => {
+    await openFind(page);
+    const ids = rankedIds(DEFAULT).slice(0, 2);
+    for (const id of ids) {
+      const toggle = page
+        .locator(`tr.row[data-listing-id="${id}"]`)
+        .getByRole('button', {name: /Watch rank/});
+      await toggle.click();
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    }
+    await page.reload();
+    await waitForIsland(page);
+    for (const id of ids) {
+      await expect(
+        page
+          .locator(`tr.row[data-listing-id="${id}"]`)
+          .getByRole('button', {name: /Watch rank/}),
+      ).toHaveAttribute('aria-pressed', 'true');
+    }
+    await page.getByLabel('Watched only').check();
+    await expect(page.locator('tr.row')).toHaveCount(2);
+    expect(new URL(page.url()).search).not.toMatch(/watch/);
+  });
+
+  test('req-002-watch-controls AC-2: the status counts watched drops', async ({
+    page,
+  }) => {
+    const steady = rankedIds(DEFAULT).find(id => {
+      const before = previousListing(id);
+      return before?.priceGbp === listing(id).priceGbp;
+    });
+    await page.addInitScript(
+      ([key, value]) => {
+        window.localStorage.setItem(key ?? '', value ?? '');
+      },
+      ['mvi-watchlist-v1', JSON.stringify([DROPPED, steady])],
+    );
+    await openFind(page);
+    await expect(page.getByTestId('watch-status')).toContainText(
+      '2 watched listings, 1 with a price drop',
+    );
     const {violations} = await new AxeBuilder({page})
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();

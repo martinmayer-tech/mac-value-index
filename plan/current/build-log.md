@@ -73,3 +73,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-001 (2027-01-02T16:38:17Z): watchlist.test.ts cannot import watchlist.js
 - GREEN: REQ-001 (2027-01-02T16:38:43Z)
 - Done: REQ-001 (code, primary, low, 2027-01-02T16:38:43Z): parseWatchlist, toggleWatch, and watchSummary, with a 50-id cap. astro check passes
+
+- In progress: REQ-002 test-writer (2027-01-02T16:39:00Z)
+- RED: REQ-002 (2027-01-02T16:39:44Z): the 2 watchlist e2e tests fail with no Watch toggle or status
+- GREEN: REQ-002 (2027-01-02T16:42:23Z)
+- Done: REQ-002 (code, primary, low, 2027-01-02T16:42:23Z): a Watch toggle per row with aria-pressed, a watch bar with the status line and a Watched only checkbox, and a note when storage fails
+
+Correction: the CSS star joined the toggle's accessible name, so the test's /^Watch/ found no button. The star now carries empty alternative text, and the test matches /Watch rank/ (2027-01-02T16:42:23Z)
+
+Tests run: 61 e2e tests passed (2027-01-02T16:42:23Z)
