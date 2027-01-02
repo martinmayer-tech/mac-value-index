@@ -84,3 +84,8 @@ Correction: the AC-1 test asked for 99.611 to 3 places. 94.86833 x 1.05 gives 99
 Correction: at 390 px the 720-unit chart shrank its labels to about 5 px. A scroll region failed the no-noninteractive-tabindex lint, so the page now carries a wide and a narrow build-time chart, and CSS shows one (2027-01-02T17:25:00Z)
 
 Tests run: ci:local passed, with 364 unit tests and 63 e2e tests (2027-01-02T17:25:00Z)
+
+- In progress: U3 living docs (2027-01-02T17:25:23Z)
+- RED: U3 (2027-01-02T17:25:23Z): the README and frontend spec name no market trend (0 mentions)
+- GREEN: U3 (2027-01-02T17:25:24Z): the README and frontend spec name the market trend (2 mentions)
+- Done: U3 (docs, primary, low, 2027-01-02T17:25:24Z): ADR-0026, decisions index, frontend spec, README, and component.yml 0.15.0

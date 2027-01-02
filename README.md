@@ -195,6 +195,8 @@ Deviations, recorded as the specification asks:
   JavaScript. The frontend imports `@mvi/scoring` for one feature only:
   re-ranking with the reader's own weights. Those ranks are labelled as
   calculated in the browser; published rankings and reports are unchanged.
+- **Market trend** (ADR-0026). `/market/` charts a like-for-like price index
+  per form factor across snapshots, with every figure in a table.
 - **Watchlist** (ADR-0025). The find island keeps watched listings in the
   browser, with a Watched only filter and a count of watched price drops.
 - **Saving against new** (ADR-0023). A refurbished listing shows its
