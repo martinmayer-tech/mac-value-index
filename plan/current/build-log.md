@@ -26,11 +26,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T16:37:03Z` |
+| End | `2027-01-02T16:37:34Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `31` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Design confirmed: agent (2027-01-02T16:37:34Z)
+- Complete: P0 (2027-01-02T16:37:34Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T16:37:34Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-orchestrator |
+| Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
