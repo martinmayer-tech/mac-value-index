@@ -70,3 +70,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 
 Correction: the plan commit landed with two consistency findings on the concurrency table. The agent fixed both (2027-01-02T08:02:20Z)
+
+- In progress: REQ-001 test-writer (2027-01-02T08:03:06Z)
+- RED: REQ-001 (2027-01-02T08:03:06Z): the test cannot import price-history.js
+- GREEN: REQ-001 (2027-01-02T08:03:06Z)
+- Done: REQ-001 (code, primary, low, 2027-01-02T08:03:06Z): priceSeries and priceSummary with 6 tests
