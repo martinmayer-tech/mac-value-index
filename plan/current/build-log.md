@@ -94,3 +94,5 @@ Tests run: 56 e2e tests and 4 feed unit tests passed (2027-01-02T14:46:12Z)
 - RED: U4 (2027-01-02T14:46:21Z): the frontend spec and README name no feed file (0 mentions)
 - GREEN: U4 (2027-01-02T14:46:38Z): the spec and README name both feed files (2 mentions)
 - Done: U4 (docs, primary, low, 2027-01-02T14:46:38Z): ADR-0020, decisions index, frontend spec, README, and component.yml 0.11.0
+
+Correction: ci:local failed the home quick search e2e test once. The island rewrote the query as form=desktop&price=1500 before the check, and the test expected price first. It now checks each parameter, and 5 repeats pass. The fault predates this run (2027-01-02T14:51:15Z)

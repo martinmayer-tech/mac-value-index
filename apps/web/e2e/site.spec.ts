@@ -117,9 +117,15 @@ test.describe('home page', () => {
     await page.getByLabel('Budget up to (£)').fill('1500');
     await page.getByLabel('Type').selectOption('desktop');
     await page.getByRole('button', {name: 'Find', exact: true}).click();
-    await expect(page).toHaveURL(
-      /\/mac-value-index\/find\/\?price=1500.*form=desktop/,
-    );
+    // The island can rewrite the query in its own key order once it loads.
+    await expect(page).toHaveURL(url => {
+      const params = new URL(url).searchParams;
+      return (
+        url.pathname === '/mac-value-index/find/' &&
+        params.get('price') === '1500' &&
+        params.get('form') === 'desktop'
+      );
+    });
     await waitForIsland(page);
     await expect(page.getByLabel('Maximum price (£)')).toHaveValue('1500');
     const ids = await shownIds(page);
