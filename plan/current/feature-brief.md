@@ -77,6 +77,6 @@ No change.
 
 ## Acceptance Criteria
 
-- [ ] The chart draws the price series with a title per point, and breaks the line where the listing was not listed.
+- [ ] The chart draws the price series with a title per point, and breaks the line where no seller listed it.
 - [ ] Each ranked listing has a page with price, change, chart, price table, scores per profile, benchmarks, and source.
 - [ ] The find details row, the compare panel, and the top 10 link to the page.
