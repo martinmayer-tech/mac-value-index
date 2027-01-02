@@ -78,3 +78,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-002 (2027-01-02T14:43:09Z): renderAtom is not exported from price-feed.js
 - GREEN: REQ-002 (2027-01-02T14:43:32Z)
 - Done: REQ-002 (code, primary, low, 2027-01-02T14:43:32Z): renderAtom writes Atom 1.0 with absolute links and escaped text. jsdom parses it in the test
+
+- In progress: REQ-003 test-writer (2027-01-02T14:43:55Z)
+- RED: REQ-003 (2027-01-02T14:43:59Z): the 2 feed e2e tests fail with no feed files or links
+- GREEN: REQ-003 (2027-01-02T14:46:12Z)
+- Done: REQ-003 (code, primary, low, 2027-01-02T14:46:12Z): feed.xml and price-drops.json endpoints, the head alternate link, and footer links. The real build gives 3 drops and 7 picks
+
+Correction: the first REQ-003 RED run failed on a missing zod import, not on the missing files. The test now checks the JSON with no new dependency, and the rerun failed for the stated reason (2027-01-02T14:46:12Z)
+
+Correction: astro check found profileId on a profile result, which does not exist. Every top 10 entry counted as a pick, and the test oracle shared the fault. Both now read profile.id, and a bound check catches the old count (2027-01-02T14:46:12Z)
+
+Tests run: 56 e2e tests and 4 feed unit tests passed (2027-01-02T14:46:12Z)

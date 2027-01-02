@@ -85,7 +85,7 @@ export function feedEntries(
   const picks = data.profiles.flatMap(profile => {
     const before = new Set(
       (
-        previous.profiles.find(result => result.profileId === profile.id)
+        previous.profiles.find(result => result.profile.id === profile.id)
           ?.ranking ?? []
       )
         .filter(ranked => ranked.rank <= TOP)

@@ -25,7 +25,7 @@ beforeAll(async () => {
 const topTen = (results: SiteResults, profileId: string): Set<string> =>
   new Set(
     (
-      results.profiles.find(result => result.profileId === profileId)
+      results.profiles.find(result => result.profile.id === profileId)
         ?.ranking ?? []
     )
       .filter(entry => entry.rank <= 10)
@@ -63,6 +63,8 @@ describe('req-001-feed-entries: drops and picks', () => {
       });
     });
     expect(picks).toHaveLength(expected.length);
+    // Most of the previous top 10 stays, so picks stay well under 10 per profile.
+    expect(picks.length).toBeLessThan(data.profiles.length * 10);
     expect(feedEntries(buildRankingData(previous), null)).toEqual([]);
   });
 });
