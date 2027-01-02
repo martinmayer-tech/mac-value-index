@@ -22,6 +22,7 @@
 | [ADR-0014](adr/0014-component-docs-outside-src-are-p1-artifacts.md)   | Treat component docs outside src/ as P1 artifacts                  | accepted |
 | [ADR-0015](adr/0015-hide-a-class-below-20-listings.md)                | Hide a new device class below 20 ranked listings                   | accepted |
 | [ADR-0016](adr/0016-park-pc-sources-and-aim-for-commercial-parity.md) | Park PC sources and aim for commercial parity                      | accepted |
+| [ADR-0017](adr/0017-derive-price-history-in-the-site-build.md)        | Derive price history in the site build                             | accepted |
 
 ## Status key
 

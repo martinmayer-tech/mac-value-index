@@ -96,3 +96,10 @@ Correction: unchecking the drops box closes More filters, as for the other advan
 - Done: REQ-004 (code, primary, low, 2027-01-02T08:08:21Z): Lowest seen flag in the table. The home page top 10 notes drops and the lowest price
 
 Tests run: apps/web 62 unit tests and 46 e2e tests passed (2027-01-02T08:08:21Z)
+
+Decision: ADR-0017 records deriving price history in the site build (2027-01-02T08:09:08Z)
+
+- In progress: U5 living docs (2027-01-02T08:09:08Z)
+- RED: U5 (2027-01-02T08:09:08Z): the frontend spec and README describe no price history
+- GREEN: U5 (2027-01-02T08:09:08Z)
+- Done: U5 (docs, primary, low, 2027-01-02T08:09:08Z): ADR-0017, the decisions index, the frontend spec, the README, and apps/web/component.yml 0.8.0
