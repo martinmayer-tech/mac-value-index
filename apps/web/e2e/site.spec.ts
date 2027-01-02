@@ -141,6 +141,61 @@ test.describe('req-002-data-age: collection date in the footer', () => {
   }
 });
 
+test.describe('Price history', () => {
+  // Default rank 8. Its price fell from £1,659 to £1,609 between snapshots.
+  const DROPPED = '929b0237a33eb2ef';
+
+  test('req-002-change-column AC-1, req-004-lowest-seen AC-1: the table shows the change and the lowest price', async ({
+    page,
+  }) => {
+    await openFind(page);
+    const row = page.locator(`tr.row[data-listing-id="${DROPPED}"]`);
+    await expect(row.locator('td[data-label="Change"]')).toHaveText('-£50');
+    await expect(row.locator('td[data-label="Notes"]')).toContainText(
+      'Lowest seen',
+    );
+  });
+
+  test('req-002-change-column AC-2: drop=1&sort=change shows only the drops', async ({
+    page,
+  }) => {
+    await openFind(page, '?drop=1&sort=change');
+    await expect(page.locator('#find-drops')).toBeChecked();
+    expect(await shownIds(page)).toHaveLength(10);
+    await expect(
+      page.locator('.ranking-table td[data-label="Change"]'),
+    ).toHaveText(Array.from({length: 10}, () => '-£50'));
+    await page.locator('#find-drops').uncheck();
+    await expect(page).not.toHaveURL(/drop=1/);
+    await openMoreFilters(page);
+    await page.locator('#find-drops').check();
+    await expect(page).toHaveURL(/drop=1/);
+  });
+
+  test('req-003-history-details AC-1: details list the price in each snapshot', async ({
+    page,
+  }) => {
+    await openFind(page);
+    const row = page.locator(`tr.row[data-listing-id="${DROPPED}"]`);
+    await row.getByRole('button', {name: /Details/}).click();
+    const history = page.getByTestId('price-history');
+    await expect(history).toContainText(new RegExp(`${OLDER}\\s*£1,659`));
+    await expect(history).toContainText(new RegExp(`${LATEST}\\s*£1,609`));
+    await expect(history).toContainText(
+      new RegExp(`Lowest seen\\s*£1,609 on ${LATEST}`),
+    );
+  });
+
+  test('req-004-lowest-seen AC-2: the home page top 10 notes the drop', async ({
+    page,
+  }) => {
+    await page.goto('');
+    await expect(page.getByTestId('top10-change')).toHaveText(
+      `Down £50 since ${OLDER}. Lowest price seen.`,
+    );
+  });
+});
+
 test.describe('Find a Mac', () => {
   test('makes no network request beyond its own origin', async ({page}) => {
     const external: string[] = [];
@@ -190,7 +245,10 @@ test.describe('Find a Mac', () => {
     }
     const first = profile('memory-heavy').ranking[0];
     await expect(
-      page.locator('.ranking-table tr.row').first().locator('td').nth(8),
+      page
+        .locator('.ranking-table tr.row')
+        .first()
+        .locator('td[data-label="Value score"]'),
     ).toHaveText((first?.valueScore ?? 0).toFixed(2));
   });
 

@@ -75,3 +75,24 @@ Correction: the plan commit landed with two consistency findings on the concurre
 - RED: REQ-001 (2027-01-02T08:03:06Z): the test cannot import price-history.js
 - GREEN: REQ-001 (2027-01-02T08:03:06Z)
 - Done: REQ-001 (code, primary, low, 2027-01-02T08:03:06Z): priceSeries and priceSummary with 6 tests
+
+- In progress: REQ-002 test-writer (2027-01-02T08:08:21Z)
+- RED: REQ-002 (2027-01-02T08:08:21Z): not run on its own. Tests and code landed in one step
+- GREEN: REQ-002 (2027-01-02T08:08:21Z)
+- Done: REQ-002 (code, primary, low, 2027-01-02T08:08:21Z): Change column, sort key change with no-value rows last, and the drops filter with URL key drop=1
+
+Correction: the plan counted 12 drops across all fixture listings. The table holds ranked listings only, with 10 drops and 9 new. The agent corrected the requirement and tests (2027-01-02T08:08:21Z)
+
+Correction: unchecking the drops box closes More filters, as for the other advanced filters. The e2e test reopens it (2027-01-02T08:08:21Z)
+
+- In progress: REQ-003 test-writer (2027-01-02T08:08:21Z)
+- RED: REQ-003 (2027-01-02T08:08:21Z): not run on its own. Tests and code landed in one step
+- GREEN: REQ-003 (2027-01-02T08:08:21Z)
+- Done: REQ-003 (code, primary, low, 2027-01-02T08:08:21Z): the details row lists the price per snapshot and the lowest price seen
+
+- In progress: REQ-004 test-writer (2027-01-02T08:08:21Z)
+- RED: REQ-004 (2027-01-02T08:08:21Z): not run on its own. Tests and code landed in one step
+- GREEN: REQ-004 (2027-01-02T08:08:21Z)
+- Done: REQ-004 (code, primary, low, 2027-01-02T08:08:21Z): Lowest seen flag in the table. The home page top 10 notes drops and the lowest price
+
+Tests run: apps/web 62 unit tests and 46 e2e tests passed (2027-01-02T08:08:21Z)
