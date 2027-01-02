@@ -48,6 +48,15 @@ export async function fixtureResults(): Promise<SiteResults> {
   return latest.results;
 }
 
+/** The earlier fixture snapshot's results. */
+export async function fixturePreviousResults(): Promise<SiteResults> {
+  const [, previous] = await loadSnapshots(FIXTURE_RESULTS_DIR);
+  if (previous === undefined) {
+    throw new Error('The site fixture has no earlier snapshot.');
+  }
+  return previous.results;
+}
+
 /** Price history across both fixture snapshots. */
 export async function fixtureHistory(): Promise<PriceSeries> {
   const snapshots = await loadSnapshots(FIXTURE_RESULTS_DIR);

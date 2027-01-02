@@ -68,3 +68,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- In progress: REQ-001 test-writer (2027-01-02T14:42:11Z)
+- RED: REQ-001 (2027-01-02T14:42:13Z): price-feed.test.ts cannot import price-feed.js
+- GREEN: REQ-001 (2027-01-02T14:42:48Z)
+- Done: REQ-001 (code, primary, low, 2027-01-02T14:42:48Z): feedEntries lists drops largest first, then new top 10 picks per profile, with stable ids
