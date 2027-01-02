@@ -91,3 +91,6 @@ Correction: axe flagged target-size on the compare header links. Each link now t
 Tests run: 54 e2e tests passed (2027-01-02T14:15:45Z)
 
 Correction: the real-data screenshot spaced uneven snapshots evenly and showed captions with missing spaces. The x axis now follows the calendar, and the captions use template strings (2027-01-02T14:17:09Z)
+
+- In progress: U4 living docs (2027-01-02T14:21:04Z)
+- Done: U4 (docs, primary, low, 2027-01-02T14:21:18Z): ADR-0019, decisions index, frontend spec, README, and component.yml 0.10.0
