@@ -11,6 +11,7 @@ import {
   OLDER,
   profile,
   rankedIds,
+  older,
   previousListing,
   results,
 } from './fixture.js';
@@ -247,6 +248,62 @@ test.describe('Listing pages', () => {
     );
     expect(new Set(built)).toEqual(ranked);
     await page.goto(`listing/${DROPPED}/`);
+    const {violations} = await new AxeBuilder({page})
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(violations.map(violation => violation.id)).toEqual([]);
+  });
+});
+
+test.describe('Market trend', () => {
+  function rankedForms(snapshot: typeof results): string[] {
+    const ranked = new Set(
+      snapshot.profiles
+        .find(result => result.profile.id === snapshot.defaultProfileId)
+        ?.ranking.map(entry => entry.listingId),
+    );
+    return [
+      ...new Set(
+        snapshot.listings
+          .filter(candidate => ranked.has(candidate.id))
+          .map(candidate => candidate.formFactor),
+      ),
+    ];
+  }
+
+  test('req-002-trend-page AC-1: a line per form factor and a table row per point', async ({
+    page,
+  }) => {
+    await page.goto('market/');
+    const forms = rankedForms(results);
+    const points = forms.length + rankedForms(older).length;
+    await expect(page.locator('.trend-wide .trend-line')).toHaveCount(
+      forms.length,
+    );
+    await expect(
+      page.getByTestId('trend-table').locator('tbody tr'),
+    ).toHaveCount(points);
+    for (const form of forms) {
+      await expect(page.getByTestId('trend-legend')).toContainText(
+        form.charAt(0).toUpperCase() + form.slice(1),
+      );
+    }
+    await expect(
+      page.getByRole('navigation', {name: 'Main'}).getByRole('link', {
+        name: 'Market',
+      }),
+    ).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('req-002-trend-page AC-2: the method note, no script, and axe', async ({
+    page,
+  }) => {
+    await page.goto('market/');
+    await expect(page.getByTestId('trend-method')).toContainText(
+      'same listing',
+    );
+    await expect(page.getByTestId('trend-method')).toContainText('mix');
+    await expect(page.locator('script')).toHaveCount(0);
     const {violations} = await new AxeBuilder({page})
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();

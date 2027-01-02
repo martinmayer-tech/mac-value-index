@@ -1154,3 +1154,91 @@ abbr[title] {
 .watch-bar p {
   margin: 0;
 }
+
+/* Market trend (ADR-0026). Colour follows the form factor. */
+.trend-laptop {
+  --trend-colour: var(--series-new);
+}
+
+.trend-desktop {
+  --trend-colour: var(--series-apple);
+}
+
+.trend-other {
+  --trend-colour: var(--series-third);
+}
+
+.trend-figure {
+  margin: 0 0 1.5rem;
+}
+
+.trend-chart {
+  display: block;
+  width: 100%;
+  max-width: 45rem;
+  height: auto;
+}
+
+/* The wide chart's labels shrink past reading size below 40rem. */
+.trend-chart.trend-narrow {
+  display: none;
+}
+
+@media (width < 40rem) {
+  .trend-chart.trend-wide {
+    display: none;
+  }
+
+  .trend-chart.trend-narrow {
+    display: block;
+  }
+}
+
+.trend-chart .trend-line {
+  fill: none;
+  stroke: var(--trend-colour);
+  stroke-width: 2;
+}
+
+.trend-chart .trend-point {
+  fill: var(--trend-colour);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.trend-chart .trend-grid {
+  stroke: var(--line);
+}
+
+.trend-chart .trend-base {
+  stroke: var(--line-strong);
+}
+
+.trend-chart .trend-label {
+  fill: var(--ink-secondary);
+  font-size: 0.8125rem;
+}
+
+.trend-chart .trend-end {
+  font-size: 0.8125rem;
+  fill: var(--ink);
+}
+
+.trend-legend {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  list-style: none;
+}
+
+.trend-legend li::before {
+  display: inline-block;
+  width: 1rem;
+  height: 0.25rem;
+  margin-inline-end: 0.5rem;
+  vertical-align: middle;
+  content: '';
+  background: var(--trend-colour);
+  border-radius: 2px;
+}

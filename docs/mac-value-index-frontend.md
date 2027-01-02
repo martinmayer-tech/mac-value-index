@@ -122,6 +122,9 @@ formatting numbers.
   (`version: 1`) with each price drop, largest first, and each new top 10
   pick per profile (ADR-0020). Each page head links the feed, and the
   footer links both files.
+- `/market/` charts the market trend (ADR-0026). A like-for-like index per
+  form factor follows the same listings across snapshots. A table gives each
+  figure, and the page holds no script.
 - Each row has a **Watch** toggle (ADR-0025). The watchlist lives in local
   storage under `mvi-watchlist-v1`, never in the URL. A watch bar counts
   watched listings and their price drops, and offers a Watched only filter.
