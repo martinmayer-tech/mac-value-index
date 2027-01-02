@@ -10,7 +10,7 @@
 ## Product Layer
 - User stories:
   - US-001: As the maintainer, I see which setting blocks the weekly pull request, so that I fix it in one step.
-  - US-002: As a reader, I see when prices were collected on every page, so that I judge how current they are.
+  - US-002: As a reader, I see the collection date on every page, so that I judge how current the prices are.
   - US-003: As a reader, I see prices from this week, so that the picks are still on sale.
 - Acceptance criteria confirmed: 4
 - Constraints: north star Limits. No client JavaScript for the data age. No repository setting change by the agent.
@@ -70,3 +70,5 @@ None
 | REQ-001 - research-failure-message | ravintio-implement | Workflow text with a shell test |
 | REQ-002 - data-age | ravintio-implement | Layout change with e2e |
 | REQ-003 - current-snapshot | ravintio-implement | Data run with validation |
+
+Agent confirmed against plan/north-star.md: yes // Date and Time confirmed: 02 Jan 2027 @ 07:11 AM UTC

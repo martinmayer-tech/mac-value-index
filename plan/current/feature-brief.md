@@ -17,7 +17,7 @@ Commercial price trackers show current prices. The site shows prices from 2026-1
 | Feature | User Stories | Priority | Wave |
 |---------|-------------|----------|------|
 | Actionable research failure | As the maintainer, I see which setting blocks the weekly pull request, so that I fix it in one step | must-have | 1 |
-| Data age on every page | As a reader, I see when prices were collected on every page, so that I judge how current they are | must-have | 1 |
+| Data age on every page | As a reader, I see the collection date on every page, so that I judge how current the prices are.| must-have | 1 |
 | Current snapshot | As a reader, I see prices from this week, so that the picks are still on sale | must-have | 1 |
 
 ## Target Architecture
