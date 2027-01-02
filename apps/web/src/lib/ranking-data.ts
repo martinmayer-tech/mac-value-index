@@ -14,6 +14,7 @@ import {GPU_BENCHMARK_LABELS} from '@mvi/contracts';
 import {METRIC_KEYS} from '@mvi/contracts/constants';
 
 import type {SiteResults} from './load-results.js';
+import type {PriceSeries} from './price-history.js';
 
 /** One listing's pre-calculated figures under one profile. */
 export interface ProfileFigures {
@@ -60,6 +61,8 @@ export interface RankingRow {
   readonly agent: boolean;
   /** Figures per profile id; absent when excluded under that profile. */
   readonly figures: Readonly<Record<string, ProfileFigures>>;
+  /** Price in each snapshot of `RankingData.historyDates`, or null. */
+  readonly priceHistory: readonly (number | null)[];
 }
 
 export interface ProfileOption {
@@ -71,6 +74,8 @@ export interface ProfileOption {
 
 export interface RankingData {
   readonly snapshotDate: string;
+  /** Snapshot dates behind `RankingRow.priceHistory`, oldest first. */
+  readonly historyDates: readonly string[];
   readonly defaultProfileId: string;
   readonly profiles: readonly ProfileOption[];
   /** Model class labels, smallest first, starting with the "below" label. */
@@ -98,8 +103,21 @@ function trim(value: number): number {
   return Math.round(value * 10_000) / 10_000;
 }
 
-/** Builds the island payload: listings ranked under at least one profile. */
-export function buildRankingData(results: SiteResults): RankingData {
+/**
+ * Builds the island payload: listings ranked under at least one profile.
+ * `history` covers every snapshot up to this one. Without it, the payload
+ * holds this snapshot's prices only.
+ */
+export function buildRankingData(
+  results: SiteResults,
+  history?: PriceSeries,
+): RankingData {
+  const historyDates = history?.dates ?? [results.snapshotDate];
+  if (historyDates.at(-1) !== results.snapshotDate) {
+    throw new Error(
+      `Price history ends on ${historyDates.at(-1) ?? 'no date'}, not ${results.snapshotDate}.`,
+    );
+  }
   const figures = new Map<string, Record<string, ProfileFigures>>();
   for (const result of results.profiles) {
     for (const entry of result.ranking) {
@@ -160,6 +178,7 @@ export function buildRankingData(results: SiteResults): RankingData {
       stable: listing.isStable,
       agent: listing.collectedBy === 'agent',
       figures: perProfile,
+      priceHistory: history?.series.get(listing.id) ?? [listing.priceGbp],
     });
   }
   const defaultProfile = results.profiles.find(
@@ -167,6 +186,7 @@ export function buildRankingData(results: SiteResults): RankingData {
   )?.profile;
   return {
     snapshotDate: results.snapshotDate,
+    historyDates,
     defaultProfileId: results.defaultProfileId,
     modelClasses:
       defaultProfile === undefined

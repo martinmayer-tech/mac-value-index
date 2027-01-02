@@ -23,11 +23,11 @@ As a buyer, I filter to price drops and sort by the largest drop.
 - [ ] AC-1: Column
   - Given the 2-snapshot fixture
   - When the find page loads
-  - Then each row shows its change, and 12 rows show a drop
+  - Then each row shows its change, and 10 ranked rows show a drop
 - [ ] AC-2: Filter and sort
   - Given `?drop=1&sort=change`
   - When the page loads
-  - Then it shows 12 rows, the largest drop first, and the state round-trips
+  - Then it shows 10 rows, the largest drop first, and the state round-trips
 - [ ] AC-3: One snapshot
   - Given a single snapshot
   - When the page loads

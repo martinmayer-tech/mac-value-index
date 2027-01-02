@@ -6,6 +6,8 @@ import type {Results} from '@mvi/contracts';
 
 import {loadSnapshots} from './load-results.js';
 import type {SiteResults} from './load-results.js';
+import {priceSeries} from './price-history.js';
+import type {PriceSeries} from './price-history.js';
 
 export const FIXTURE_RESULTS_DIR = path.join(
   import.meta.dirname,
@@ -44,6 +46,17 @@ export async function fixtureResults(): Promise<SiteResults> {
     throw new Error('The site fixture has no snapshots.');
   }
   return latest.results;
+}
+
+/** Price history across both fixture snapshots. */
+export async function fixtureHistory(): Promise<PriceSeries> {
+  const snapshots = await loadSnapshots(FIXTURE_RESULTS_DIR);
+  return priceSeries(
+    snapshots.map(snapshot => ({
+      date: snapshot.date,
+      listings: snapshot.results.listings,
+    })),
+  );
 }
 
 /**

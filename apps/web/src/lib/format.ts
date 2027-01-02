@@ -88,3 +88,25 @@ export function isStale(date: string, today: string): boolean {
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
+
+/** The price change as readers see it, in text so it never relies on colour. */
+export function changeLabel(summary: {
+  readonly status: 'only' | 'new' | 'returned' | 'down' | 'up' | 'same';
+  readonly changeGbp: number | null;
+}): string {
+  switch (summary.status) {
+    case 'only':
+      return '';
+    case 'new':
+      return 'New';
+    case 'returned':
+      return 'Back';
+    case 'same':
+      return 'No change';
+    case 'down':
+    case 'up': {
+      const change = summary.changeGbp ?? 0;
+      return `${change < 0 ? '-' : '+'}${formatGbp(Math.abs(change))}`;
+    }
+  }
+}

@@ -234,10 +234,10 @@ describe('sorting and the best match', () => {
       'value',
     ] as const) {
       expect(
-        sortRows(data.rows, figures, {sort, direction: 'asc'}),
+        sortRows(data, data.rows, figures, {sort, direction: 'asc'}),
       ).toHaveLength(data.rows.length);
     }
-    const byPrice = sortRows(data.rows, figures, {
+    const byPrice = sortRows(data, data.rows, figures, {
       sort: 'price',
       direction: 'desc',
     });

@@ -6,7 +6,7 @@
 - Ids persist across snapshots. 370 of 395 listings in 2027-01-02 appear in 2026-12-28, and 8 of those changed price.
 - The web build already loads and validates every snapshot in `results/index.json`.
 - The backend `diff` stage lists price changes in the research pull request body. Readers never see it.
-- The e2e fixture holds 2 snapshots. 12 listings drop in price and 12 are new in the later one.
+- The e2e fixture holds 2 snapshots. 12 listings drop in price and 12 are new in the later one. Of the 42 ranked listings, 10 drop and 9 are new.
 
 ## Decisions
 
