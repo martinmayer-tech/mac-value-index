@@ -68,3 +68,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- In progress: REQ-001 test-writer (2027-01-02T17:38:57Z)
+- RED: REQ-001 (2027-01-02T17:38:58Z): offers.test.ts cannot import offers.js
+- GREEN: REQ-001 (2027-01-02T17:39:43Z)
+- Done: REQ-001 (code, primary, low, 2027-01-02T17:39:43Z): offerIndex and offersFor. saving.ts now imports configurationKey from offers.ts. astro check passes

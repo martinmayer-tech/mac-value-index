@@ -1,6 +1,7 @@
 // What a refurbished listing saves against the same configuration new
 // (ADR-0023). Each reference is an observed or seller-stated price.
 
+import {configurationKey} from './offers.js';
 import type {RankingRow} from './ranking-data.js';
 
 export type SavingSource = 'new-listing' | 'stated-original';
@@ -15,12 +16,6 @@ export interface Saving {
 
 /** Cheapest new ranked listing per configuration. */
 export type NewPriceIndex = ReadonlyMap<string, number>;
-
-type Keyed = Pick<RankingRow, 'model' | 'chipLabel' | 'ramGb' | 'ssdGb'>;
-
-function configurationKey(row: Keyed): string {
-  return [row.model, row.chipLabel, row.ramGb, row.ssdGb].join('|');
-}
 
 export function newPriceIndex(rows: readonly RankingRow[]): NewPriceIndex {
   const index = new Map<string, number>();
