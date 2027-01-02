@@ -103,11 +103,27 @@ Correction: ci:local failed the home quick search e2e test once. The island rewr
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T14:55:08Z` |
+| End | `2027-01-02T14:56:21Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `73` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P3 (2027-01-02T14:56:21Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T14:56:21Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
