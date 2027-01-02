@@ -59,9 +59,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T14:41:56Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T14:55:08Z` |
+| Wall clock | `13` |
+| Wall clock (s) | `792` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -96,3 +96,19 @@ Tests run: 56 e2e tests and 4 feed unit tests passed (2027-01-02T14:46:12Z)
 - Done: U4 (docs, primary, low, 2027-01-02T14:46:38Z): ADR-0020, decisions index, frontend spec, README, and component.yml 0.11.0
 
 Correction: ci:local failed the home quick search e2e test once. The island rewrote the query as form=desktop&price=1500 before the check, and the test expected price first. It now checks each parameter, and 5 repeats pass. The fault predates this run (2027-01-02T14:51:15Z)
+- Complete: P2 (2027-01-02T14:55:08Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T14:55:08Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
