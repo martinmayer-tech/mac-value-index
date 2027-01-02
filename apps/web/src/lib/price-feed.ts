@@ -1,7 +1,7 @@
 // Feed entries for the Atom feed and the JSON file (ADR-0020): each price
 // drop since the previous snapshot, then each new top 10 pick per profile.
 
-import {formatStorage} from './format.js';
+import {conditionLabel, formatGbp, formatStorage} from './format.js';
 import type {SiteResults} from './load-results.js';
 import type {RankingData, RankingRow} from './ranking-data.js';
 import {rowPriceSummary} from './view-state.js';
@@ -112,4 +112,64 @@ export function feedEntries(
       );
   });
   return [...drops, ...picks];
+}
+
+export interface FeedOptions {
+  /** The absolute site root, ending in a slash. */
+  readonly siteUrl: string;
+  readonly snapshotDate: string;
+}
+
+function escapeXml(text: string): string {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function entryTitle(item: FeedEntry): string {
+  return item.kind === 'drop'
+    ? `${item.model} down ${formatGbp(Math.abs(item.changeGbp ?? 0))} to ${formatGbp(item.priceGbp)}`
+    : `${item.model} enters the ${item.profileName ?? ''} top 10 at rank ${item.rank ?? ''}`;
+}
+
+function entrySummary(item: FeedEntry): string {
+  const base = `${item.hardware}. ${conditionLabel(item.condition)} from ${item.seller} at ${formatGbp(item.priceGbp)}.`;
+  return item.kind === 'drop'
+    ? `${base} It was ${formatGbp(item.previousPriceGbp ?? 0)} in the previous snapshot.`
+    : base;
+}
+
+/** The entries as an Atom 1.0 document. Every link is absolute. */
+export function renderAtom(
+  entries: readonly FeedEntry[],
+  {siteUrl, snapshotDate}: FeedOptions,
+): string {
+  const feedUrl = `${siteUrl}feed.xml`;
+  const updated = `${snapshotDate}T00:00:00Z`;
+  const items = entries.map(item =>
+    [
+      '  <entry>',
+      `    <id>${escapeXml(`${siteUrl}#${item.id}`)}</id>`,
+      `    <title>${escapeXml(entryTitle(item))}</title>`,
+      `    <updated>${updated}</updated>`,
+      `    <link rel="alternate" type="text/html" href="${escapeXml(`${siteUrl}listing/${item.listingId}/`)}"/>`,
+      `    <summary>${escapeXml(entrySummary(item))}</summary>`,
+      '  </entry>',
+    ].join('\n'),
+  );
+  return [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    '<feed xmlns="http://www.w3.org/2005/Atom">',
+    `  <id>${escapeXml(feedUrl)}</id>`,
+    '  <title>Mac value index: price drops and new top 10 picks</title>',
+    `  <updated>${updated}</updated>`,
+    `  <link rel="self" type="application/atom+xml" href="${escapeXml(feedUrl)}"/>`,
+    `  <link rel="alternate" type="text/html" href="${escapeXml(siteUrl)}"/>`,
+    '  <author><name>Mac value index</name></author>',
+    ...items,
+    '</feed>',
+    '',
+  ].join('\n');
 }
