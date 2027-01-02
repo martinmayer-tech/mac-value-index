@@ -77,3 +77,10 @@ Deviation: the workflow test lives in apps/backend/src/cli/, so apps/backend/ jo
 - Done: REQ-001 (code, primary, low, 2027-01-02T07:13:08Z): the pull request step names the setting, writes a compare link to the job summary, and exits 1. The tracking issue note points at the summary
 
 Tests run: REQ-001: research-workflow.test.ts 2 passed (2027-01-02T07:13:08Z)
+
+- In progress: REQ-002 test-writer (2027-01-02T07:14:26Z)
+- RED: REQ-002 (2027-01-02T07:14:26Z): not run on its own. Tests and code landed in one step
+- GREEN: REQ-002 (2027-01-02T07:14:26Z)
+- Done: REQ-002 (code, primary, low, 2027-01-02T07:14:26Z): the footer states the collection date on every page with a snapshot. `isStale` warns after 8 days
+
+Tests run: REQ-002: apps/web 52 passed (2027-01-02T07:14:26Z)

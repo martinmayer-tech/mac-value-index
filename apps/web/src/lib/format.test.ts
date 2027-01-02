@@ -8,6 +8,8 @@ import {
   formatPercent,
   formatStorage,
   isoDate,
+  isStale,
+  STALE_AFTER_DAYS,
 } from './format.js';
 import {joinBase} from './paths.js';
 
@@ -61,5 +63,13 @@ describe('joinBase', () => {
     );
     expect(joinBase('/mac-value-index/', '')).toBe('/mac-value-index/');
     expect(joinBase('/', 'sources/')).toBe('/sources/');
+  });
+});
+
+describe('req-002-data-age: stale threshold', () => {
+  it('AC-2: warns after 8 days, not on day 8', () => {
+    expect(STALE_AFTER_DAYS).toBe(8);
+    expect(isStale('2027-01-02', '2027-01-10')).toBe(false);
+    expect(isStale('2027-01-02', '2027-01-11')).toBe(true);
   });
 });

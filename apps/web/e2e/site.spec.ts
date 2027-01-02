@@ -128,6 +128,19 @@ test.describe('home page', () => {
   });
 });
 
+test.describe('req-002-data-age: collection date in the footer', () => {
+  for (const route of ['', 'find/', 'sources/']) {
+    test(`AC-1: /${route} states the collection date`, async ({page}) => {
+      await page.goto(route);
+      const footer = page.getByTestId('footer-data-age');
+      await expect(footer).toContainText(
+        `Prices and stock as collected on ${LATEST}.`,
+      );
+      await expect(footer.locator('time')).toHaveAttribute('datetime', LATEST);
+    });
+  }
+});
+
 test.describe('Find a Mac', () => {
   test('makes no network request beyond its own origin', async ({page}) => {
     const external: string[] = [];

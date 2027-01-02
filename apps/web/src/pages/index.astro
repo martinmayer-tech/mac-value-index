@@ -12,6 +12,7 @@ import {
   formatPercent,
   formatStorage,
   isoDate,
+  isStale,
 } from '../lib/format.js';
 import {withBase} from '../lib/paths.js';
 import {
@@ -20,8 +21,6 @@ import {
   listingLookup,
   listingName,
 } from '../lib/snapshots.js';
-
-const STALE_AFTER_DAYS = 14;
 
 const snapshot = await getLatestSnapshot();
 const {results, date} = snapshot.data;
@@ -35,7 +34,7 @@ const winner = listings.get(
 const winnerEntry = rankOf.get(winner?.id ?? '');
 const top10 = result.ranking.slice(0, 10);
 const ageDays = daysBetween(date, isoDate(new Date()));
-const stale = ageDays > STALE_AFTER_DAYS;
+const stale = isStale(date, isoDate(new Date()));
 const unverifiedChips = results.chips.filter(
   chip => chip.collectedBy === 'agent',
 ).length;
