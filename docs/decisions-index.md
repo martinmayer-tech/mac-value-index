@@ -24,6 +24,7 @@
 | [ADR-0016](adr/0016-park-pc-sources-and-aim-for-commercial-parity.md) | Park PC sources and aim for commercial parity                      | accepted |
 | [ADR-0017](adr/0017-derive-price-history-in-the-site-build.md)        | Derive price history in the site build                             | accepted |
 | [ADR-0018](adr/0018-compare-up-to-four-listings.md)                   | Compare up to four listings                                        | accepted |
+| [ADR-0019](adr/0019-one-static-page-per-ranked-listing.md)            | One static page per ranked listing                                 | accepted |
 
 ## Status key
 

@@ -115,6 +115,10 @@ formatting numbers.
 - A **Compare** checkbox per row adds the listing to a compare panel
   above the table, at most 4 (`cmp`). Each numeric row marks its best
   cell with the word "Best" (ADR-0018).
+- Each ranked listing has a static page at `/listing/{id}/` (ADR-0019).
+  It shows the price, the change, a build-time SVG price chart spaced by
+  calendar date, a price table, scores per profile, and benchmarks. The
+  details row, each compare column, and each top 10 entry link to it.
 - Current profile, filters and sort are stored in the URL query string,
   so a view can be shared and survives a reload.
 - Without JavaScript, the page shows the full default-profile ranking as

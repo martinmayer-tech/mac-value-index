@@ -195,6 +195,9 @@ Deviations, recorded as the specification asks:
   JavaScript. The frontend imports `@mvi/scoring` for one feature only:
   re-ranking with the reader's own weights. Those ranks are labelled as
   calculated in the browser; published rankings and reports are unchanged.
+- **Listing pages** (ADR-0019). Each ranked listing has a page at
+  `/listing/{id}/` with its price chart, price table, scores per profile,
+  and benchmarks.
 - **Compare** (ADR-0018). The find island sets up to 4 listings side by
   side and keeps the set in the URL.
 - **Price history** (ADR-0017). The site build links each listing id

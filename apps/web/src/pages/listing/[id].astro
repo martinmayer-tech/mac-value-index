@@ -1,0 +1,199 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  changeLabel,
+  conditionLabel,
+  formatGbp,
+  formatNumber,
+  formatStorage,
+  llmClassText,
+} from '../../lib/format.js';
+import {withBase} from '../../lib/paths.js';
+import {renderPriceChart} from '../../lib/price-chart.js';
+import {decodePriceHistory} from '../../lib/price-history.js';
+import {buildRankingData} from '../../lib/ranking-data.js';
+import type {RankingData, RankingRow} from '../../lib/ranking-data.js';
+import {getLatestSnapshot, priceSeriesUpTo} from '../../lib/snapshots.js';
+import {rowPriceSummary} from '../../lib/view-state.js';
+
+// One page per listing ranked in the latest snapshot (ADR-0019).
+export async function getStaticPaths() {
+  const snapshot = await getLatestSnapshot();
+  const data = buildRankingData(
+    snapshot.data.results,
+    await priceSeriesUpTo(snapshot),
+  );
+  return data.rows.map(row => ({params: {id: row.id}, props: {row, data}}));
+}
+
+interface Props {
+  row: RankingRow;
+  data: RankingData;
+}
+
+const {row, data} = Astro.props;
+const date = data.snapshotDate;
+const prices = decodePriceHistory(row.priceHistory);
+const summary = rowPriceSummary(data, row);
+const previousDate = data.historyDates.at(-2) ?? null;
+const smallestClass = data.modelClasses[0] ?? '';
+const hardware = `${row.chipLabel}, ${row.ramGb}GB, ${formatStorage(row.ssdGb)}`;
+const verified = (value: number | null, unit = ''): string =>
+  value === null ? 'Not verified' : `${formatNumber(value)}${unit}`;
+const changeText =
+  summary.status === 'only'
+    ? null
+    : summary.status === 'down' || summary.status === 'up'
+      ? `${changeLabel(summary)} since ${previousDate ?? ''}`
+      : summary.status === 'new'
+        ? `New in the ${date} snapshot`
+        : summary.status === 'returned'
+          ? `Back in the ${date} snapshot`
+          : `No change since ${previousDate ?? ''}`;
+---
+
+<Base
+  title={`${row.model}, ${hardware}`}
+  description={`${row.model} with ${hardware}, ${conditionLabel(row.condition).toLowerCase()} from ${row.seller}: ${formatGbp(row.priceGbp)} on ${date}, with its price history, benchmarks and value scores.`}
+  path={`listing/${row.id}/`}
+  snapshotDate={date}
+>
+  <h1>{row.model}</h1>
+  <p class="meta">
+    {hardware} · {conditionLabel(row.condition)}, {row.seller}
+    {row.grade !== null && ` (${row.grade})`}
+  </p>
+
+  <section aria-labelledby="price-heading" class="listing-price">
+    <h2 id="price-heading" class="visually-hidden">
+      Price
+    </h2>
+    <p>
+      <span class="winner-price" data-testid="listing-price">
+        {formatGbp(row.priceGbp)}
+      </span>
+      {changeText !== null && (
+        <span class="top10-change" data-testid="listing-change">
+          {changeText}
+          {summary.isLowest && '. Lowest price seen'}
+        </span>
+      )}
+    </p>
+    <p>
+      <a href={row.sourceUrl} rel="noopener">
+        Open the seller listing at {row.seller}
+      </a>
+      {' · retrieved '}
+      <time datetime={row.retrievedDate}>{row.retrievedDate}</time>
+      {' · '}
+      <a href={withBase(`find/?cmp=${row.id}`)}>Compare on Find a Mac</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="history-heading">
+    <h2 id="history-heading">Price history</h2>
+    <div class="chart">
+      <Fragment set:html={renderPriceChart(data.historyDates, prices)} />
+    </div>
+    <div class="table-scroll">
+      <table data-testid="listing-history">
+        <caption>
+          {`Price in each snapshot. Lowest seen: ${formatGbp(summary.lowestPriceGbp)} on ${summary.lowestDate}.`}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Snapshot</th>
+            <th scope="col" class="num">
+              Price
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.historyDates.map((snapshotDate, index) => (
+            <tr>
+              <th scope="row">
+                <time datetime={snapshotDate}>{snapshotDate}</time>
+              </th>
+              <td class="num">
+                {prices[index] === null || prices[index] === undefined
+                  ? 'Not listed'
+                  : formatGbp(prices[index])}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="scores-heading">
+    <h2 id="scores-heading">Scores by profile</h2>
+    <div class="table-scroll">
+      <table data-testid="listing-scores">
+        <caption>
+          {`Rank among all ${data.rows.length} ranked listings, and scores, under each published profile. See the `}
+          <a href={withBase('methodology/')}>methodology</a>.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Profile</th>
+            <th scope="col" class="num">
+              Rank
+            </th>
+            <th scope="col" class="num">
+              Value score
+            </th>
+            <th scope="col" class="num">
+              Capability
+            </th>
+            <th scope="col">Local LLMs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.profiles.map(profile => {
+            const figures = row.figures[profile.id];
+            return (
+              <tr>
+                <th scope="row">{profile.name}</th>
+                {figures === undefined ? (
+                  <td colspan="4">Not ranked under this profile</td>
+                ) : (
+                  <>
+                    <td class="num">{figures.rank}</td>
+                    <td class="num">{formatNumber(figures.valueScore, 2)}</td>
+                    <td class="num">
+                      {formatNumber(figures.capabilityScore, 1)}
+                    </td>
+                    <td>{llmClassText(figures.modelClass, smallestClass)}</td>
+                  </>
+                )}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="specs-heading">
+    <h2 id="specs-heading">Benchmarks and details</h2>
+    <dl class="facts">
+      <dt>Geekbench 6 multi-core</dt>
+      <dd>{verified(row.multiCore)}</dd>
+      <dt>Geekbench 6 single-core</dt>
+      <dd>{verified(row.singleCore)}</dd>
+      <dt>Geekbench 6 {data.gpuLabel}</dt>
+      <dd>{verified(row.gpuScore)}</dd>
+      <dt>Memory bandwidth</dt>
+      <dd>{verified(row.memoryBandwidthGbPerSec, ' GB/s')}</dd>
+      <dt>Released</dt>
+      <dd>{row.year ?? 'Not stated'}</dd>
+      <dt>Warranty</dt>
+      <dd>
+        {row.warrantyMonths === null
+          ? 'Not stated'
+          : `${row.warrantyMonths} months`}
+      </dd>
+    </dl>
+  </section>
+</Base>
