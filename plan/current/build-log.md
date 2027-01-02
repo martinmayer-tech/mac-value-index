@@ -93,7 +93,11 @@ Tests run: 54 e2e tests passed (2027-01-02T14:15:45Z)
 Correction: the real-data screenshot spaced uneven snapshots evenly and showed captions with missing spaces. The x axis now follows the calendar, and the captions use template strings (2027-01-02T14:17:09Z)
 
 - In progress: U4 living docs (2027-01-02T14:21:04Z)
+- RED: U4 (2027-01-02T14:24:45Z): the frontend spec at ea28c2b^ names no listing page. Logged late, against that commit
+- GREEN: U4 (2027-01-02T14:24:46Z): the spec at HEAD names /listing/{id}/
 - Done: U4 (docs, primary, low, 2027-01-02T14:21:18Z): ADR-0019, decisions index, frontend spec, README, and component.yml 0.10.0
+
+Correction: U4 closed without its RED and GREEN lines. build-log-check caught it, and both checks ran late against the commits. The Done line keeps its original time (2027-01-02T14:24:46Z)
 - Complete: P2 (2027-01-02T14:21:19Z)
 
 ### P3: Validate and Accept
@@ -117,12 +121,31 @@ Correction: the real-data screenshot spaced uneven snapshots evenly and showed c
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T14:24:18Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T14:24:20Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-corrections: 3 (2027-01-02T14:24:20Z)
+- Complete: P4 (2027-01-02T14:24:20Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `16` |
+| Total wall clock (s) | `973` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `3` |
+| Phases skipped | `none` |
