@@ -110,9 +110,9 @@ Decision: ADR-0017 records deriving price history in the site build (2027-01-02T
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T08:09:09Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T08:27:42Z` |
+| Wall clock | `18` |
+| Wall clock (s) | `1113` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -127,3 +127,19 @@ Deviation: NFR-001 now measures gzip size, as GitHub Pages serves it. The fronte
 Correction: restoring the baseline source for a size check discarded the uncommitted encoding change. The agent reapplied it, and the sizes match the first measurement (2027-01-02T08:16:13Z)
 
 Correction: one ci:local Lighthouse run scored /find/ at 0.88. Five runs each gave a median of 0.93 on this branch (0.91 to 0.93) and 0.93 on main (0.90 to 0.95). Median blocking time rose by about 40 ms. The agent reran ci:local (2027-01-02T08:23:21Z)
+- Complete: P3 (2027-01-02T08:27:42Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T08:27:42Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
